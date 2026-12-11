@@ -1,24 +1,27 @@
 # Carnet
 
-Petite appli à installer sur le téléphone : une icône « Carnet » qui ouvre le carnet de voyages hébergé sur claude.ai.
+Une icône « Carnet » sur l'écran d'accueil, qui ouvre votre carnet de voyages dans le navigateur, connecté à votre compte claude.ai.
 
-Le carnet lui-même (voyages, réservations, itinéraire, dépenses, souvenirs) reste sur claude.ai : cette appli ne stocke aucune donnée.
+## Mise en ligne (une fois, depuis l'ordinateur)
 
-## Mise en ligne avec GitHub Pages
+1. github.com → **New** → nom `carnet` → **Public** (les pages GitHub gratuites l'exigent) → **Create repository**.
+2. **uploading an existing file** → glissez tous les fichiers de ce dossier (et le dossier `fonts`) → **Commit changes**.
+3. **Settings → Pages** → *Deploy from a branch* → **main** / **(root)** → **Save**.
+4. Une à deux minutes plus tard, l'adresse s'affiche : `https://VOTRE-NOM.github.io/carnet/`.
 
-1. Sur github.com, créez un dépôt (bouton **New**), par exemple `carnet`. Laissez-le **Public** : GitHub Pages gratuit l'exige.
-2. Dans le dépôt, **Add file → Upload files**, glissez tous les fichiers de ce dossier, puis **Commit changes**.
-3. **Settings → Pages** : sous *Build and deployment*, choisissez **Deploy from a branch**, branche **main**, dossier **/ (root)**, puis **Save**.
-4. Attendez une à deux minutes : l'adresse s'affiche en haut de la page Pages, de la forme `https://VOTRE-NOM.github.io/carnet/`.
+## Poser l'icône (sur chaque téléphone)
 
-## Installation sur le téléphone
+Ouvrez l'adresse dans **Chrome** (Android) ou **Safari** (iPhone), touchez **Créer l'icône** et suivez les deux ou trois gestes affichés.
 
-**iPhone** : ouvrez l'adresse dans Safari → bouton Partager → **Sur l'écran d'accueil** → Ajouter.
+## Sécurité et vie privée
 
-**Android** : ouvrez l'adresse dans Chrome → menu ⋮ → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
-
-À la première ouverture, connectez-vous à claude.ai avec votre compte.
+- Ce site ne contient aucune donnée personnelle : seulement l'adresse du carnet, qui ne s'ouvre qu'avec un compte claude.ai autorisé.
+- Aucun cookie, aucune mesure d'audience, aucun service tiers, aucune police téléchargée ailleurs.
+- Politique de sécurité stricte (CSP) : la page ne peut charger que ses propres fichiers.
+- L'adresse de destination est fixée dans `app.js` et n'est jamais lue depuis l'URL : impossible de détourner ce site vers une autre adresse.
+- Aucune information de provenance n'est transmise à claude.ai (`no-referrer`).
+- GitHub, qui héberge ces pages, conserve comme tout hébergeur l'adresse IP des visites pour sa sécurité.
 
 ## Changer de carnet
 
-L'adresse du carnet est au début du script, dans `index.html` (`const CARNET = …`).
+Modifiez `CARNET` en haut de `app.js`.

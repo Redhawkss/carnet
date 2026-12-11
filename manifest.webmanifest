@@ -1,11 +1,12 @@
 {
   "name": "Carnet de voyages",
   "short_name": "Carnet",
-  "description": "Ouvre votre carnet de voyages sur claude.ai.",
+  "description": "Ouvre votre carnet de voyages dans le navigateur.",
   "lang": "fr",
-  "start_url": "./",
+  "id": "./?app",
+  "start_url": "./?app",
   "scope": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#faf9f6",
   "theme_color": "#faf9f6",
   "icons": [
