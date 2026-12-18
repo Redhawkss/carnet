@@ -25,4 +25,5 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - name: Vérifier que dist/ est à jour
-        run: git diff --exit-code -- dist/ || (echo "dist/ n'est pas à jour : lancez npm run build et validez le résultat" && exit 1)
+        run: |
+          git diff --exit-code -- dist/ || { echo "dist/ n'est pas a jour, lancez npm run build et validez le resultat"; exit 1; }
