@@ -1,5 +1,12 @@
 # Carnet
 
+Deux choses dans ce dépôt :
+
+- **`app/`** : le carnet de voyages lui-même (sources, assemblage, tests, consignes des tâches programmées). Voir `app/README.md`.
+- **la racine** : la petite page qui pose l'icône « Carnet » sur l'écran d'accueil et ouvre le carnet dans le navigateur (détails ci-dessous).
+
+---
+
 Une icône « Carnet » sur l'écran d'accueil, qui ouvre votre carnet de voyages dans le navigateur, connecté à votre compte claude.ai.
 
 ## Mise en ligne (une fois, depuis l'ordinateur)

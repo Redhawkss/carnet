@@ -1,0 +1,2517 @@
+{
+"trip": {
+"id": "mai2027",
+"name": "Roadtrip mai 2027",
+"status": "compare",
+"start": "2027-05-01",
+"end": "2027-05-09",
+"travellers": 2,
+"cap": 1200,
+"combos": [
+{
+"id": "c0108",
+"dep": "2027-05-01",
+"ret": "2027-05-08"
+},
+{
+"id": "c0109",
+"dep": "2027-05-01",
+"ret": "2027-05-09"
+},
+{
+"id": "c0208",
+"dep": "2027-05-02",
+"ret": "2027-05-08"
+},
+{
+"id": "c0209",
+"dep": "2027-05-02",
+"ret": "2027-05-09"
+}
+],
+"origins": [
+{
+"id": "b",
+"label": "Bordeaux"
+},
+{
+"id": "n",
+"label": "Nantes"
+},
+{
+"id": "p",
+"label": "Paris"
+}
+],
+"airports": {
+"BOD": {
+"name": "Bordeaux-Mérignac",
+"lot": "Bordeaux P4 longue durée, navette gratuite",
+"est": false,
+"park": {
+"c0108": 53,
+"c0109": 61,
+"c0208": 47,
+"c0209": 53
+}
+},
+"NTE": {
+"name": "Nantes Atlantique",
+"lot": "Nantes P7 Éco, 10 min à pied",
+"est": false,
+"park": {
+"c0108": 88,
+"c0109": 94,
+"c0208": 82,
+"c0209": 88
+}
+},
+"ORY": {
+"name": "Paris-Orly",
+"lot": "Orly P Eco, navette",
+"est": true,
+"park": {
+"c0108": 85,
+"c0109": 92,
+"c0208": 78,
+"c0209": 85
+}
+},
+"CDG": {
+"name": "Roissy-CDG",
+"lot": "Roissy PR/PX Eco",
+"est": true,
+"park": {
+"c0108": 82,
+"c0109": 89,
+"c0208": 75,
+"c0209": 82
+}
+},
+"BVA": {
+"name": "Beauvais",
+"lot": "Beauvais P4",
+"est": true,
+"park": {
+"c0108": 66,
+"c0109": 72,
+"c0208": 60,
+"c0209": 66
+}
+}
+},
+"criteria": [
+{
+"id": "calme",
+"label": "Calme, hors des foules",
+"w": 1.5
+},
+{
+"id": "road",
+"label": "Roadtrip",
+"w": 1.5
+},
+{
+"id": "bain",
+"label": "Baignade",
+"w": 1.2
+},
+{
+"id": "camp",
+"label": "Camping",
+"w": 1
+},
+{
+"id": "lgbt",
+"label": "Accueil LGBT",
+"w": 2
+},
+{
+"id": "hz",
+"label": "Sans marchandage",
+"w": 1.2
+}
+],
+"budgetW": 1.3,
+"settings": {
+"tent": 3,
+"lod": "best",
+"npe": 2,
+"rpd": 1,
+"fk": 1,
+"cd": 5,
+"bag": false,
+"bagPrice": 80,
+"franchise": 7,
+"carExp": 0.75
+},
+"notes": "Voyage d'exemple pour les tests.",
+"chosen": "",
+"chosenName": "",
+"members": [
+"u1",
+"u2"
+],
+"plan": {},
+"created": 1796900000000
+},
+"dests": [
+{
+"id": "minorque",
+"name": "Minorque",
+"country": "Espagne",
+"route": "Tour par le Camí de Cavalls : Ciutadella, calas du sud (Macarella, Turqueta), Fornells, cap de Favàritx.",
+"warn": "Seulement deux campings (Son Bou, S'Atalaia). Île de 50 km : peu de route, logement cher, voiture parmi les plus chères (107 €).",
+"notes": "Accueil LGBT : Espagne n°1 en Europe pour les droits LGBT (ILGA 2026 : 89 %), mariage pour tous depuis 2005. Aucun souci à deux. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Mahón",
+"cp": "2 campings, sauvage interdit",
+"car5": 107,
+"renter": "Autos Menorca",
+"rating": "9,0",
+"camp": 35,
+"bnb": 100,
+"men": 35,
+"hot": 95,
+"resto": 55,
+"air": 21,
+"sun": 9,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 2,
+"bain": 3,
+"camp": 2,
+"lgbt": 5,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+381,
+0,
+"BOD"
+],
+"n": [
+217,
+1,
+"NTE"
+],
+"p": [
+185,
+0,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+235,
+0,
+"BOD"
+],
+"n": [
+274,
+1,
+"NTE"
+],
+"p": [
+264,
+0,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+105,
+1,
+"BOD"
+],
+"n": [
+243,
+0,
+"NTE"
+],
+"p": [
+178,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+76,
+1,
+"BOD"
+],
+"n": [
+156,
+0,
+"NTE"
+],
+"p": [
+256,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000000,
+"lat": 39.96,
+"lng": 4.11
+},
+{
+"id": "corfou",
+"name": "Corfou",
+"country": "Grèce",
+"route": "Nord-ouest sauvage : Paleokastritsa, Afionas, Porto Timoni, Agios Georgios, puis le sud calme (Issos, lac Korission).",
+"warn": "Le camping de Paleokastritsa n'ouvre qu'en mai (mi ou fin de mois). Bonus : ferry de moins d'une heure vers Saranda (Albanie), à pied, sans la voiture de location.",
+"notes": "Accueil LGBT : Grèce 11e en Europe (ILGA 2026 : 68 %), mariage pour tous depuis 2024. Îles touristiques détendues, villages plus traditionnels. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Corfou ville",
+"cp": "Dionysus ouvert dès avril",
+"car5": 70,
+"renter": "SKG Rent A Car",
+"rating": "8,6",
+"camp": 22,
+"bnb": 60,
+"men": 25,
+"hot": 55,
+"resto": 38,
+"air": 23,
+"sun": 9,
+"sea": 19,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 3,
+"bain": 3,
+"camp": 3,
+"lgbt": 4,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+370,
+0,
+"BOD"
+],
+"n": [
+506,
+0,
+"NTE"
+],
+"p": [
+251,
+0,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+482,
+0,
+"BOD"
+],
+"n": [
+455,
+0,
+"NTE"
+],
+"p": [
+313,
+0,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+481,
+0,
+"BOD"
+],
+"n": [
+906,
+0,
+"NTE"
+],
+"p": [
+315,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+58,
+1,
+"BOD"
+],
+"n": [
+168,
+0,
+"NTE"
+],
+"p": [
+253,
+0,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000001,
+"lat": 39.62,
+"lng": 19.92
+},
+{
+"id": "palma",
+"name": "Palma",
+"country": "Majorque",
+"route": "Serra de Tramuntana (Sóller, Deià, Sa Calobra), puis les calas de l'est (Mondragó, Caló des Moro).",
+"warn": "Tente seulement dans les zones d'acampada du Govern (environ 5 € par personne, réservation en ligne jusqu'à 60 jours avant). Île très fréquentée.",
+"notes": "Accueil LGBT : Espagne n°1 en Europe pour les droits LGBT (ILGA 2026 : 89 %), mariage pour tous depuis 2005. Aucun souci à deux. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Palma",
+"cp": "Zones d'acampada publiques",
+"car5": 103,
+"renter": "Click&Rent",
+"rating": "8,2",
+"camp": 10,
+"bnb": 100,
+"men": 35,
+"hot": 90,
+"resto": 55,
+"air": 21,
+"sun": 9,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 2,
+"road": 4,
+"bain": 3,
+"camp": 3,
+"lgbt": 5,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+89,
+1,
+"BOD"
+],
+"n": [
+176,
+1,
+"NTE"
+],
+"p": [
+202,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+119,
+1,
+"BOD"
+],
+"n": [
+231,
+0,
+"NTE"
+],
+"p": [
+228,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+89,
+1,
+"BOD"
+],
+"n": [
+165,
+1,
+"NTE"
+],
+"p": [
+173,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+119,
+1,
+"BOD"
+],
+"n": [
+183,
+1,
+"NTE"
+],
+"p": [
+199,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000002,
+"lat": 39.57,
+"lng": 2.65
+},
+{
+"id": "barcelone",
+"name": "Barcelone",
+"country": "Espagne",
+"route": "Filer vers la Costa Brava (Cadaqués, Cap de Creus, Calella de Palafrugell) ou vers le delta de l'Èbre.",
+"warn": "Ville très touristique, mer encore fraîche (17 °C). Les voitures à moins de 50 € viennent d'un loueur noté 6,4/10 : comptez 89 € chez Centauro.",
+"notes": "Accueil LGBT : Espagne n°1 en Europe pour les droits LGBT (ILGA 2026 : 89 %), mariage pour tous depuis 2005. Aucun souci à deux. Sur place : Prix affichés partout, pas de marchandage. Pickpockets nombreux dans le centre.",
+"climNote": "Barcelone",
+"cp": "Campings, sauvage interdit",
+"car5": 89,
+"renter": "Centauro",
+"rating": "8,6",
+"camp": 35,
+"bnb": 90,
+"men": 30,
+"hot": 85,
+"resto": 50,
+"air": 20,
+"sun": 8,
+"sea": 17,
+"tag": 0,
+"sc": {
+"calme": 2,
+"road": 4,
+"bain": 2,
+"camp": 3,
+"lgbt": 5,
+"hz": 4
+},
+"fl": {
+"c0108": {
+"b": [
+58,
+1,
+"BOD"
+],
+"n": [
+82,
+1,
+"NTE"
+],
+"p": [
+117,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+76,
+1,
+"BOD"
+],
+"n": [
+204,
+1,
+"NTE"
+],
+"p": [
+164,
+1,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+58,
+1,
+"BOD"
+],
+"n": [
+82,
+1,
+"NTE"
+],
+"p": [
+117,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+76,
+1,
+"BOD"
+],
+"n": [
+204,
+1,
+"NTE"
+],
+"p": [
+165,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000003,
+"lat": 41.39,
+"lng": 2.17
+},
+{
+"id": "porto",
+"name": "Porto → Lisbonne",
+"country": "Portugal",
+"route": "Vallée du Douro (Pinhão), parc de Peneda-Gerês, Ponte de Lima, Aveiro et Costa Nova.",
+"warn": "Voiture la moins chère chez un bon loueur (45 €) et vols similaires des trois aéroports. Mais l'Atlantique est à 15 °C : baignade pour courageux.",
+"notes": "Accueil LGBT : Portugal 12e en Europe (ILGA 2026 : 67 %), mariage pour tous. Ambiance détendue. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Porto",
+"cp": "Campismos nombreux et bon marché",
+"car5": 72,
+"renter": "Opo rent en boucle, Sicily By Car en aller simple",
+"rating": "8,2",
+"camp": 22,
+"bnb": 65,
+"men": 25,
+"hot": 60,
+"resto": 35,
+"air": 20,
+"sun": 9,
+"sea": 15,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 1,
+"camp": 4,
+"lgbt": 4,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+151,
+1,
+"BOD"
+],
+"n": [
+173,
+1,
+"NTE"
+],
+"p": [
+113,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+146,
+1,
+"BOD"
+],
+"n": [
+213,
+1,
+"NTE"
+],
+"p": [
+153,
+1,
+"BVA"
+]
+},
+"c0208": {
+"b": [
+132,
+1,
+"BOD"
+],
+"n": [
+92,
+1,
+"NTE"
+],
+"p": [
+108,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+127,
+1,
+"BOD"
+],
+"n": [
+132,
+1,
+"NTE"
+],
+"p": [
+125,
+1,
+"BVA"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false
+},
+"votes": {},
+"created": 1796900000004,
+"lat": 39.9,
+"lng": -8.6,
+"A": "Porto",
+"B": "Lisbonne",
+"ca": 2,
+"cb": 2,
+"pk": 14,
+"back": 25,
+"tm": "auto",
+"ow": {
+"fee": 27,
+"fl": {
+"c0108": {
+"b": [
+135,
+1,
+"BOD",
+"BOD",
+"ab"
+],
+"n": [
+128,
+1,
+"NTE",
+"NTE",
+"ba"
+],
+"p": [
+137,
+1,
+"BVA",
+"ORY",
+"ab"
+]
+},
+"c0109": {
+"b": [
+136,
+1,
+"BOD",
+"BOD",
+"ba"
+],
+"n": [
+168,
+1,
+"NTE",
+"NTE",
+"ba"
+],
+"p": [
+158,
+1,
+"BVA",
+"BVA",
+"ab"
+]
+},
+"c0208": {
+"b": [
+116,
+1,
+"BOD",
+"BOD",
+"ab"
+],
+"n": [
+104,
+1,
+"NTE",
+"NTE",
+"ba"
+],
+"p": [
+130,
+1,
+"BVA",
+"ORY",
+"ba"
+]
+},
+"c0209": {
+"b": [
+134,
+1,
+"BOD",
+"BOD",
+"ba"
+],
+"n": [
+144,
+1,
+"NTE",
+"NTE",
+"ba"
+],
+"p": [
+156,
+1,
+"BVA",
+"BVA",
+"ab"
+]
+}
+}
+},
+"flAt": "2026-12-11",
+"kind": "cote"
+},
+{
+"id": "palerme",
+"name": "Palerme",
+"country": "Sicile",
+"route": "Boucle ouest : Cefalù, réserve du Zingaro, Scopello, San Vito lo Capo, salines de Trapani, Marsala, Sciacca.",
+"warn": "Trattorias excellentes et peu chères. Évitez les offres à 32 € : loueur noté 7/10. Campings à San Vito et Scopello. Conduite urbaine à Palerme : sortir vite de la ville.",
+"notes": "Accueil LGBT : Italie 36e en Europe (ILGA 2026 : 24 %) : union civile mais pas de mariage. Zones touristiques et grandes villes tolérantes, campagnes plus traditionnelles. Sur place : Prix affichés partout, pas de marchandage. Conduite chaotique et pickpockets en ville.",
+"climNote": "Palerme",
+"cp": "Campings, sauvage interdit",
+"car5": 56,
+"renter": "Rental4leisure",
+"rating": "8,3",
+"camp": 32,
+"bnb": 65,
+"men": 25,
+"hot": 65,
+"resto": 40,
+"air": 21,
+"sun": 9,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 3,
+"camp": 3,
+"lgbt": 3,
+"hz": 4
+},
+"fl": {
+"c0108": {
+"b": [
+274,
+0,
+"BOD"
+],
+"n": [
+286,
+0,
+"NTE"
+],
+"p": [
+162,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+262,
+0,
+"BOD"
+],
+"n": [
+239,
+0,
+"NTE"
+],
+"p": [
+193,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+162,
+1,
+"BOD"
+],
+"n": [
+319,
+0,
+"NTE"
+],
+"p": [
+155,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+150,
+1,
+"BOD"
+],
+"n": [
+153,
+0,
+"NTE"
+],
+"p": [
+186,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000005,
+"lat": 38.12,
+"lng": 13.36
+},
+{
+"id": "venise",
+"name": "Venise",
+"country": "Italie",
+"route": "Lac de Garde, Dolomites, ou l'Istrie slovène et croate.",
+"warn": "Pas une destination de baignade en mai, et la moins ensoleillée (7 h par jour). Certains cols des Dolomites peuvent encore être fermés. Sortir d'Italie avec la voiture coûte souvent un supplément.",
+"notes": "Accueil LGBT : Italie 36e en Europe (ILGA 2026 : 24 %) : union civile mais pas de mariage. Zones touristiques et grandes villes tolérantes, campagnes plus traditionnelles. Sur place : Prix affichés partout, pas de marchandage. Foule et pickpockets à Venise même.",
+"climNote": "Venise",
+"cp": "Campings (Garde, Dolomites)",
+"car5": 57,
+"renter": "Target Rent",
+"rating": "9,0",
+"camp": 38,
+"bnb": 95,
+"men": 30,
+"hot": 90,
+"resto": 55,
+"air": 21,
+"sun": 7,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 2,
+"road": 4,
+"bain": 1,
+"camp": 3,
+"lgbt": 3,
+"hz": 4
+},
+"fl": {
+"c0108": {
+"b": [
+63,
+1,
+"BOD"
+],
+"n": [
+68,
+1,
+"NTE"
+],
+"p": [
+174,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+89,
+1,
+"BOD"
+],
+"n": [
+174,
+1,
+"NTE"
+],
+"p": [
+195,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+63,
+1,
+"BOD"
+],
+"n": [
+93,
+1,
+"NTE"
+],
+"p": [
+150,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+76,
+1,
+"BOD"
+],
+"n": [
+182,
+1,
+"NTE"
+],
+"p": [
+171,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000006,
+"lat": 45.44,
+"lng": 12.33
+},
+{
+"id": "rome",
+"name": "Rome",
+"country": "Italie",
+"route": "Maremme toscane (Saturnia, Monte Argentario), lac de Bolsena, Civita di Bagnoregio ; ou au sud Sperlonga et Gaeta.",
+"warn": "Attention aux ZTL (zones à trafic limité) en ville : amendes automatiques.",
+"notes": "Accueil LGBT : Italie 36e en Europe (ILGA 2026 : 24 %) : union civile mais pas de mariage. Zones touristiques et grandes villes tolérantes, campagnes plus traditionnelles. Sur place : Prix affichés partout, pas de marchandage. Pickpockets et ZTL en ville.",
+"climNote": "Rome, mer estimée",
+"cp": "Campings, sauvage interdit",
+"car5": 84,
+"renter": "Target Rent",
+"rating": "8,8",
+"camp": 35,
+"bnb": 80,
+"men": 30,
+"hot": 80,
+"resto": 45,
+"air": 23,
+"sun": 9,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 4,
+"bain": 2,
+"camp": 3,
+"lgbt": 3,
+"hz": 4
+},
+"fl": {
+"c0108": {
+"b": [
+146,
+1,
+"BOD"
+],
+"n": [
+139,
+1,
+"NTE"
+],
+"p": [
+155,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+152,
+1,
+"BOD"
+],
+"n": [
+199,
+1,
+"NTE"
+],
+"p": [
+215,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+117,
+1,
+"BOD"
+],
+"n": [
+139,
+1,
+"NTE"
+],
+"p": [
+155,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+115,
+1,
+"BOD"
+],
+"n": [
+191,
+1,
+"NTE"
+],
+"p": [
+210,
+1,
+"CDG"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000007,
+"lat": 41.9,
+"lng": 12.5
+},
+{
+"id": "split",
+"name": "Split",
+"country": "Croatie",
+"route": "Côte dalmate : Krka, Trogir, Omiš, Makarska, Biokovo ; ferry vers Brač ou Hvar.",
+"warn": "Vol direct à 58 € depuis Bordeaux, mais seulement du dimanche 2 au dimanche 9. Côte encore calme en mai. Camping sauvage strictement interdit et lourdement sanctionné. Restos devenus chers.",
+"notes": "Accueil LGBT : Croatie 19e en Europe (ILGA 2026 : 51 %), partenariat de vie. Dalmatie assez conservatrice : discrétion conseillée hors de Split. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Split",
+"cp": "Sauvage très verbalisé",
+"car5": 74,
+"renter": "Flizzr",
+"rating": "8,9",
+"camp": 40,
+"bnb": 75,
+"men": 30,
+"hot": 75,
+"resto": 50,
+"air": 21,
+"sun": 8,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 2,
+"camp": 3,
+"lgbt": 3,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+195,
+0,
+"BOD"
+],
+"n": [
+308,
+0,
+"NTE"
+],
+"p": [
+133,
+1,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+380,
+0,
+"BOD"
+],
+"n": [
+291,
+0,
+"NTE"
+],
+"p": [
+182,
+1,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+149,
+1,
+"BOD"
+],
+"n": [
+400,
+1,
+"NTE"
+],
+"p": [
+222,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+58,
+1,
+"BOD"
+],
+"n": [
+181,
+0,
+"NTE"
+],
+"p": [
+249,
+1,
+"CDG"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000008,
+"lat": 43.51,
+"lng": 16.44
+},
+{
+"id": "malaga",
+"name": "Malaga",
+"country": "Andalousie",
+"route": "Andalousie de l'intérieur : Caminito del Rey, Ronda, Setenil, Grazalema ; Nerja et Maro pour la mer.",
+"warn": "La Costa del Sol est bétonnée et fréquentée : l'intérêt est dans l'arrière-pays. Camping libre interdit en Andalousie.",
+"notes": "Accueil LGBT : Espagne n°1 en Europe pour les droits LGBT (ILGA 2026 : 89 %), mariage pour tous depuis 2005. Aucun souci à deux. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Malaga",
+"cp": "Campings, sauvage interdit",
+"car5": 80,
+"renter": "Wiber",
+"rating": "8,7",
+"camp": 30,
+"bnb": 75,
+"men": 30,
+"hot": 70,
+"resto": 40,
+"air": 23,
+"sun": 9,
+"sea": 17,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 2,
+"camp": 3,
+"lgbt": 5,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+99,
+1,
+"BOD"
+],
+"n": [
+259,
+0,
+"NTE"
+],
+"p": [
+142,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+140,
+1,
+"BOD"
+],
+"n": [
+261,
+0,
+"NTE"
+],
+"p": [
+234,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+99,
+1,
+"BOD"
+],
+"n": [
+206,
+1,
+"NTE"
+],
+"p": [
+128,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+132,
+1,
+"BOD"
+],
+"n": [
+111,
+0,
+"NTE"
+],
+"p": [
+220,
+1,
+"CDG"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000009,
+"lat": 36.72,
+"lng": -4.42
+},
+{
+"id": "rhodes",
+"name": "Rhodes",
+"country": "Grèce",
+"route": "Sud de l'île désert en mai : Prasonisi, Lindos tôt le matin, Tsambika, villages de Monolithos et Embonas.",
+"warn": "Le plus de soleil (11 h par jour) et le plus chaud des îles (24 °C). Direct seulement depuis Nantes, et seulement du dimanche 2 au dimanche 9 (63 €, départ 6 h). Un seul petit camping (Theologos) et camping sauvage interdit : surtout de l'Airbnb.",
+"notes": "Accueil LGBT : Grèce 11e en Europe (ILGA 2026 : 68 %), mariage pour tous depuis 2024. Îles touristiques détendues, villages plus traditionnels. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Rhodes ville",
+"cp": "Quasi aucun camping",
+"car5": 55,
+"renter": "DRIVE",
+"rating": "8,8",
+"camp": 30,
+"bnb": 60,
+"men": 25,
+"hot": 55,
+"resto": 38,
+"air": 24,
+"sun": 11,
+"sea": 19,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 3,
+"bain": 4,
+"camp": 1,
+"lgbt": 4,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+422,
+0,
+"BOD"
+],
+"n": [
+429,
+0,
+"NTE"
+],
+"p": [
+299,
+0,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+527,
+0,
+"BOD"
+],
+"n": [
+558,
+0,
+"NTE"
+],
+"p": [
+347,
+0,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+444,
+0,
+"BOD"
+],
+"n": [
+607,
+0,
+"NTE"
+],
+"p": [
+350,
+0,
+"CDG"
+]
+},
+"c0209": {
+"b": [
+263,
+0,
+"BOD"
+],
+"n": [
+63,
+1,
+"NTE"
+],
+"p": [
+293,
+0,
+"CDG"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000010,
+"lat": 36.43,
+"lng": 28.22
+},
+{
+"id": "tirana",
+"name": "Tirana",
+"country": "Albanie",
+"route": "Tirana, Berat, col de Llogara, Riviera (Dhërmi, Jalë, Himarë), Ksamil, Butrint, Syri i Kaltër, Gjirokastër.",
+"warn": "Le moins cher sur place et très peu de monde en mai. Paris : Wizz Air direct depuis Beauvais. Routes de montagne et conduite locale sportive : vérifiez que le loueur autorise les pistes. CarQ (9,2/10) est hors aérogare, avec navette.",
+"notes": "Accueil LGBT : Albanie 25e en Europe (ILGA 2026 : 41 %) : légal et protégé contre les discriminations, mais société conservatrice. Discrétion conseillée hors de Tirana, surtout dans les villages. Sur place : Prix affichés, mais beaucoup de paiements en espèces, peu d'anglais hors des zones touristiques, routes et signalisation inégales.",
+"climNote": "Sarandë, Riviera",
+"cp": "Sauvage toléré",
+"car5": 65,
+"renter": "CarQ",
+"rating": "9,2",
+"camp": 15,
+"bnb": 40,
+"men": 15,
+"hot": 40,
+"resto": 25,
+"air": 23,
+"sun": 9,
+"sea": 19,
+"tag": 0,
+"sc": {
+"calme": 5,
+"road": 5,
+"bain": 3,
+"camp": 5,
+"lgbt": 2,
+"hz": 3
+},
+"fl": {
+"c0108": {
+"b": [
+305,
+0,
+"BOD"
+],
+"n": [
+429,
+0,
+"NTE"
+],
+"p": [
+205,
+1,
+"BVA"
+]
+},
+"c0109": {
+"b": [
+344,
+0,
+"BOD"
+],
+"n": [
+430,
+0,
+"NTE"
+],
+"p": [
+235,
+1,
+"BVA"
+]
+},
+"c0208": {
+"b": [
+303,
+0,
+"BOD"
+],
+"n": [
+305,
+1,
+"NTE"
+],
+"p": [
+192,
+1,
+"BVA"
+]
+},
+"c0209": {
+"b": [
+187,
+0,
+"BOD"
+],
+"n": [
+307,
+1,
+"NTE"
+],
+"p": [
+231,
+1,
+"BVA"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000011,
+"lat": 41.33,
+"lng": 19.82
+},
+{
+"id": "marrakech",
+"name": "Marrakech",
+"country": "Maroc",
+"route": "Désert d'Agafay, Imlil et le Haut Atlas, cascades d'Ouzoud, puis Essaouira (2 h 45) pour l'océan.",
+"warn": "Pas de mer près de Marrakech et déjà 27 °C en moyenne l'après-midi. Essaouira est ventée et fraîche. Tente : pas de zone officielle, le camping sauvage est toléré dans les campagnes si on reste discret ou qu'on demande au propriétaire. Le plus simple : campings et bivouacs organisés (Agafay, Atlas), basiques et très bon marché. Contrôles de police fréquents.",
+"notes": "Accueil LGBT : Homosexualité pénalisée (article 489, jusqu'à 3 ans de prison), loi qui s'applique aussi aux touristes. Les relations hors mariage sont aussi interdites. Aucun geste d'affection en public. Sur place : Marchandage dans les souks et chez les taxis, rabatteurs et faux guides dans la médina. Le Quai d'Orsay signale des arnaques à Marrakech. Plus calme dans l'Atlas.",
+"climNote": "mer à Essaouira",
+"cp": "Bivouacs et gîtes",
+"car5": 60,
+"renter": "Alma Car Hire",
+"rating": "9,2",
+"camp": 12,
+"bnb": 45,
+"men": 10,
+"hot": 45,
+"resto": 22,
+"air": 27,
+"sun": 9,
+"sea": 17,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 4,
+"bain": 1,
+"camp": 4,
+"lgbt": 1,
+"hz": 1
+},
+"fl": {
+"c0108": {
+"b": [
+229,
+1,
+"BOD"
+],
+"n": [
+305,
+0,
+"NTE"
+],
+"p": [
+274,
+1,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+201,
+1,
+"BOD"
+],
+"n": [
+220,
+0,
+"NTE"
+],
+"p": [
+288,
+1,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+190,
+1,
+"BOD"
+],
+"n": [
+303,
+1,
+"NTE"
+],
+"p": [
+244,
+1,
+"CDG"
+]
+},
+"c0209": {
+"b": [
+175,
+1,
+"BOD"
+],
+"n": [
+177,
+0,
+"NTE"
+],
+"p": [
+239,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000012,
+"lat": 31.63,
+"lng": -8.0
+},
+{
+"id": "tenerife",
+"name": "Tenerife",
+"country": "Canaries",
+"route": "Parc du Teide (route jusqu'à 2 300 m), Masca et le massif de Teno, forêt d'Anaga au nord-est, piscines naturelles de Garachico, plages noires du sud.",
+"warn": "Le Cabildo gère 15 zones d'acampada pour tentes dans les espaces naturels, gratuites ou presque, sur réservation obligatoire en ligne. Mer à 20 °C dès mai. Le sud est très bétonné : dormez au nord et à l'ouest. Vol direct depuis Bordeaux à 137 € du samedi 1er au samedi 8, sinon depuis Nantes ou Roissy.",
+"notes": "Accueil LGBT : Espagne n°1 en Europe pour les droits LGBT (ILGA 2026 : 89 %), mariage pour tous depuis 2005. Aucun souci à deux. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Los Cristianos",
+"cp": "Zones d'acampada du Cabildo",
+"car5": 51,
+"renter": "Record go",
+"rating": "9,0",
+"camp": 5,
+"bnb": 70,
+"men": 30,
+"hot": 70,
+"resto": 40,
+"air": 21,
+"sun": 9,
+"sea": 20,
+"tag": 1,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 4,
+"camp": 4,
+"lgbt": 5,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+137,
+1,
+"BOD"
+],
+"n": [
+233,
+1,
+"NTE"
+],
+"p": [
+305,
+1,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+253,
+1,
+"BOD"
+],
+"n": [
+359,
+1,
+"NTE"
+],
+"p": [
+334,
+1,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+289,
+0,
+"BOD"
+],
+"n": [
+352,
+0,
+"NTE"
+],
+"p": [
+239,
+1,
+"CDG"
+]
+},
+"c0209": {
+"b": [
+405,
+0,
+"BOD"
+],
+"n": [
+208,
+1,
+"NTE"
+],
+"p": [
+268,
+1,
+"CDG"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000013,
+"lat": 28.29,
+"lng": -16.63
+},
+{
+"id": "algarve-faro",
+"name": "Algarve (Faro)",
+"country": "Portugal",
+"route": "Filer vers l'ouest et la Costa Vicentina (Sagres, Arrifana, Odeceixe, Aljezur), la Serra de Monchique, puis la Ria Formosa et Tavira à l'est.",
+"warn": "Vols directs bon marché de Nantes et Paris, 10 h de soleil par jour. Mais la mer est fraîche (17 °C, plus froide côté Atlantique). La côte centrale (Albufeira) est bétonnée : la Costa Vicentina est sauvage et protégée.",
+"notes": "Accueil LGBT : Portugal 12e en Europe (ILGA 2026 : 67 %), mariage pour tous. Ambiance détendue. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Faro",
+"cp": "Campings nombreux, sauvage interdit",
+"car5": 51,
+"renter": "Best Deal",
+"rating": "9,5",
+"camp": 22,
+"bnb": 70,
+"men": 25,
+"hot": 65,
+"resto": 35,
+"air": 22,
+"sun": 10,
+"sea": 17,
+"tag": 1,
+"sc": {
+"calme": 3,
+"road": 4,
+"bain": 2,
+"camp": 4,
+"lgbt": 4,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+401,
+0,
+"BOD"
+],
+"n": [
+155,
+1,
+"NTE"
+],
+"p": [
+245,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+318,
+0,
+"BOD"
+],
+"n": [
+231,
+1,
+"NTE"
+],
+"p": [
+226,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+255,
+0,
+"BOD"
+],
+"n": [
+152,
+1,
+"NTE"
+],
+"p": [
+187,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+149,
+0,
+"BOD"
+],
+"n": [
+181,
+1,
+"NTE"
+],
+"p": [
+187,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000014,
+"lat": 37.02,
+"lng": -7.93
+},
+{
+"id": "crete-heraklion",
+"name": "Crète (Héraklion)",
+"country": "Grèce",
+"route": "Plateau du Lassithi, côte sud (Matala, Agia Galini, Plakias), gorges d'Imbros, Frangokastello, puis Elafonissi et Balos à l'ouest si on pousse jusqu'à Chania.",
+"warn": "Grande île au relief spectaculaire, très calme début mai, mer à 19 °C. Arrivée le jour de la Pâque orthodoxe. Peu de campings ouverts si tôt dans la saison : vérifiez avant. Vol direct depuis Bordeaux du 1er au 9 (294 à 303 €), sinon escale par Nantes.",
+"notes": "Accueil LGBT : Grèce 11e en Europe (ILGA 2026 : 68 %), mariage pour tous depuis 2024. Zones touristiques détendues, villages plus traditionnels. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Héraklion",
+"cp": "Quelques campings, sauvage interdit",
+"car5": 46,
+"renter": "RightCars",
+"rating": "9,1",
+"camp": 25,
+"bnb": 55,
+"men": 25,
+"hot": 50,
+"resto": 35,
+"air": 23,
+"sun": 10,
+"sea": 19,
+"tag": 1,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 3,
+"camp": 3,
+"lgbt": 4,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+294,
+1,
+"BOD"
+],
+"n": [
+310,
+1,
+"NTE"
+],
+"p": [
+360,
+0,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+303,
+1,
+"BOD"
+],
+"n": [
+304,
+0,
+"NTE"
+],
+"p": [
+323,
+0,
+"CDG"
+]
+},
+"c0208": {
+"b": [
+379,
+0,
+"BOD"
+],
+"n": [
+240,
+0,
+"NTE"
+],
+"p": [
+302,
+0,
+"CDG"
+]
+},
+"c0209": {
+"b": [
+475,
+0,
+"BOD"
+],
+"n": [
+240,
+0,
+"NTE"
+],
+"p": [
+354,
+1,
+"CDG"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000015,
+"lat": 35.34,
+"lng": 25.14
+},
+{
+"id": "catane-sicile-est",
+"name": "Catane (Sicile est)",
+"country": "Italie",
+"route": "Etna, gorges de l'Alcantara, Taormina, puis le sud baroque : Syracuse, Noto, la réserve de Vendicari et Marzamemi.",
+"warn": "L'autre Sicile, très différente de Palerme : volcan, villes baroques et plages sauvages de Vendicari. Vol direct depuis Orly à 131 € du dimanche 2 au samedi 8, et 24 °C en moyenne.",
+"notes": "Accueil LGBT : Italie 36e en Europe (ILGA 2026 : 24 %) : union civile mais pas de mariage. Zones touristiques tolérantes, campagnes plus traditionnelles. Sur place : Prix affichés partout, pas de marchandage. Conduite urbaine chaotique à Catane.",
+"climNote": "Catane",
+"cp": "Campings, sauvage interdit",
+"car5": 64,
+"renter": "Rental4leisure",
+"rating": "8,5",
+"camp": 32,
+"bnb": 65,
+"men": 25,
+"hot": 65,
+"resto": 40,
+"air": 24,
+"sun": 8,
+"sea": 18,
+"tag": 1,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 3,
+"camp": 3,
+"lgbt": 3,
+"hz": 4
+},
+"fl": {
+"c0108": {
+"b": [
+161,
+0,
+"BOD"
+],
+"n": [
+122,
+0,
+"NTE"
+],
+"p": [
+157,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+191,
+0,
+"BOD"
+],
+"n": [
+269,
+0,
+"NTE"
+],
+"p": [
+195,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+166,
+0,
+"BOD"
+],
+"n": [
+122,
+0,
+"NTE"
+],
+"p": [
+131,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+196,
+0,
+"BOD"
+],
+"n": [
+269,
+0,
+"NTE"
+],
+"p": [
+169,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000016,
+"lat": 37.5,
+"lng": 15.09
+},
+{
+"id": "sardaigne-olbia",
+"name": "Sardaigne (Olbia)",
+"country": "Italie",
+"route": "Golfe d'Orosei (Cala Goloritzé, Cala Luna), routes de montagne de l'Ogliastra, archipel de La Maddalena, côte de Gallura.",
+"warn": "Eaux turquoise et routes superbes, quasi désertes avant juin. Mais la voiture est chère ici chez un bon loueur (127 €) et la mer n'est qu'à 17 °C. Variante : Cagliari, au sud, depuis Paris-Beauvais (298 €, voiture 95 €).",
+"notes": "Accueil LGBT : Italie 36e en Europe (ILGA 2026 : 24 %) : union civile mais pas de mariage. Zones touristiques tolérantes, campagnes plus traditionnelles. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Olbia",
+"cp": "Campings, sauvage interdit",
+"car5": 127,
+"renter": "GaldieriRent",
+"rating": "8,2",
+"camp": 38,
+"bnb": 85,
+"men": 30,
+"hot": 80,
+"resto": 45,
+"air": 22,
+"sun": 9,
+"sea": 17,
+"tag": 1,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 2,
+"camp": 3,
+"lgbt": 3,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+359,
+0,
+"BOD"
+],
+"n": [
+481,
+0,
+"NTE"
+],
+"p": [
+102,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+359,
+0,
+"BOD"
+],
+"n": [
+525,
+0,
+"NTE"
+],
+"p": [
+274,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+365,
+0,
+"BOD"
+],
+"n": [
+326,
+1,
+"NTE"
+],
+"p": [
+156,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+365,
+0,
+"BOD"
+],
+"n": [
+242,
+1,
+"NTE"
+],
+"p": [
+324,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000017,
+"lat": 40.92,
+"lng": 9.5
+},
+{
+"id": "madere",
+"name": "Madère",
+"country": "Portugal",
+"route": "Levadas (randonnées le long des canaux), Pico do Arieiro, forêt de Fanal, piscines naturelles de Porto Moniz, pointe de São Lourenço.",
+"warn": "Le roadtrip le plus spectaculaire, mais pas un séjour plage : 18 °C l'après-midi, 7 h de soleil, baignade surtout en piscines naturelles. Vol direct depuis Orly ou Roissy (230 à 290 €) ou Nantes (318 € du 2 au 8).",
+"notes": "Accueil LGBT : Portugal 12e en Europe (ILGA 2026 : 67 %), mariage pour tous. Ambiance détendue. Sur place : Prix affichés partout, pas de marchandage. Routes très raides et sinueuses.",
+"climNote": "Funchal",
+"cp": "Zones de camping sur autorisation",
+"car5": 67,
+"renter": "Driving Madeira",
+"rating": "9,0",
+"camp": 10,
+"bnb": 65,
+"men": 25,
+"hot": 60,
+"resto": 35,
+"air": 18,
+"sun": 7,
+"sea": 19,
+"tag": 1,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 2,
+"camp": 3,
+"lgbt": 4,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+324,
+1,
+"BOD"
+],
+"n": [
+426,
+1,
+"NTE"
+],
+"p": [
+230,
+1,
+"CDG"
+]
+},
+"c0109": {
+"b": [
+470,
+1,
+"BOD"
+],
+"n": [
+431,
+1,
+"NTE"
+],
+"p": [
+290,
+1,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+413,
+0,
+"BOD"
+],
+"n": [
+318,
+1,
+"NTE"
+],
+"p": [
+283,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+445,
+0,
+"BOD"
+],
+"n": [
+322,
+1,
+"NTE"
+],
+"p": [
+257,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000018,
+"lat": 32.65,
+"lng": -16.91
+},
+{
+"id": "fuerteventura",
+"name": "Fuerteventura",
+"country": "Canaries",
+"route": "Dunes de Corralejo, île de Lobos, plage sauvage de Cofete, villages de Betancuria et Pájara, lagunes de Sotavento.",
+"warn": "Plages immenses et presque vides, mer à 19 °C, mais l'île est très ventée et le roadtrip plus court. Camping sauvage interdit : quelques zones gratuites sur permis du Cabildo, ouvertes à certaines dates seulement.",
+"notes": "Accueil LGBT : Espagne n°1 en Europe pour les droits LGBT (ILGA 2026 : 89 %), mariage pour tous depuis 2005. Aucun souci à deux. Sur place : Prix affichés partout, pas de marchandage.",
+"climNote": "Puerto del Rosario",
+"cp": "Quelques zones sur permis",
+"car5": 59,
+"renter": "GoByCar",
+"rating": "8,8",
+"camp": 10,
+"bnb": 75,
+"men": 30,
+"hot": 70,
+"resto": 40,
+"air": 23,
+"sun": 9,
+"sea": 19,
+"tag": 1,
+"sc": {
+"calme": 4,
+"road": 3,
+"bain": 4,
+"camp": 2,
+"lgbt": 5,
+"hz": 5
+},
+"fl": {
+"c0108": {
+"b": [
+209,
+0,
+"BOD"
+],
+"n": [
+134,
+1,
+"NTE"
+],
+"p": [
+271,
+1,
+"ORY"
+]
+},
+"c0109": {
+"b": [
+283,
+0,
+"BOD"
+],
+"n": [
+416,
+1,
+"NTE"
+],
+"p": [
+328,
+0,
+"ORY"
+]
+},
+"c0208": {
+"b": [
+267,
+0,
+"BOD"
+],
+"n": [
+195,
+0,
+"NTE"
+],
+"p": [
+238,
+1,
+"ORY"
+]
+},
+"c0209": {
+"b": [
+341,
+0,
+"BOD"
+],
+"n": [
+475,
+0,
+"NTE"
+],
+"p": [
+343,
+1,
+"ORY"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 1796900000019,
+"lat": 28.36,
+"lng": -14.05
+}
+],
+"days": [
+{
+"id": "d20270502",
+"date": "2027-05-02",
+"place": "Lisbonne",
+"night": "airbnb",
+"km": 0,
+"notes": "note Lisbonne",
+"lat": 38.7223,
+"lng": -9.1393
+},
+{
+"id": "d20270503",
+"date": "2027-05-03",
+"place": "Lisbonne",
+"night": "airbnb",
+"km": 0,
+"notes": "note Lisbonne",
+"lat": 38.7223,
+"lng": -9.1393
+},
+{
+"id": "d20270504",
+"date": "2027-05-04",
+"place": "São Martinho do Porto (près de Nazaré)",
+"night": "tente",
+"km": 130,
+"notes": "note São Martinho do Porto (près de Nazaré)",
+"lat": 39.5126,
+"lng": -9.1376
+},
+{
+"id": "d20270505",
+"date": "2027-05-05",
+"place": "Costa Nova (près d'Aveiro)",
+"night": "tente",
+"km": 200,
+"notes": "note Costa Nova (près d'Aveiro)",
+"lat": 40.6129,
+"lng": -8.7514
+},
+{
+"id": "d20270506",
+"date": "2027-05-06",
+"place": "Porto",
+"night": "airbnb",
+"km": 80,
+"notes": "note Porto",
+"lat": 41.1496,
+"lng": -8.611
+},
+{
+"id": "d20270507",
+"date": "2027-05-07",
+"place": "Porto",
+"night": "airbnb",
+"km": 0,
+"notes": "note Porto",
+"lat": 41.1496,
+"lng": -8.611
+},
+{
+"id": "d20270508",
+"date": "2027-05-08",
+"place": "Aéroport de Porto, vol retour",
+"night": "",
+"km": 0,
+"notes": "note Aéroport de Porto, vol retour",
+"lat": 41.2481,
+"lng": -8.6814
+}
+]
+}

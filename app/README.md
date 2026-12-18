@@ -1,0 +1,40 @@
+# Carnet de voyages — l'application
+
+Le carnet vit sur claude.ai, comme une page Claude (artefact) avec sa base de données partagée à deux. Ce dossier en garde les sources, l'assemblage et les tests. Vos voyages ne sont pas ici : ils restent dans la base du carnet, sur claude.ai.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `src/page.html` | La page : styles, en-tête, navigation. Se termine par l'ouverture du script. |
+| `src/0-geo.js` | Les côtes de l'Europe et de la Méditerranée (Natural Earth 1:50m, domaine public), simplifiées. |
+| `src/0-core.js` | Outils, accès à la base, moteur de calcul du budget (boucle ou aller simple), navigation. |
+| `src/1-voyage-rever.js` | Accueil, aperçu d'un voyage, fiche destination, ajout et modification d'une destination. |
+| `src/2-choisir-preparer-partir.js` | Choisir (duel, dates), Préparer (itinéraire, liste), Partir (dépenses). |
+| `src/3-reglages-sauvegarde.js` | Réglages du voyage, export et import d'une sauvegarde. |
+| `src/4-reservations-jour-carte.js` | Réservations, page « Aujourd'hui », carte de l'itinéraire, souvenirs, agenda (.ics). |
+| `src/5-v5-reve-prix-pdf.js` | Rêver (ambiances, carte des envies, tri en glissant), recherche par Claude, suivi des prix, confirmations jointes, carnet de route et carnet souvenir en PDF. |
+| `src/9-boot.js` | Démarrage. |
+| `vendor/jspdf.umd.min.js` | jsPDF 2.x (licence MIT), chargé seulement au moment d'un export PDF. |
+| `dist/` | Ce qui est mis en ligne : `index.html` et `jspdf.umd.min.js`. |
+| `tests/` | Tests des parcours principaux, avec des données d'exemple (`tests/fixtures`). |
+| `tasks/` | Consignes des deux tâches programmées (recherche de destinations, suivi des prix). |
+
+## Assembler et tester
+
+```
+cd app
+npm install
+npm test        # assemble dist/ puis vérifie les parcours
+```
+
+`npm run build` assemble seulement. Les tests tournent aussi sur GitHub à chaque modification de `app/` (onglet Actions).
+
+## Mettre à jour le carnet en ligne
+
+Demandez-le à Claude dans la conversation du carnet : il publie `dist/index.html` et `dist/jspdf.umd.min.js` dans l'artefact « Carnet de voyages ». Les données restent en place.
+
+## Données
+
+- Base du carnet : `trips/{voyage}` avec ses collections `dests`, `days`, `items`, `exp`, `bk` (réservations), `mem` (souvenirs), `px` (relevés de prix).
+- Ce qui vient de la base, de Claude ou des pages web est toujours échappé avant affichage.

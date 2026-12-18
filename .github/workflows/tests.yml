@@ -1,0 +1,25 @@
+name: Tests du carnet
+
+on:
+  push:
+    paths: [ "app/**", ".github/workflows/tests.yml" ]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Vérifier que dist/ est à jour
+        run: git diff --exit-code -- dist/ || (echo "dist/ n'est pas à jour : lancez npm run build et validez le résultat" && exit 1)
