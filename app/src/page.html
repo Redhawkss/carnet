@@ -501,6 +501,15 @@ dialog.dkd{width:min(460px,100vw);background:var(--bg)}
  .idea{scroll-snap-align:start}
  .filters{gap:8px}.filters .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.filters .seg button{white-space:nowrap;padding:0 11px;font-size:13.5px}
 }
+/* V5.2 */
+.ch5{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:18px 24px;align-items:center;padding:0 22px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);margin-bottom:28px}
+.ch5 .art{height:100%;min-height:130px}.ch5>div{display:grid;gap:4px;padding:16px 0}
+.ch5-n{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.05}.ch5-p{font-family:var(--serif);font-size:24px;font-weight:600}.ch5-p small{font-family:Inter,sans-serif;font-size:13px;font-weight:400;color:var(--mut)}
+@media(max-width:640px){.ch5{grid-template-columns:1fr;padding:0}.ch5 .art{min-height:110px}.ch5>div,.ch5>.btn{margin:0 18px}.ch5>.btn{margin-bottom:18px;justify-self:start}}
+.side .art{position:relative}.side .m5{position:absolute}
+.mt5{display:inline-flex;gap:3px;vertical-align:middle}.mt5 i{width:14px;height:6px;border-radius:3px;background:var(--line)}.mt5 i.on{background:var(--ink)}
+.drow .w .mt5 i.on{background:var(--acc)}
+.hero5{display:grid;gap:6px;margin-top:4px}.hp5{display:block;font-size:13.5px;color:var(--mut)}.hp5 .spk{width:64px;height:18px;vertical-align:middle;margin-right:8px}.hp5 .dn{color:var(--ok)}.hp5 .up{color:var(--bad)}.hp5 b{color:var(--ink)}
 </style>
 
 <dialog id="dlg"></dialog>

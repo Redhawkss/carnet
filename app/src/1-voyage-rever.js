@@ -71,7 +71,7 @@ function vTrip(t){
  const cheapest=R.length?R.reduce((a,b)=>b.t<a.t?b:a):null,under=R.filter(r=>r.t<=cap).length,BG=P&&!P.noFlight?budget(t,P):{total:0,sure:0};
  m.innerHTML=`<section class="hero"><span class="art">${tripArt(t)}</span><div class="hb"><span class="pill ink" style="justify-self:start">${esc(STATUS[t.status]||"Rêver")}</span><h1>${esc(t.name)}</h1>
   ${dd!=null&&dd>=0?`<div class="count">${dd===0?"Aujourd'hui":"J−"+dd}<small>${P?`départ ${esc(dLong(dep))} pour ${esc(P.d.name)}`:`départ possible dès le ${esc(dLong(t.start))}`}</small></div>`:""}
-  <span class="mut" style="font-size:14px">${esc(dDay(t.start))} → ${esc(dDay(t.end))} · ${+t.travellers||2} voyageurs${isFinite(cap)?" · budget "+eur(cap):""}</span>${P&&!P.noFlight?`<a class="btn sm" href="#jour" style="justify-self:start;margin-top:6px">${ongoing(t)?"Aujourd'hui":"Le voyage jour par jour"}</a>`:""}</div></section>
+  <span class="mut" style="font-size:14px">${esc(dDay(t.start))} → ${esc(dDay(t.end))} · ${+t.travellers||2} voyageurs${isFinite(cap)?" · budget "+eur(cap):""}</span>${P?.d?`<span class="hero5">${climRow(P.d)}${(()=>{const H=P.c?pxHist(P.d.id,P.c.id,P.o).map(x=>+x.fl):[];return H.length?`<span class="hp5">${H.length>1?spark(H,64,18):""}Vols ${eur(H[H.length-1])} par personne${H.length>1?` · ${trendTxt(H)}`:""}</span>`:""})()}</span>`:""}${P&&!P.noFlight?`<a class="btn sm" href="#jour" style="justify-self:start;margin-top:6px">${ongoing(t)?"Aujourd'hui":"Le voyage jour par jour"}</a>`:""}</div></section>
  <nav class="stepper" aria-label="Avancement">${st.map(([h,l,s],i)=>`<a href="#${h}" class="${i<stage?"done":""}${i===stage?" now":""}"><b>${l}</b><span>${s}</span></a>`).join("")}</nav>
  <div class="two"><section class="card"><h2 style="font-size:26px;margin-bottom:4px">Prochaines étapes</h2>${T.length?`<ol class="todo">${T.slice(0,4).map((x,i)=>`<li><span class="n">${i+1}</span><span class="t">${esc(x[1])}<small>${esc(x[2])}</small></span><a class="btn sm" href="#${x[0]}"${x[3]?" data-resa":""}>Ouvrir</a></li>`).join("")}</ol>`:`<p class="mut">Tout est prêt. Bon voyage.</p>`}</section>
  <section class="card"><h2 style="font-size:26px;margin-bottom:10px">Budget</h2>${P?`<div class="big">${P.noFlight?"–":eur(BG.total)}</div><div class="meter"><span class="${BG.total>cap?"ov":""}" style="width:${isFinite(cap)?Math.min(100,BG.total/cap*100):0}%"></span>${BG.sure?`<span class="sure2" style="width:${isFinite(cap)?Math.min(100,BG.sure/cap*100):0}%"></span>`:""}</div><p class="note">${P.noFlight?"Prix des vols à compléter pour ces dates. ":""}Prévu pour ${esc(P.d.name)}${isFinite(cap)?`, sur ${eur(cap)}`:""}. ${BG.sure?eur(BG.sure)+" déjà réservés. ":""}${spent?eur(spent)+" dépensés.":""}</p>`
@@ -93,9 +93,14 @@ function dreamList(t,cf){
  const act=R.filter(r=>myPick(r.d)>=0).sort((a,b)=>keyF(a)-keyF(b)),outs=R.filter(r=>myPick(r.d)<0).sort((a,b)=>keyF(a)-keyF(b));
  return{list:[...act,...outs],cnt,miss,cap};
 }
-function setPick(t,d,v){if(!me){toast("Connectez-vous pour trier");return Promise.resolve()}const cur=myPick(d);return patch(`trips/${t.id}/dests/${d.id}`,{votes:{...(d.votes||{}),[me]:cur===v?0:v}})}
+function setPick(t,d,v){if(!me){toast("Connectez-vous pour trier");return Promise.resolve()}return setVote(t,d.id,myPick(d)===v?0:v)}
+/* write my own picks document; the local copy is updated first so the screen follows at once */
+function setVote(t,destId,v){if(!me)return Promise.resolve();const cur=S.votes.find(x=>x.id===me),picks={};
+ for(const d of S.dests){const p=pickOf(me,d);if(p)picks[d.id]=p}Object.assign(picks,cur?.picks||{});picks[destId]=v;
+ const doc={id:me,picks};const i=S.votes.findIndex(x=>x.id===me);if(i>=0)S.votes[i]=doc;else S.votes.push(doc);
+ return put(`trips/${t.id}/votes/${me}`,doc)}
 function bindCards(t,root){
- root.querySelectorAll(".dcard").forEach(c=>{const d=S.dests.find(x=>x.id===c.dataset.d);if(!d)return;
+ root.querySelectorAll(".dcard,.dc5").forEach(c=>{const d=S.dests.find(x=>x.id===c.dataset.d);if(!d)return;
   c.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDest(t,d));
   c.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>setPick(t,d,+b.dataset.pick))});
 }
@@ -178,7 +183,7 @@ Propose 6 destinations auxquelles ces voyageurs n'auraient pas forcément pensé
   dl.querySelectorAll("[data-idea]").forEach(b=>b.onclick=async()=>{const x=ideas[+b.dataset.idea];const d=await claudeDest(t,x.name);if(d){d.tag=1;editDest(t,null,d)}})};
  openDlg(draw(),bind);
 }
-function editDest(t,d,pre,tab0){
+function editDest(t,d,pre,tab0){setTimeout(()=>{if(dlg.open&&d)DLGCTX={k:"dest",id:d.id,tab:dlg.querySelector("[data-tab].pri")?.dataset.tab||tab0}},0);
  const x={...(d||{}),...(pre||{})},isNew=!d,v=k=>esc(x[k]??"");
  const same=t.origins.every(o=>{const a=t.combos.map(c=>JSON.stringify(x.fl?.[c.id]?.[o.id]||null));return a.every(y=>y===a[0])});
  const inp=(k,l)=>`<label class="fld"><span>${l}</span><input name="${k}" type="number" step="any" min="0" value="${v(k)}"></label>`;
@@ -223,5 +228,7 @@ function editDest(t,d,pre,tab0){
    for(const c of t.combos){o.ow.fl[c.id]={};for(const r of t.origins){const k=`ow|${c.id}|${r.id}`,p=num(f.get(k+"|p"));if(p>0)o.ow.fl[c.id][r.id]=[Math.round(p),f.get(k+"|d")?1:0,str(f.get(k+"|a"),4).toUpperCase().trim(),str(f.get(k+"|b"),4).toUpperCase().trim(),f.get(k+"|s")==="ba"?"ba":"ab"]}}
    o.est={fl:!!f.get("estfl"),car:!!f.get("estcar")};
    const id=o.id||nid();o.id=id;o.votes=o.votes||x.votes||{};if(!o.created)o.created=Date.now();
-   put(`trips/${t.id}/dests/${id}`,o).then(()=>{if(isNew){closeDlg();toast(o.name+" ajoutée")}else{openDest(t,o);toast("Fiche enregistrée")}})}});
+   /* an existing fiche: write only the fields changed in this form, so a price updated meanwhile (or anything else) is kept */
+   let w;if(isNew||!d)w=put(`trips/${t.id}/dests/${id}`,o);else{const ch={};for(const k of Object.keys(o))if(k!=="votes"&&k!=="created"&&JSON.stringify(o[k])!==JSON.stringify(d[k]))ch[k]=o[k];w=Object.keys(ch).length?patch(`trips/${t.id}/dests/${id}`,ch):Promise.resolve()}
+   w.then(()=>{if(isNew){closeDlg();toast(o.name+" ajoutée")}else{const cur=S.dests.find(y=>y.id===id);openDest(t,{...(cur||d),...o,votes:(cur||d).votes});toast("Fiche enregistrée")}})}});
 }

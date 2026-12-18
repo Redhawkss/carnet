@@ -35,6 +35,10 @@ function fitProj(P,W,H,pad,minSpan){
 }
 function landPath(pr){const v=pr.view;return land().filter(r=>!(r.b[2]<v[0]||r.b[0]>v[2]||r.b[3]<v[1]||r.b[1]>v[3])).map(r=>{let s="",lx=null,ly=null;for(const[lo,la]of r.pts){const x=pr.X(lo),y=pr.Y(la);if(lx!==null&&Math.abs(x-lx)<.7&&Math.abs(y-ly)<.7)continue;s+=(s?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);lx=x;ly=y}return s?s+"Z":""}).join("")}
 
+/* ---------- one price per destination: once it is chosen, the plan's full budget everywhere ---------- */
+function planCost(t){if(!t?.chosen)return null;const Pl=planEst(t);return Pl&&!Pl.noFlight?budget(t,Pl).total:null}
+const costOf=(t,r,pc)=>t.chosen===r.d.id&&pc!=null?pc:r.t;
+
 /* ---------- dream: badges, cards ---------- */
 function badgesOf(t,list,cap){
  const act=list.filter(r=>myPick(r.d)>=0),B={},add=(r,c,l)=>{if(r)(B[r.d.id]=B[r.d.id]||[]).push([c,l])};
@@ -46,19 +50,19 @@ function badgesOf(t,list,cap){
  return B;
 }
 const climRow=d=>(d.sun||d.air||d.sea)?`<span class="cl5">${d.sun?`<span title="Ensoleillement moyen par jour">${ic("sun")}${esc(d.sun)} h</span>`:""}${d.air?`<span title="Température moyenne en journée">${ic("thermo")}${esc(d.air)}°</span>`:""}${d.sea?`<span title="Température de la mer">${ic("wave")}${esc(d.sea)}°</span>`:""}</span>`:"";
-function cardV5(t,r,cap,bd){
- const d=r.d,mp=myPick(d),tp=theirPick(t,d),pn=partner(t),love=pn&&isLove(t,d),pct=Math.round((r.sc||0)*20);
+function cardV5(t,r,cap,bd,pc){
+ const d=r.d,cost=costOf(t,r,pc),mp=myPick(d),tp=theirPick(t,d),pn=partner(t),love=pn&&isLove(t,d),pct=Math.round((r.sc||0)*20);
  return `<article class="dc5${r.t>cap?" over":""}${mp<0?" dropped":""}${t.chosen===d.id?" chosen":""}" data-d="${esc(d.id)}">
  <button class="a5 art" data-open aria-label="Détail de ${esc(d.name)}">${art(d.kind||guessKind(d.name,d.country),d.name)}<span class="m5" title="Match : vos critères pondérés et le budget comparé aux autres destinations"><b>${pct}</b>% match</span>${love?`<span class="l5">${ic("heart")}à deux</span>`:t.chosen===d.id?`<span class="l5">choisie</span>`:d.tag?`<span class="l5 nw">nouveau</span>`:""}</button>
  <div class="b5"><button class="t5" data-open tabindex="-1"><h3>${esc(d.name)}</h3><span class="ct">${esc(d.country||"")}</span></button>
-  <div class="p5"><b>${eur(r.t)}</b><span>${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}${r.t>cap?' · <em>au-dessus du budget</em>':""}</span></div>
+  <div class="p5"><b>${eur(cost)}</b><span>${cost!==r.t?"votre plan, tout compris":`${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}`}${cost>cap?' · <em>au-dessus du budget</em>':""}</span></div>
   ${climRow(d)}
   ${(bd||[]).length?`<div class="bd5">${bd.map(([c,l])=>`<span class="bdg ${c}">${esc(l)}</span>`).join("")}</div>`:""}
   <div class="picks"><button class="pk keep" data-pick="1" aria-pressed="${mp>0}">${ic("heart")}Garder</button><button class="pk drop" data-pick="-1" aria-pressed="${mp<0}" aria-label="Écarter ${esc(d.name)}">${ic("x")}</button>${pn?`<span class="them">${esc(who(pn))}<br><b>${tp>0?"garde":tp<0?"écarte":"n'a pas trié"}</b></span>`:""}</div></div></article>`;
 }
 
 /* ---------- dream: map of wishes ---------- */
-function dreamMap(t,list,cap){
+function dreamMap(t,list,cap,pc){
  const P=list.filter(r=>hasLL(r.d)),miss=list.length-P.length;
  if(!P.length)return `<div class="mapc empty2"><p>Les destinations n'ont pas encore de position.</p>${sample?`<button class="btn sm" data-geod>${ic("spark")}Les placer</button>`:""}</div>`;
  const W=760,H=470,pr=fitProj(P.map(r=>({lat:+r.d.lat,lng:+r.d.lng})),W,H,48,8);
@@ -67,10 +71,10 @@ function dreamMap(t,list,cap){
  const hit=b=>b.x1>W-4||b.x0<4||b.y0<4||b.y1>H-4||boxes.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0);
  let grid="";for(let la=Math.ceil(pr.view[1]/5)*5;la<=pr.view[3];la+=5){const y=pr.Y(la);grid+=`<path d="M0 ${y.toFixed(1)}H${W}" class="gl"/><text x="6" y="${(y-4).toFixed(1)}" class="gt">${la}°</text>`}
  /* best matches get their label first; each label tries right, left, above, below */
- for(const q of [...pos].sort((a,b)=>b.pct-a.pct)){const lbl=q.r.d.name,sub=eur(q.r.t),w=Math.max(lbl.length*8.4,sub.length*7)+6,{x,y,rad}=q;
+ for(const q of [...pos].sort((a,b)=>b.pct-a.pct)){const lbl=q.r.d.name,sub=eur(costOf(t,q.r,pc)),w=Math.max(lbl.length*8.4,sub.length*7)+6,{x,y,rad}=q;
   const C=[["start",x+rad+5,y-1,{x0:x+rad+3,x1:x+rad+5+w,y0:y-15,y1:y+17}],["end",x-rad-5,y-1,{x0:x-rad-5-w,x1:x-rad-3,y0:y-15,y1:y+17}],["middle",x,y-rad-20,{x0:x-w/2,x1:x+w/2,y0:y-rad-34,y1:y-rad-3}],["middle",x,y+rad+15,{x0:x-w/2,x1:x+w/2,y0:y+rad+2,y1:y+rad+33}]];
   const c=C.find(k=>!hit(k[3]));if(c){boxes.push(c[3]);q.lab={anc:c[0],tx:c[1],ty:c[2],lbl,sub}}}
- const pins=[...pos].sort((a,b)=>a.pct-b.pct).map(q=>{const r=q.r,d=r.d,{x,y,rad,pct}=q,over=r.t>cap,love=partner(t)&&isLove(t,d),mine=myPick(d)>0,out=myPick(d)<0,L=q.lab,sub=eur(r.t);
+ const pins=[...pos].sort((a,b)=>a.pct-b.pct).map(q=>{const r=q.r,d=r.d,{x,y,rad,pct}=q,over=costOf(t,r,pc)>cap,love=partner(t)&&isLove(t,d),mine=myPick(d)>0,out=myPick(d)<0,L=q.lab,sub=eur(costOf(t,r,pc));
   return {pct,html:`<g class="pin${over?" over":""}${love?" love":mine?" mine":""}${out?" out":""}${t.chosen===d.id?" ch":""}" data-pin="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)}, ${esc(sub)}, ${pct} % de match"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad+9).toFixed(1)}" class="hit"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" class="dot"/>${love?`<path d="M${x.toFixed(1)} ${(y+3).toFixed(1)}c-2.6-1.6-4-3.2-4-5a2 2 0 0 1 4-1 2 2 0 0 1 4 1c0 1.8-1.4 3.4-4 5z" class="hrt"/>`:""}${L?`<text x="${L.tx.toFixed(1)}" y="${L.ty.toFixed(1)}" text-anchor="${L.anc}" class="pl">${esc(L.lbl)}</text><text x="${L.tx.toFixed(1)}" y="${(L.ty+14).toFixed(1)}" text-anchor="${L.anc}" class="ps">${esc(L.sub)}</text>`:""}<title>${esc(d.name)} · ${esc(sub)}</title></g>`}});
  return `<figure class="mapc dm"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Carte des envies"><rect width="${W}" height="${H}" class="sea"/><path d="${landPath(pr)}" class="land"/>${grid}${pins.map(p=>p.html).join("")}</svg>
  <figcaption><span class="lg"><i class="lg-in"></i>dans le budget</span><span class="lg"><i class="lg-ov"></i>au-dessus</span>${partner(t)?`<span class="lg"><i class="lg-lv"></i>coup de cœur à deux</span>`:`<span class="lg"><i class="lg-mn"></i>gardée</span>`}<span class="lg">taille : match</span>${miss?`<span>· ${miss} sans position</span>${sample?` <button class="btn ghost sm" data-geod>Placer</button>`:""}`:""}</figcaption></figure>`;
@@ -109,7 +113,7 @@ function researchBanner(t){
  if(r.status==="pending"||r.status==="running")return `<div class="rs5"><span class="lo"><i></i><i></i><i></i></span><div><b>${r.status==="running"?"Claude fait la recherche en ce moment":"Recherche demandée à Claude"}</b><span>${esc(r.ask||"")}</span><small>${r.status==="running"?"Les fiches arrivent au fil de l'eau.":`Demandée le ${esc(dDay(r.at))} · elle se fait le soir, depuis votre ordinateur avec l'appli Claude ouverte.`}</small></div>${r.status==="pending"?`<button class="btn ghost sm" id="rsx">Annuler</button>`:""}</div>`;
  return `<div class="rs5 ${r.status==="done"?"ok":"err"}"><div><b>${r.status==="done"?"Recherche terminée":"La recherche n'a pas abouti"}</b><span>${esc(r.note||"")}</span></div>${r.status==="done"?"":`<button class="btn sm" id="rsre">Relancer</button>`}<button class="btn ${r.status==="done"?"":"ghost "}sm" id="rsok">OK</button></div>`;
 }
-function researchDlg(t,preset){
+function researchDlg(t,preset){setTimeout(()=>{if(dlg.open)DLGCTX={k:"rs"}},0);
  const base=preset||(t.notes?`Trouver 6 à 8 destinations qui correspondent à : ${t.notes}`:"Trouver 6 à 8 destinations qui nous correspondent");
  openDlg(`<form id="rsf"><div class="dh"><h2>Recherche avec les vrais prix</h2>${xBtn}</div><div class="dbody">
  <label class="fld"><span>Ce que vous cherchez</span><textarea name="ask" rows="4" required>${esc(base)}</textarea></label>
@@ -119,7 +123,7 @@ function researchDlg(t,preset){
   dl.querySelector("#rsf").onsubmit=e=>{e.preventDefault();const ask=str(new FormData(e.target).get("ask"),600).trim();if(!ask)return;patch("trips/"+t.id,{research:{status:"pending",ask,at:today(),by:me||""}});closeDlg();toast("Recherche demandée à Claude")}});
 }
 function vDreamV5(t){
- const m=$("#main"),cf=cfg(),{list,cnt,miss,cap}=dreamList(t,cf),dv=lsGet("carnet.dv","cards"),B=badgesOf(t,list,cap);
+ const m=$("#main"),cf=cfg(),{list,cnt,miss,cap}=dreamList(t,cf),dv=lsGet("carnet.dv","cards"),B=badgesOf(t,list,cap),pc=planCost(t);
  const under=list.filter(r=>r.t<=cap&&myPick(r.d)>=0).length;
  m.innerHTML=`<div class="ph dh5"><span class="eye">${esc(t.name)}</span><h1>Rêver</h1>
  <p>${list.length?`${list.length} destination${list.length>1?"s":""}, ${under} dans le budget${cnt.love?`, ${cnt.love} coup${cnt.love>1?"s":""} de cœur`:""}.`:"Commencez par une ambiance, une destination, ou laissez Claude chercher pour vous."} Budget en plus de vos dépenses habituelles, pour ${+t.travellers||2} voyageurs.</p>
@@ -133,7 +137,7 @@ function vDreamV5(t){
  <div class="filters"><div class="seg" data-dvseg role="group" aria-label="Affichage"><button type="button" data-dv="cards" aria-pressed="${dv!=="map"}">${ic("cards")}Cartes</button><button type="button" data-dv="map" aria-pressed="${dv==="map"}">${ic("map")}Carte</button></div>
   ${SEGS("filter",[["all",`Toutes ${cnt.all}`],["love",`Coups de cœur ${cnt.love}`],["todo",`À trier ${cnt.todo}`],["out",`Écartées ${cnt.out}`]],cf.filter)}
   <label class="srt">Trier par<select class="in" id="sort">${[["t","budget total"],["n","prix par nuit"],["s","match"]].map(o=>`<option value="${o[0]}"${cf.sort===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label></div>
- ${dv==="map"?dreamMap(t,list,cap):`<div class="grid5">${list.map(r=>cardV5(t,r,cap,B[r.d.id])).join("")}<button class="addc" id="add2">${ic("plus").replace("<svg",'<svg style="width:26px;height:26px"')}<b>Ajouter une destination</b><span style="font-size:13.5px">${"Un nom suffit : Claude prépare la fiche."}</span></button></div>`}`:`<div class="empty5"><button class="btn pri" id="add2">${ic("plus")}Ajouter une destination</button></div>`}
+ ${dv==="map"?dreamMap(t,list,cap,pc):`<div class="grid5">${list.map(r=>cardV5(t,r,cap,B[r.d.id],pc)).join("")}<button class="addc" id="add2">${ic("plus").replace("<svg",'<svg style="width:26px;height:26px"')}<b>Ajouter une destination</b><span style="font-size:13.5px">${"Un nom suffit : Claude prépare la fiche."}</span></button></div>`}`:`<div class="empty5"><button class="btn pri" id="add2">${ic("plus")}Ajouter une destination</button></div>`}
  ${miss.length?`<div class="miss"><b>${miss.length} destination${miss.length>1?"s":""} sans prix de vol pour ${cf.combo==="best"&&cf.origin==="best"?"ces réglages":"ces dates ou ce départ"}</b>${miss.map(d=>`<button class="btn sm" data-miss="${esc(d.id)}">${esc(d.name)}</button>`).join("")}</div>`:""}`;
  m.querySelectorAll("[data-miss]").forEach(b=>b.onclick=()=>{const d=S.dests.find(x=>x.id===b.dataset.miss);d&&editDest(t,d,null,"f")});
  m.querySelectorAll("[data-dv]").forEach(b=>b.onclick=()=>{lsSet("carnet.dv",b.dataset.dv);render()});
@@ -175,21 +179,21 @@ function swipeDeck(t){
    c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;set(dx)};
    c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>110)fly(dx>0?1:-1);else{c.style.transition="transform .2s ease";set(0)}};
    dl.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const v=+b.dataset.s;v?fly(v):act(0)});
-   dl.querySelector("#dk-undo").onclick=()=>{const h=hist.pop();if(!h)return;i--;const dd=S.dests.find(x=>x.id===h.id);if(dd){setPick(t,{...dd,votes:{...(dd.votes||{}),[me]:h.v}},h.v);dd.votes={...(dd.votes||{}),[me]:0}}h.v>0?kept--:out--;draw()};
+   dl.querySelector("#dk-undo").onclick=()=>{const h=hist.pop();if(!h)return;i--;setVote(t,h.id,0);h.v>0?kept--:out--;draw()};
    dl.onkeydown=e=>{if(e.key==="ArrowLeft")fly(-1);if(e.key==="ArrowRight")fly(1)};c.focus()});
  };
  const act=v=>{const d=cur();if(!d)return;
   if(!v){if(later.has(d.id))i++;else{later.add(d.id);queue.push(queue.splice(i,1)[0])}draw();return}
-  hist.push({id:d.id,v});i++;d.votes={...(d.votes||{}),[me]:v};setPick(t,{...d,votes:{...d.votes,[me]:0}},v);v>0?kept++:out++;
+  hist.push({id:d.id,v});i++;setVote(t,d.id,v);v>0?kept++:out++;
   if(v>0&&theirPick(t,d)>0){openDlg(`<div class="match5"><span>${ic("heart")}</span><h2>C'est un match</h2><p>${esc(who(partner(t)))} a aussi gardé ${esc(d.name)}.</p></div>`);setTimeout(draw,1300)}else draw()};
  if(!queue.length){toast("Tout est déjà trié");return}
  draw();
 }
 
 /* ---------- new trip, in three steps ---------- */
-function newTrip(){
- const d0=addD(today(),60),W={step:1,name:"",start:d0,end:addD(d0,7),flex:false,trav:2,cap:1200,orig:["Bordeaux","Nantes","Paris"],moods:[],crit:["calme","road","bain","lgbt"],notes:"",research:true};
- const draw=()=>{const st=W.step;openDlg(`<form id="nw"><div class="dh"><h2>Nouveau voyage</h2><span class="nw-st" aria-label="Étape ${st} sur 3">${[1,2,3].map(n=>`<i class="${n<=st?"on":""}"></i>`).join("")}</span>${xBtn}</div><div class="dbody">
+function newTrip(W0){
+ const d0=addD(today(),60),W=W0&&W0.step?W0:{step:1,name:"",start:d0,end:addD(d0,7),flex:false,trav:2,cap:1200,orig:["Bordeaux","Nantes","Paris"],moods:[],crit:["calme","road","bain","lgbt"],notes:"",research:true};
+ const draw=()=>{const st=W.step;setTimeout(()=>{if(dlg.open)DLGCTX={k:"nw",W}},0);openDlg(`<form id="nw"><div class="dh"><h2>Nouveau voyage</h2><span class="nw-st" aria-label="Étape ${st} sur 3">${[1,2,3].map(n=>`<i class="${n<=st?"on":""}"></i>`).join("")}</span>${xBtn}</div><div class="dbody">
  ${st===1?`<h3 class="nw-q">Quand ?</h3><label class="fld"><span>Un nom pour ce voyage</span><input name="name" required autofocus value="${esc(W.name)}" placeholder="Ex. Grèce en septembre"></label>
   <div class="cols"><label class="fld"><span>Départ au plus tôt</span><input type="date" name="start" value="${W.start}" required></label><label class="fld"><span>Retour au plus tard</span><input type="date" name="end" value="${W.end}" required></label></div>
   <label class="chk"><input type="checkbox" name="flex"${W.flex?" checked":""}> Dates souples : comparer aussi un jour plus tard au départ et un jour plus tôt au retour</label>`:""}
@@ -342,4 +346,23 @@ async function memoryBook(t){
   if(m.text){doc.setFont("times","italic");doc.setFontSize(17);doc.setTextColor(...INK);for(const l of doc.splitTextToSize(pdfT(m.text),Wp-2*M)){doc.text(l,M,y);y+=24}}}
  if(!n){toast("Ajoutez d'abord une photo ou une phrase à un jour");return}
  try{await downloads.save({filename:pdfT(`Carnet souvenir ${(d?.name||t.name).replace(/[^\p{L}\p{N} -]/gu," ")}`).replace(/\s+/g," ").trim()+".pdf",data:doc.output("arraybuffer")})}catch(e){if(e?.code!=="declined")toast("Le PDF n'a pas pu être enregistré")}
+}
+
+/* ---------- keep typing across a new version of the carnet ---------- */
+let DLGCTX=null,HOTD=null,hotDone=false;
+function hotState(){const f=dlg.open?dlg.querySelector("form"):null,vals={};
+ if(f)for(const e of f.elements){if(!e.name||/^(file|hidden|submit|button)$/.test(e.type))continue;vals[e.name]=e.type==="checkbox"?e.checked:e.value}
+ return{tid:S.tid,hash:location.hash,ctx:dlg.open&&DLGCTX?JSON.parse(JSON.stringify(DLGCTX)):null,vals}}
+function hotRestore(){
+ if(hotDone||!HOTD||!S.ready)return;const t=trip();if(!t||t.id!==HOTD.tid)return;const c=HOTD.ctx;
+ const ready=c.k==="dest"?S.dests.some(d=>d.id===c.id):c.k==="bk"?S.dests.length>0:true;if(!ready)return;
+ hotDone=true;const V=HOTD.vals||{};HOTD=null;
+ try{if(c.k==="dest"){const d=S.dests.find(x=>x.id===c.id);d&&editDest(t,d,null,c.tab)}
+  else if(c.k==="bk"){const Pl=planEst(t),p=Pl&&budget(t,Pl).posts.find(x=>x.key===c.key);p&&bkDialog(t,p)}
+  else if(c.k==="rs")researchDlg(t,V.ask);
+  else if(c.k==="nw"){newTrip(c.W);return}
+  else return;
+  for(const[n,v]of Object.entries(V)){const e=dlg.querySelector(`[name="${String(n).replace(/["\\]/g,"")}"]`);if(!e)continue;if(e.type==="checkbox")e.checked=!!v;else e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}))}
+  if(c.k==="bk"&&c.st!=null)dlg.querySelector(`[data-seg="bst"] [data-v="${c.st}"]`)?.click();
+  toast("Votre saisie en cours a été gardée",4000)}catch(e){}
 }

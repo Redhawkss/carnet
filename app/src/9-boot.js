@@ -13,7 +13,9 @@ async function boot(){
   render();
  },err=>{clearTimeout(timer);S.ready=true;console.error(err);$("#main").innerHTML=`<div class="empty"><h2>Lecture impossible</h2><p>${esc(err?.message||"Vos voyages n'ont pas pu être lus.")}</p></div>`});
 }
-boot();
+/* a new version of the carnet reloads the page: keep the open form and what was typed */
+const HOT=window.claude?.hot;try{HOT?.snapshot?.(hotState)}catch(e){}
+if(HOT?.ready)HOT.ready(d=>{HOTD=d&&d.ctx?d:null;boot()});else boot();
 }
 </script>
 </body>

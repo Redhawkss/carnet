@@ -61,23 +61,32 @@ function vSet(t){
  $("#s5").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);patch(P,{settings:{...s,bagPrice:num(f.get("bagPrice")),franchise:num(f.get("franchise")),carExp:Math.min(1,Math.max(.4,num(f.get("carExp"))||.75))}}).then(ok)};
  const bx=$("#bkx");bx&&(bx.onclick=exportAll);$("#bki").onchange=e=>{const f=e.target.files?.[0];e.target.value="";f&&importFile(f)};
  $("#delt").onclick=()=>confirmDlg("Supprimer « "+t.name+" » ?","Toutes les données de ce voyage seront effacées pour vous deux. Cette action est irréversible.","Supprimer définitivement",async()=>{
-  for(const[k,c]of[["dests","dests"],["days","days"],["items","items"],["exp","exp"],["bk","bk"],["mem","mem"],["px","px"]])for(const x of S[k])del(`trips/${t.id}/${c}/${x.id}`);
+  /* files first (photos, confirmations): they hold personal data and must not outlive the trip */
+  const files=[...S.bk.flatMap(b=>(b.files||[]).map(f=>f.id)),...S.mem.map(m=>m.photo)].filter(Boolean);
+  for(const id of new Set(files))await assets?.delete(id).catch(()=>{});
+  for(const[k,c]of[["dests","dests"],["days","days"],["items","items"],["exp","exp"],["bk","bk"],["mem","mem"],["px","px"],["votes","votes"]])for(const x of S[k])del(`trips/${t.id}/${c}/${x.id}`);
   await del(P);S.tid=null;try{localStorage.removeItem("carnet.tid")}catch(e){}S.tid=null;go("voyages");toast("Voyage supprimé")});
 }
 
 
 /* ---------- backup: every trip in one file ---------- */
-const SUBS=["dests","days","items","exp","bk","mem","px"];
+const SUBS=["dests","days","items","exp","bk","mem","px","votes"];
 const readCol=c=>new Promise(res=>{let done=false,un=null;un=db.collection(c).onSnapshot(s=>{if(done)return;done=true;res(rows(s));setTimeout(()=>{typeof un==="function"&&un()},0)},()=>{if(!done){done=true;res([])}})});
 async function exportAll(){
  const docs={};for(const t of S.trips){docs["trips/"+t.id]=t;for(const c of SUBS)for(const x of await readCol(`trips/${t.id}/${c}`))docs[`trips/${t.id}/${c}/${x.id}`]=x}
- const data=JSON.stringify({app:"carnet",v:1,exported:new Date().toISOString(),docs});
+ /* photos and confirmations travel in the file too */
+ const ids=new Set();for(const[p,x]of Object.entries(docs)){if(/\/bk\//.test(p))for(const f of x.files||[])ids.add(f.id);if(/\/mem\//.test(p)&&x.photo)ids.add(x.photo)}
+ const files={};let miss=0;for(const id of ids){const d=await blobData(id);if(d)files[id]=d;else miss++}
+ if(Object.keys(files).length)docs.__files=files;
+ const data=JSON.stringify({app:"carnet",v:2,exported:new Date().toISOString(),docs});if(miss)toast(miss+" fichier"+(miss>1?"s":"")+" n'ont pas pu être ajoutés à la sauvegarde",5000);
  try{await downloads.save({filename:"carnet-voyages-"+today()+".json",data});}catch(e){if(e?.code!=="declined")toast("Le fichier n'a pas pu être enregistré")}
 }
 function importFile(f){const r=new FileReader();r.onload=()=>{let j=null;try{j=JSON.parse(r.result)}catch(e){}
  if(!j||j.app!=="carnet"||!j.docs){toast("Ce fichier n'est pas une sauvegarde du carnet");return}
- const paths=Object.keys(j.docs).filter(p=>/^trips\/[^/]+(\/(dests|days|items|exp|bk|mem|px)\/[^/]+)?$/.test(p)),trips=paths.filter(p=>p.split("/").length===2).map(p=>j.docs[p]);
+ const paths=Object.keys(j.docs).filter(p=>/^trips\/[^/]+(\/(dests|days|items|exp|bk|mem|px|votes)\/[^/]+)?$/.test(p)),trips=paths.filter(p=>p.split("/").length===2).map(p=>j.docs[p]);
  confirmDlg(`Importer ${trips.length} voyage${trips.length>1?"s":""} ?`,`${trips.map(t=>t.name).join(", ")}. Un voyage déjà présent ici est remplacé par la version du fichier.`,"Importer",async()=>{
   const ids=new Set(trips.map(t=>t.id));for(const t of S.trips.filter(x=>ids.has(x.id)))for(const c of SUBS)for(const x of await readCol(`trips/${t.id}/${c}`))if(!j.docs[`trips/${t.id}/${c}/${x.id}`])del(`trips/${t.id}/${c}/${x.id}`);
-  for(const p of paths){const d={...j.docs[p]};if(p.split("/").length===2&&me&&!(d.members||[]).includes(me))d.members=[...(d.members||[]),me];put(p,d)}
+  /* files from the backup are uploaded again; their new ids replace the old ones */
+  const map={};if(j.docs.__files&&assets){for(const[old,du]of Object.entries(j.docs.__files)){try{const m=/^data:([^;,]+);base64,(.*)$/.exec(String(du));if(!m||!/^(image\/|application\/pdf)/.test(m[1]))continue;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const a=await assets.upload(new Blob([u],{type:m[1]}));map[old]=a.id}catch(e){}}}
+  for(const p of paths){const d={...j.docs[p]};if(d.files)d.files=d.files.filter(f=>!j.docs.__files||map[f.id]||!j.docs.__files[f.id]).map(f=>({...f,id:map[f.id]||f.id}));if(d.photo&&map[d.photo])d.photo=map[d.photo];if(p.split("/").length===2&&me&&!(d.members||[]).includes(me))d.members=[...(d.members||[]),me];put(p,d)}
   if(trips[0]){S.tid=trips[0].id;try{localStorage.setItem("carnet.tid",S.tid)}catch(e){}}toast(trips.length+" voyage"+(trips.length>1?"s":"")+" importé"+(trips.length>1?"s":""));go("voyage")})};r.readAsText(f)}

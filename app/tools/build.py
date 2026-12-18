@@ -10,7 +10,7 @@ import pathlib, shutil
 APP = pathlib.Path(__file__).resolve().parent.parent
 SRC, DIST = APP / "src", APP / "dist"
 ORDER = ["0-geo.js", "0-core.js", "1-voyage-rever.js", "2-choisir-preparer-partir.js",
-         "3-reglages-sauvegarde.js", "4-reservations-jour-carte.js", "5-v5-reve-prix-pdf.js", "9-boot.js"]
+         "3-reglages-sauvegarde.js", "4-reservations-jour-carte.js", "5-rever-recherche-prix-pdf.js", "9-boot.js"]
 
 def main():
     page = (SRC / "page.html").read_text(encoding="utf-8")

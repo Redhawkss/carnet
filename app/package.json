@@ -7,6 +7,6 @@
     "test": "python3 tools/build.py && node tests/app.test.js"
   },
   "devDependencies": {
-    "jsdom": "^24.1.0"
+    "jsdom": "24.1.3"
   }
 }

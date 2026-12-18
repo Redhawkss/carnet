@@ -7,6 +7,9 @@ async function t(name,fn){console.log(name);try{await fn()}catch(e){failed++;con
 (async()=>{
 await t("Rêver : cartes, badges, carte des envies",async()=>{
  const A=open({hash:"rever"});await A.sleep(250);
+ const pk=A.$$(".dc5").find(c=>c.dataset.d==="venise").querySelector('[data-pick="1"]');pk.click();await A.sleep(40);
+ ok(A.store.get("trips/mai2027/votes/u1")?.picks?.venise===1,"« Garder » sur une carte enregistre le choix");
+ A.$$(".dc5").find(c=>c.dataset.d==="rome").querySelector("[data-open]").click();await A.sleep(20);ok(A.$("#dlg").open,"toucher une carte ouvre sa fiche");A.$("#dlg [data-close]")?.click();await A.sleep(20);
  ok(A.$$(".dc5").length===20,"20 cartes de destination");
  const b=A.$$(".bdg").map(x=>x.textContent);ok(b.includes("Le moins cher")&&b.includes("Meilleur match"),"badges calculés");
  A.$('[data-dv="map"]').click();await A.sleep(60);
@@ -21,7 +24,7 @@ await t("Tri en glissant",async()=>{
  A.$('#dlg [data-s="1"]').click();await A.sleep(260);A.$('#dlg #dk-undo').click();await A.sleep(40);
  ok(A.text(A.$("#dlg .dk-n"))===n0,"« revenir » ramène à la même carte");
  const id=A.$("#dlg #dkc")?.getAttribute("aria-label");A.$('#dlg [data-s="-1"]').click();await A.sleep(300);
- const d=[...A.store.entries()].find(([k,v])=>k.startsWith("trips/mai2027/dests/")&&v.name===id)?.[1];ok(d&&d.votes.u1===-1,"écarter enregistre le choix");
+ const d=[...A.store.entries()].find(([k,v])=>k.startsWith("trips/mai2027/dests/")&&v.name===id)?.[1];ok(d&&A.store.get("trips/mai2027/votes/u1")?.picks?.[d.id]===-1,"écarter enregistre le choix dans le document de la personne");
 });
 await t("Recherche par Claude",async()=>{
  const A=open({hash:"rever"});await A.sleep(250);
@@ -55,6 +58,55 @@ await t("Nouveau voyage en trois étapes",async()=>{
  A.$('#dlg [data-wm="sun"]').click();await A.sleep(20);A.submit("#dlg #nw");await A.sleep(100);
  const nt=[...A.store.values()].find(v=>v.name==="Test");ok(nt&&nt.research?.status==="pending","voyage créé avec recherche demandée");
  ok(nt&&nt.criteria.some(c=>c.id==="chaleur"),"l'ambiance coche ses critères");
+});
+
+await t("Deux personnes en même temps : rien ne s'efface",async()=>{
+ const A=open({hash:"rever"});await A.sleep(250);
+ const d0=A.store.get("trips/mai2027/dests/rome");A.$$(".dc5").find(c=>c.dataset.d==="rome").querySelector("[data-open]").click();await A.sleep(20);A.$("#dlg #ed").click();await A.sleep(20);
+ A.set("trips/mai2027/votes/u2",{id:"u2",picks:{rome:1}});A.set("trips/mai2027/dests/rome",{...d0,fl:{...d0.fl,c0208:{...d0.fl.c0208,b:[77,1,"BOD"]}}});await A.sleep(30);
+ A.$("#dlg [name=warn]").value="Note modifiée";A.submit("#dlg #def");await A.sleep(80);
+ const d1=A.store.get("trips/mai2027/dests/rome");
+ ok(d1.warn==="Note modifiée","la modification est enregistrée");ok(d1.fl.c0208.b[0]===77,"le prix mis à jour entre-temps est gardé");
+ ok(A.store.get("trips/mai2027/votes/u2")?.picks?.rome===1,"le choix du partenaire est gardé");
+});
+await t("Un seul prix pour la destination choisie",async()=>{
+ const A=open({hash:"voyage"});await A.sleep(250);const plan=A.text(A.$(".big")).replace(/\D/g,"");
+ await A.go("choisir");await A.sleep(40);
+ ok(plan&&A.text(A.$(".ch5")).replace(/\D/g,"").includes(plan),"Choisir affiche le budget du plan, comme l'Aperçu");
+ ok(/Match/.test(A.text())&&!/Note globale/.test(A.text()),"le match remplace la note sur 5");
+ await A.go("rever");await A.sleep(40);ok(/votre plan, tout compris/.test(A.text(A.$$(".dc5").find(c=>c.dataset.d==="porto"))),"Rêver affiche le même budget");
+});
+await t("Partir et Aujourd'hui",async()=>{
+ const A=open({hash:"jour"});await A.sleep(250);ok(/Lisbonne/.test(A.text()),"la page du jour s'affiche");
+ A.$("#qx [name=amount]").value="42";A.$("#qx [name=label]").value="Dîner";A.submit("#qx");await A.sleep(60);
+ ok([...A.store.values()].some(v=>v.label==="Dîner"&&v.amount===42),"dépense rapide enregistrée");
+ await A.go("partir");await A.sleep(40);ok(/Dîner/.test(A.text()),"la dépense apparaît dans Partir");
+});
+await t("Agenda et carnet de route",async()=>{
+ const A=open({hash:"preparer",storage:{"carnet.prep":"resa"},pdf:true});await A.sleep(300);
+ A.$("#ics").click();await A.sleep(60);const ics=A.saved.find(o=>/\.ics$/.test(o.filename));ok(ics&&/BEGIN:VEVENT/.test(ics.data)&&/END:VCALENDAR/.test(ics.data),"fichier agenda valide");
+ A.$("#pdf").click();await A.sleep(1500);const p=A.saved.find(o=>/\.pdf$/.test(o.filename));
+ ok(p&&Buffer.from(p.data).slice(0,5).toString()==="%PDF-","carnet de route PDF généré");
+});
+await t("Effacement et sauvegarde complets",async()=>{
+ const A=open({hash:"reglages"});await A.sleep(250);
+ A.set("trips/mai2027/bk/vols",{id:"vols",status:"paye",amount:200,files:[{id:"f1",name:"v.pdf",type:"application/pdf"}]});A.set("trips/mai2027/mem/m1",{id:"m1",date:"2027-05-02",photo:"ph1"});await A.sleep(40);
+ A.$("#bkx").click();await A.sleep(200);const bk=A.saved.find(o=>/\.json$/.test(o.filename));const j=bk&&JSON.parse(bk.data);
+ ok(j&&j.docs.__files&&j.docs.__files.f1&&j.docs.__files.ph1,"la sauvegarde contient photos et confirmations");
+ A.$("#delt").click();await A.sleep(20);A.$("#dlg #cok").click();await A.sleep(150);
+ ok(A.deleted.includes("f1")&&A.deleted.includes("ph1"),"supprimer le voyage efface ses fichiers");ok(!A.store.has("trips/mai2027"),"le voyage est supprimé");
+ const B=open({hash:"voyages"});await B.sleep(250);const f=new B.w.File([bk.data],"s.json",{type:"application/json"});
+ const inp=B.$("#bki")||B.$("#bki0");if(inp){Object.defineProperty(inp,"files",{value:[f]});inp.dispatchEvent(new B.w.Event("change"))}
+ else{B.w.eval("importFile")(f)}await B.sleep(150);B.$("#dlg #cok")?.click();await B.sleep(300);
+ const nb=B.store.get("trips/mai2027/bk/vols");ok(B.uploaded.length>=2&&nb&&nb.files[0].id!=="f1","l'import renvoie les fichiers et met à jour leurs liens");
+});
+await t("Saisie gardée lors d'une mise à jour",async()=>{
+ let snap=null;const hot={snapshot:fn=>{snap=fn},ready:fn=>fn(null)};
+ const A=open({hash:"preparer",storage:{"carnet.prep":"resa"},hot});await A.sleep(250);
+ A.$$(".bkr").find(r=>r.dataset.k==="voiture").querySelector("button").click();await A.sleep(30);A.$("#dlg [name=ref]").value="REF-EN-COURS";
+ const state=snap();ok(state.ctx?.k==="bk"&&state.vals.ref==="REF-EN-COURS","l'état du formulaire est capturé");
+ const B=open({hash:"preparer",storage:{"carnet.prep":"resa"},hot:{snapshot:()=>{},ready:fn=>fn(state)}});await B.sleep(900);
+ ok(B.$("#dlg")?.open&&B.$("#dlg [name=ref]")?.value==="REF-EN-COURS","le formulaire rouvre avec la saisie");
 });
 console.log(`\n${passed} réussis, ${failed} en échec`);process.exit(failed?1:0);
 })();

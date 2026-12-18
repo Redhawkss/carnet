@@ -44,10 +44,10 @@ function prepResa(t,m,head){
  m.querySelectorAll(".bkr[data-k]").forEach(el=>el.querySelector("button").onclick=()=>bkDialog(t,B.posts.find(p=>p.key===el.dataset.k)));
  m.querySelectorAll(".bkr[data-o]").forEach(el=>{const b=S.bk.find(x=>x.id===el.dataset.o),op=`trips/${t.id}/bk/${b.id}`,ox=S.exp.find(x=>x.id==="bk-"+b.id);
   el.querySelector("select").onchange=e=>{const k=e.target.value,p=B.posts.find(x=>x.key===k);if(!p)return;put(`trips/${t.id}/bk/${k}`,{...b,id:k,label:p.label,date:p.date,n:p.n||""});del(op);if(ox){put(`trips/${t.id}/exp/bk-${k}`,{...ox,id:"bk-"+k});del(`trips/${t.id}/exp/${ox.id}`)}toast("Rattachée à "+p.label)};
-  el.querySelector("button").onclick=()=>{del(op);if(ox)del(`trips/${t.id}/exp/${ox.id}`);toast("Réservation supprimée",0,()=>{put(op,b);ox&&put(`trips/${t.id}/exp/${ox.id}`,ox)})}});
+  el.querySelector("button").onclick=()=>confirmDlg("Supprimer cette réservation ?",`${b.label||"Réservation"}${(b.files||[]).length?", avec ses confirmations jointes":""}${ox?", et la dépense liée":""}. C'est définitif.`,"Supprimer",async()=>{for(const f of b.files||[])await assets?.delete(f.id).catch(()=>{});del(op);if(ox)del(`trips/${t.id}/exp/${ox.id}`);toast("Réservation supprimée")})});
  const ic2=$("#ics");ic2&&(ic2.onclick=()=>saveIcs(t,Pl));const pf=$("#pdf");pf&&(pf.onclick=()=>routeBook(t));
 }
-function bkDialog(t,p){
+function bkDialog(t,p){setTimeout(()=>{if(dlg.open)DLGCTX={k:"bk",key:p.key,st:p.bk?.status||""}},0);
  const b=p.bk||{},st=b.status||"";const tl={vols:"Heures des vols",parking:"Entrée et sortie",voiture:"Heure de retrait",nuit:"Heure d'arrivée"}[p.cat];
  openDlg(`<form id="bkf"><div class="dh"><h2>${esc(p.label)}</h2><span class="mut" style="font-size:13px">${esc(dShort(p.date))}${p.date2!==p.date?" → "+esc(dShort(p.date2)):""}</span>${xBtn}</div><div class="dbody">
  <p class="note">${esc(p.sub)} · estimé par le carnet ${eur(p.est)}. En « Estimé », un prix saisi devient votre propre estimation.</p>

@@ -59,7 +59,7 @@ const STEPS=[["voyage","Aperçu"],["rever","Rêver"],["choisir","Choisir"],["pre
 const STATUS={idee:"Rêver",compare:"Rêver",choisi:"Préparer",encours:"Partir",fini:"Terminé"};
 const STATUS_OPT=[["idee","Rêver"],["choisi","Préparer"],["encours","Partir"],["fini","Terminé"]];
 let db=null,user=null,sample=null,assets=null,downloads=null,me=null,names={};
-const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],ready:false};
+const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],votes:[],ready:false};
 try{S.tid=localStorage.getItem("carnet.tid")}catch(e){}
 let subs=[];
 const trip=()=>S.trips.find(t=>t.id===S.tid)||null;
@@ -88,9 +88,9 @@ const del=path=>write(path,()=>db.doc(path).delete());
 const rows=snap=>(snap?.docs||[]).map(d=>{const v=d.data()||{};return{...v,id:v.id||d.id}});
 let watched=null;
 function watchTrip(){
- if(pendTimer)flushPend();watched=S.tid;subs.forEach(u=>{try{u()}catch(e){}});subs=[];S.dests=[];S.days=[];S.items=[];S.exp=[];S.bk=[];S.mem=[];S.px=[];PEND={};
+ if(pendTimer)flushPend();watched=S.tid;subs.forEach(u=>{try{u()}catch(e){}});subs=[];S.dests=[];S.days=[];S.items=[];S.exp=[];S.bk=[];S.mem=[];S.px=[];S.votes=[];PEND={};
  const t=trip();if(!t||!db)return;
- for(const k of["dests","days","items","exp","bk","mem","px"]){const u=db.collection(`trips/${t.id}/${k}`).onSnapshot(s=>{S[k]=rows(s);render()},e=>console.error(e));if(typeof u==="function")subs.push(u)}
+ for(const k of["dests","days","items","exp","bk","mem","px","votes"]){const u=db.collection(`trips/${t.id}/${k}`).onSnapshot(s=>{S[k]=rows(s);render()},e=>console.error(e));if(typeof u==="function")subs.push(u)}
  if(me&&!(t.members||[]).includes(me))patch(`trips/${t.id}`,{members:[...(t.members||[]),me]});
 }
 async function loadNames(){if(!user)return;const ids=[...new Set([me,...(trip()?.members||[]),...S.exp.map(e=>e.payer),...S.items.map(i=>i.who)].filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;ids.forEach(i=>names[i]="");try{const ps=await user.profiles(ids);let ch=false;for(const i of ids){const n=ps?.[i]?.name||"";if(n){names[i]=n.split(" ")[0];ch=true}}if(ch)render()}catch(e){}}
@@ -131,8 +131,11 @@ const flTxt=r=>{const d=r.d,A=cityA(d),B=cityB(d);if(r.mode!=="ow")return`aller-
 function best(t,d,cf,cFix,oFix,cdo,force){let r=null;const cs=cFix?[cFix]:(cf.combo==="best"?t.combos.map(x=>x.id):[cf.combo]),os=oFix?[oFix]:(cf.origin==="best"?t.origins.map(x=>x.id):[cf.origin]);
  for(const c of cs)for(const o of os){const x=calc(t,d,c,o,cf,undefined,cdo,force);if(x&&(!r||x.t<r.t))r=x}return r}
 function scoreAll(t,R){const v=R.map(r=>r.t),mn=Math.min(...v),mx=Math.max(...v);R.forEach(r=>{const cr=t.criteria||[];let s=0,w=0;for(const c of cr){const x=+r.d.sc?.[c.id];if(x){s+=x*c.w;w+=c.w}}const bw=+t.budgetW||0;if(bw){s+=(5-4*(r.t-mn)/((mx-mn)||1))*bw;w+=bw}r.sc=w?s/w:0})}
-const myPick=d=>+(d.votes||{})[me]||0;
-const theirPick=(t,d)=>{const p=partner(t);return p?+(d.votes||{})[p]||0:null};
+/* each person keeps their picks in their own document (trips/{id}/votes/{uid}): nobody's write can erase the other's.
+   Picks saved earlier on the destination itself (d.votes) still count until replaced. */
+const pickOf=(uid,d)=>{const v=S.votes.find(x=>x.id===uid);const p=v?.picks?.[d.id];return +(p!=null?p:(d.votes||{})[uid])||0};
+const myPick=d=>pickOf(me,d);
+const theirPick=(t,d)=>{const p=partner(t);return p?pickOf(p,d):null};
 const isLove=(t,d)=>{const a=myPick(d),b=theirPick(t,d);return a>0&&(b===null||b>0)};
 function planEst(t){
  const d=S.dests.find(x=>x.id===t.chosen);if(!d)return null;
@@ -158,7 +161,7 @@ function planEst(t){
 const dlg=$("#dlg");
 function openDlg(html,onReady){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();onReady&&onReady(dlg);const f=dlg.querySelector("[autofocus]");f&&f.focus()}
 function closeDlg(){if(dlg.open)dlg.close();dlg.innerHTML="";if(pend)render()}
-dlg.addEventListener("close",()=>{dlg.innerHTML="";if(pend)render()});
+dlg.addEventListener("close",()=>{dlg.innerHTML="";DLGCTX=null;if(pend)render()});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))closeDlg()});
 function confirmDlg(title,text,ok,fn){openDlg(`<div class="dh"><h2>${esc(title)}</h2></div><div class="dbody"><p style="margin:0">${esc(text)}</p></div><div class="df"><button class="btn" data-close>Annuler</button><button class="btn pri" id="cok" style="background:var(--bad);border-color:var(--bad);color:#fff">${esc(ok)}</button></div>`,d=>d.querySelector("#cok").onclick=()=>{closeDlg();fn()})}
 const xBtn='<button type="button" class="btn ghost sm" data-close aria-label="Fermer">'+'<svg viewBox="0 0 24 24" aria-hidden="true">'+'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
@@ -172,7 +175,7 @@ function shell(){
  $("#tools").innerHTML=(S.trips.length?`<select id="tsel" aria-label="Voyage">${S.trips.map(x=>`<option value="${esc(x.id)}"${x.id===S.tid?" selected":""}>${esc(x.name)}</option>`).join("")}<option value="__all">Tous mes voyages…</option></select>`:"")+(t?`<a class="gear" href="#reglages" title="Réglages du voyage" aria-label="Réglages du voyage"${v==="reglages"?' aria-current="page"':""}>${ic("gear")}</a>`:"");
 }
 function render(){
- if(!S.ready)return;
+ if(!S.ready)return;setTimeout(hotRestore,0);
  const a=document.activeElement;if(a&&$("#main").contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/range|checkbox|radio/.test(a.type)){pend=true;return}
  pend=false;shell();artN=0;const v=view(),t=trip(),sx=scrollY;
  if(v==="voyages"||!t)vHome();else({voyage:vTrip,rever:vDreamV5,choisir:vChoose,preparer:vPrepare,partir:vGo,reglages:vSet,jour:vDay})[v](t);
