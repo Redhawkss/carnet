@@ -79,7 +79,7 @@ function vSet(t){
 /* read a collection from the store itself; a failed read stops the backup rather than leaving a hole in it */
 const readCol=c=>db.collection(c).get().then(s=>{if(s.metadata?.fromCache)throw{code:"unavailable"};return rows(s)});
 async function exportAll(){
- const docs={};try{for(const t of S.trips){docs["trips/"+t.id]=t;for(const c of SUBC)for(const x of await readCol(`trips/${t.id}/${c}`))docs[`trips/${t.id}/${c}/${x.id}`]=x}}
+ const docs={};try{for(const t of S.trips){docs["trips/"+t.id]=t;for(const c of SUBC)for(const x of await readCol(`trips/${t.id}/${c}`))docs[`trips/${t.id}/${c}/${x.id}`]=x}for(const c of["wish","atlas"])for(const x of await readCol(c))docs[c+"/"+x.id]=x}
  catch(e){toast("Sauvegarde annulée : tout n'a pas pu être lu. Réessayez avec une bonne connexion.",7000);return}
  /* photos and confirmations travel in the file too */
  const ids=new Set();for(const[p,x]of Object.entries(docs)){if(/\/bk\//.test(p))for(const f of x.files||[])ids.add(f.id);if(/\/(mem|dests)\//.test(p)&&x.photo)ids.add(x.photo)}
@@ -90,14 +90,14 @@ async function exportAll(){
 }
 function importFile(f){const r=new FileReader();r.onload=()=>{let j=null;try{j=JSON.parse(r.result)}catch(e){}
  if(!j||j.app!=="carnet"||!j.docs){toast("Ce fichier n'est pas une sauvegarde du carnet");return}
- const paths=Object.keys(j.docs).filter(p=>/^trips\/[^/]+(\/(dests|days|items|exp|bk|mem|px|votes)\/[^/]+)?$/.test(p)),trips=paths.filter(p=>p.split("/").length===2).map(p=>j.docs[p]);
+ const paths=Object.keys(j.docs).filter(p=>/^(wish|atlas)\/[^/]+$|^trips\/[^/]+(\/(dests|days|items|exp|bk|mem|px|votes)\/[^/]+)?$/.test(p)),trips=paths.filter(p=>/^trips\/[^/]+$/.test(p)).map(p=>j.docs[p]);
  confirmDlg(`Importer ${trips.length} voyage${trips.length>1?"s":""} ?`,`${trips.map(t=>t.name).join(", ")}. Un voyage déjà présent ici est remplacé par la version du fichier.`,"Importer",async()=>{
   const ids=new Set(trips.map(t=>t.id)),filesOf=(p,x)=>/\/bk\//.test(p)?(x.files||[]).map(y=>y.id):/\/(mem|dests)\//.test(p)&&x.photo?[x.photo]:[],gone=[],oldF=new Set();
   try{for(const t of S.trips.filter(x=>ids.has(x.id)))for(const c of SUBC)for(const x of await readCol(`trips/${t.id}/${c}`)){const p=`trips/${t.id}/${c}/${x.id}`;filesOf(p,x).forEach(i=>oldF.add(i));if(!j.docs[p])gone.push(p)}}
   catch(e){toast("Import annulé : le carnet actuel n'a pas pu être lu. Rien n'a changé.",7000);return}
   /* files from the backup are uploaded again; their new ids replace the old ones */
   const map={},keepF=new Set(),W=[];let lost=0;if(j.docs.__files&&assets){for(const[old,du]of Object.entries(j.docs.__files)){try{const m=/^data:([^;,]+);base64,(.*)$/.exec(String(du));if(!m||!/^(image\/|application\/pdf)/.test(m[1]))continue;const bin=atob(m[2]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const a=await assets.upload(new Blob([u],{type:m[1]}));map[old]=a.id}catch(e){lost++}}}
-  for(const p of paths){const d={...j.docs[p]};if(d.files)d.files=d.files.filter(f=>!j.docs.__files||map[f.id]||!j.docs.__files[f.id]).map(f=>({...f,id:map[f.id]||f.id}));if(d.photo&&map[d.photo])d.photo=map[d.photo];if(p.split("/").length===2&&me&&!(d.members||[]).includes(me))d.members=[...(d.members||[]),me];filesOf(p,d).forEach(i=>keepF.add(i));W.push(put(p,d))}
+  for(const p of paths){const d={...j.docs[p]};if(d.files)d.files=d.files.filter(f=>!j.docs.__files||map[f.id]||!j.docs.__files[f.id]).map(f=>({...f,id:map[f.id]||f.id}));if(d.photo&&map[d.photo])d.photo=map[d.photo];if(/^trips\/[^/]+$/.test(p)&&me&&!(d.members||[]).includes(me))d.members=[...(d.members||[]),me];filesOf(p,d).forEach(i=>keepF.add(i));W.push(put(p,d))}
   if(!await allOk(W)){toast("Import incomplet : une partie n'a pas pu être enregistrée. Rien n'a été effacé, réessayez.",8000);return}
   /* what the backup does not contain goes last, once everything else is safe */
   await allOk(gone.map(del));for(const i of oldF)if(!keepF.has(i))assets?.delete(i).catch(()=>{});

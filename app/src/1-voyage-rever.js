@@ -46,11 +46,12 @@ function vHome(){
  if(!db){m.innerHTML=`<div class="empty"><h2>Connexion nécessaire</h2><p>Le carnet garde vos voyages sur claude.ai, rien que pour vous. Ouvrez-le connecté à votre compte.</p></div>`;return}
  const L=[...S.trips].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
  m.innerHTML=`<div class="ph"><h1>Vos voyages</h1><button class="btn pri" id="newt">${ic("plus")}Nouveau voyage</button></div>
+ <a class="xban" href="#explorer"><span class="art">${art("lac","explorer")}</span><span><b>Où aller, et comment ?</b><small>${xAll().length} idées rangées par durée, mode et but de voyage.</small></span><span class="btn sm">Explorer</span></a>
  ${L.length?`<div class="trips">${L.map(t=>{const dd=daysTo(t.plan?.combo?t.combos.find(c=>c.id===t.plan.combo)?.dep:t.start);return `<button class="trip" data-t="${esc(t.id)}"><span class="art">${tripArt(t)}</span><span class="tb"><span class="meta"><span class="pill ink">${esc(STATUS[t.status]||"Rêver")}</span>${dd!=null&&dd>=0?`<span class="pill">dans ${dd} jour${dd>1?"s":""}</span>`:""}</span><h2>${esc(t.name)}</h2><span class="mut" style="font-size:14px">${t.chosenName?esc(t.chosenName)+" · ":""}${esc(dDay(t.start))} → ${esc(dDay(t.end))} · ${+t.travellers||2} voyageurs</span></span></button>`}).join("")}</div>`
  :`<div class="empty"><h2>Votre premier voyage</h2><p>Une période, vos aéroports de départ, un budget : le carnet s'occupe du reste, de l'idée au retour.</p><div class="acts2" style="justify-content:center"><button class="btn pri" id="newt2">${ic("plus")}Créer un voyage</button>${""}</div></div>`}`;
  const bi=$("#bki0");bi&&(bi.onchange=e=>{const f=e.target.files?.[0];e.target.value="";f&&importFile(f)});
  m.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.tid=b.dataset.t;try{localStorage.setItem("carnet.tid",S.tid)}catch(e){}watchTrip();joinTrip();go("voyage")});
- [$("#newt"),$("#newt2")].forEach(b=>b&&(b.onclick=newTrip));
+ [$("#newt"),$("#newt2")].forEach(b=>b&&(b.onclick=()=>newTrip()));
 }
 /* ---------- trip overview ---------- */
 function vTrip(t){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carnet de voyages</title>
-<meta name="claude:search" content="Carnet pour préparer ses vacances ensemble, étape par étape : rêver en comparant des destinations illustrées et leur budget, trier ensemble sur le même écran, départager deux finalistes, puis préparer l'itinéraire, les réservations et la liste. Des liens ouvrent les recherches de vols et de logements avec les dates remplies. Claude peut estimer une destination ou proposer des idées. Style sobre et élégant, comme un carnet de voyage relié.">
+<meta name="claude:search" content="Carnet pour trouver et préparer ses vacances ensemble : explorer plus de 200 idées de voyages rangées par durée, mode (train, roadtrip, vélo, à pied, îles) et but, comparer des destinations et leur budget, trier et départager sur le même écran, puis préparer l'itinéraire, les réservations et la liste. Des liens ouvrent les recherches de vols et de logements. Claude peut estimer une destination ou trouver d'autres idées. Style sobre, comme un carnet de voyage relié.">
 <style>
 /* fonts served with the carnet itself: no request to a third party */
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -521,6 +521,41 @@ dialog.dkd{width:min(460px,100vw);background:var(--bg)}
 
 <dialog id="dlg"></dialog>
 <style>
+/* explore */
+.xf{display:grid;gap:18px;margin-bottom:28px}
+.xr{display:grid;gap:8px}.xr .lab{margin:0}
+.xchips{display:flex;flex-wrap:wrap;gap:8px}
+.chip small{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}.chip:disabled{opacity:.45;cursor:default}
+.xchips .chip{color:var(--ink);background:var(--card);min-height:42px}.xchips .chip.on{color:var(--bg);background:var(--ink)}
+.xmore>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:500}
+.xmf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 20px;align-items:end;padding:6px 0 4px}
+.xres{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 20px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:18px}
+.xres h2{font-family:var(--serif);font-size:30px;font-weight:600;margin:0;line-height:1.1;text-wrap:balance}.xres .note{margin:6px 0 0}.xres>div:first-child{flex:1 1 320px}
+.xres .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-bottom:18px}
+.xc{position:relative;display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);transition:border-color .2s}
+.xc:hover{border-color:var(--ink)}
+.xo{all:unset;cursor:pointer;display:grid;grid-template-rows:auto 1fr;min-width:0}.xo:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;border-radius:14px}
+.xo .art{display:block;height:118px;overflow:hidden}.xo .art svg{display:block;width:100%;height:100%}
+.xb{display:grid;gap:4px;padding:14px 16px 16px;align-content:start}
+.xb b{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.08;text-wrap:balance}.xb small{font-size:13px;color:var(--mut)}
+.xl{font-size:14.5px;line-height:1.45;margin-top:4px}.xm{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.5}
+.xh{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--mut);cursor:pointer;padding:0}
+.xh svg{width:18px;height:18px}.xh svg path{fill:none;stroke:currentColor;stroke-width:1.7}.xh.on{color:var(--acc);border-color:var(--acc)}.xh.on svg path{fill:currentColor}
+.dh .xh{position:static;flex:none}
+.xs{margin-bottom:30px;content-visibility:auto;contain-intrinsic-size:auto 340px}
+.xsh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.xsh h3{font-family:var(--serif);font-size:25px;font-weight:600;margin:0;line-height:1.1}.xsh .btn{flex:none}
+.xrow{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,270px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin}.xrow>*{scroll-snap-align:start}.xrow:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.xask{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:8px 0 20px}.xask b{display:block}.xask span{font-size:14px}
+.xnote{margin-top:22px}.xlead{margin:0;font-size:17px;line-height:1.5}
+.xtags{display:flex;flex-wrap:wrap;gap:6px}
+.xst{list-style:none;margin:8px 0 0;padding:0}.xst li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.xst b{font-weight:500;font-variant-numeric:tabular-nums}
+.xyr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px}.xyr i{font-style:normal;font-size:12.5px;text-align:center;padding:8px 0;border-radius:6px;background:var(--panel);color:var(--mut)}.xyr i.on{background:var(--ink);color:var(--bg)}
+.xfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.xfacts b{display:block;font-weight:500;margin-top:4px}
+.xban{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;margin-bottom:24px;padding-right:18px}
+.xban .art{height:96px;display:block}.xban .art svg{width:100%;height:100%;display:block}.xban b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1}.xban small{font-size:14px;color:var(--mut)}
+.insp .acts{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.xchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.xchips .chip{flex:none}.xban{grid-template-columns:minmax(0,1fr) auto;padding:16px}.xban .art{display:none}.xres h2{font-size:26px}}
 /* V6 */
 .art{position:relative}
 .ph6{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

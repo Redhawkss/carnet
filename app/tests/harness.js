@@ -4,7 +4,7 @@ const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
 /* comme la vraie base : update() fusionne les objets imbriqués et exige que le document existe */
 const merge=(a,b)=>{const r={...a};for(const k in b)r[k]=isObj(r[k])&&isObj(b[k])?merge(r[k],b[k]):b[k];return r};
 /* refuse(chemin) : true pour refuser une écriture ; late : { collection : délai en ms avant la première réponse } ; prep(store) : ajuster les données */
-function open({hash="voyage",storage={},hot=null,pdf=false,late={},prep=null,trip:T={}}={}){let refuse=null;
+function open({hash="voyage",storage={},hot=null,pdf=false,ideas=null,late={},prep=null,trip:T={}}={}){let refuse=null;
  const html=fs.readFileSync(path.join(process.env.CARNET_DIST||path.join(__dirname,"..","dist"),"index.html"),"utf8");
  const F=JSON.parse(fs.readFileSync(path.join(__dirname,"fixtures","data.json"),"utf8"));
  const store=new Map(),L=[];
@@ -23,7 +23,7 @@ function open({hash="voyage",storage={},hot=null,pdf=false,late={},prep=null,tri
  const db={collection:col=>({async get(){return snap(col)},onSnapshot(cb){const l={col,cb};const ms=late[col.split("/").pop()]||5;setTimeout(()=>{L.push(l);cb(snap(col))},ms);return()=>L.splice(L.indexOf(l),1)}}),
   doc:p=>({async set(v){no(p);store.set(p,v);notify()},async update(v){no(p);if(!store.has(p)){const e=new Error("absent");e.code="invalid_argument";throw e}store.set(p,merge(store.get(p),v));notify()},async delete(){no(p);store.delete(p);notify()}})};
  const user={id:async()=>"u1",profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:i==="u1"?"Alex":"Sam"}]))};
- const sample=async()=>({text:"{}"});sample.json=async p=>/Ambiance recherchée/.test(p)?{ideas:[{name:"Îlot",country:"Archipel",kind:"ile",why:"Petite île calme",budget:900},{name:"Anse Noire",country:"Littoral",kind:"cote",why:"Baie et montagnes",budget:950}]}:{};
+ const sample=async()=>({text:"{}"});sample.json=async p=>ideas&&/idées de voyages/.test(p)?{ideas}:/Ambiance recherchée/.test(p)?{ideas:[{name:"Îlot",country:"Archipel",kind:"ile",why:"Petite île calme",budget:900},{name:"Anse Noire",country:"Littoral",kind:"cote",why:"Baie et montagnes",budget:950}]}:{};
  const saved=[],deleted=[],uploaded=[],assets={upload:async b=>{const id="as"+Math.random().toString(36).slice(2,7);uploaded.push(id);return{id}},delete:async id=>{deleted.push(id)}},downloads={save:async o=>{saved.push(o);return{status:"saved"}}};
  const errors=[];
  const dom=new JSDOM(html,{runScripts:"dangerously",url:"https://carnet.test/#"+hash,pretendToBeVisual:true,beforeParse(w){

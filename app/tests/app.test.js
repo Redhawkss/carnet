@@ -15,7 +15,7 @@ await t("Rêver : cartes, badges, carte des envies",async()=>{
  A.$('[data-dv="map"]').click();await A.sleep(60);
  ok(A.$$(".dm .pin").length===20,"20 épingles sur la carte");ok((A.$(".dm .land")?.getAttribute("d")||"").length>1000,"côtes dessinées");
  A.$('[data-dv="cards"]').click();await A.sleep(40);
- A.$('[data-mood="isle"]').click();await A.sleep(120);ok(A.$$(".idea").length===2,"idées par ambiance");
+ ok(/Explorer \d+ idées/.test(A.text(A.$("#rsx6"))),"Rêver mène à l'atlas, réglé sur la durée du voyage");
  ok(A.errors.length===0,"aucune erreur de script");
 });
 await t("Tri en glissant",async()=>{

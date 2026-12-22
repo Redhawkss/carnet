@@ -96,21 +96,9 @@ Réponds uniquement en JSON : {"places":[{"id":"identifiant donné","lat":nombre
 
 /* ---------- dream: moods, ideas, research by Claude ---------- */
 const MOODS=[["sun","Soleil et baignade","du soleil, une mer à 20 °C ou plus et des plages calmes",["bain","chaleur"]],["road","Roadtrip sauvage","des routes panoramiques, de la nature et des nuits en camping possibles",["road","camp"]],["city","Villes et tables","de belles villes à parcourir à pied et de bonnes tables abordables",["cult","gastro"]],["hike","Randonnée","des sentiers de côte ou de montagne et de la nature",["rando","calme"]],["isle","Îles calmes","de petites îles peu fréquentées",["calme","bain"]],["spark","Surprenez-moi","des endroits auxquels ils n'auraient pas pensé",[]]];
-const IDEAS={};
-function moodStrip(t){
- const I=IDEAS[t.id];
- return `<section class="insp"><div class="insp-h"><h2>Envie de nouvelles idées ?</h2><button class="btn sm" id="rsq">${ic("spark")}Recherche avec les vrais prix</button></div>
- <div class="moods" role="list">${MOODS.map(([k,l])=>`<button class="mood${I?.mood===k?" on":""}" data-mood="${k}" role="listitem"${sample?"":" disabled"}>${ic(k)}<span>${esc(l)}</span></button>`).join("")}</div>
- ${I?I.busy?`<div class="ideas busy"><span class="lo"><i></i><i></i><i></i></span>Claude cherche des idées « ${esc(MOODS.find(m=>m[0]===I.mood)?.[1]||"")} »…</div>`:I.list.length?`<div class="ideas">${I.list.map((x,i)=>`<article class="idea"><span class="art">${art(x.kind||guessKind(x.name,x.country),x.name)}</span><div><h3>${esc(x.name)}</h3><span class="ct">${esc(x.country)}${x.budget?` · env. ${eur(x.budget)}`:""}</span><p>${esc(x.why)}</p><div class="ia"><button class="btn sm pri" data-ia="${i}"${busy?" disabled":""}>Ajouter</button><button class="btn sm" data-ir="${i}">Vrais prix</button><button class="btn ghost sm" data-ix="${i}" aria-label="Pas pour nous">${ic("x")}</button></div></div></article>`).join("")}</div><p class="note">Budgets estimés par Claude, sans recherche en direct. « Vrais prix » confie la destination à la recherche approfondie.</p>`:`<p class="note">Pas d'idée cette fois : réessayez une autre ambiance.</p>`:""}</section>`;
-}
-async function moodIdeas(t,k){
- const md=MOODS.find(m=>m[0]===k);if(!md||!sample)return;IDEAS[t.id]={mood:k,busy:true,list:[]};render();
- const v=await askJSON(`${tripCtx(t)}
-Destinations déjà étudiées : ${S.dests.map(d=>d.name).join(", ")||"aucune"}.
-Ambiance recherchée : ${md[2]}.
-Propose 6 destinations réalistes pour ce budget et ces dates, différentes de celles déjà étudiées, dont au moins deux peu connues. Réponds uniquement en JSON : {"ideas":[{"name":"nom court avec l'aéroport d'arrivée","country":"pays","kind":"ile|cote|montagne|ville|desert|volcan","why":"pourquoi elle leur plairait, une phrase","budget":estimation du budget total en euros pour le groupe (nombre)}]}`,"");
- IDEAS[t.id]={mood:k,busy:false,list:(v?.ideas||[]).slice(0,6).map(x=>({name:str(x.name,80),country:str(x.country,40),kind:str(x.kind,10),why:str(x.why,240),budget:clampN(x.budget,0,50000)||0})).filter(x=>x.name)};render();
-}
+/* new ideas come from Explorer, already set to the length of this trip */
+function moodStrip(t){const n=nightsOf(planCombo(t)||t.combos[0]),D=XD.reduce((a,b)=>Math.abs(b[3]-n)<Math.abs(a[3]-n)?b:a),k=xAll().filter(x=>x.dur.includes(D[0])&&(!EX.safe||xLaw(x)<2)).length;
+ return `<section class="insp"><div class="insp-h"><h2>Envie de nouvelles idées ?</h2><div class="acts"><button class="btn" id="rsx6" data-d="${D[0]}">${ic("explorer").replace("<svg",'<svg class="hsm"')}Explorer ${k} idées de cette durée</button><button class="btn" id="rsq">${ic("spark")}Recherche avec les vrais prix</button></div></div></section>`}
 function researchBanner(t){
  const r=t.research;if(!r||!r.status||r.status==="seen")return"";
  const age=daysTo(r.runAt||r.at)==null?0:-daysTo(r.runAt||r.at);
@@ -155,11 +143,7 @@ function vDreamV5(t){
  const st=$("#stack");st&&(st.onclick=()=>swipeDeck(t));
  m.querySelectorAll("[data-pin]").forEach(g=>{const d=S.dests.find(x=>x.id===g.dataset.pin);if(!d)return;g.onclick=()=>openDest(t,d);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDest(t,d)}}});
  m.querySelectorAll("[data-geod]").forEach(b=>b.onclick=()=>geocodeDests(t));
- m.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>moodIdeas(t,b.dataset.mood));
- const I=IDEAS[t.id];
- m.querySelectorAll("[data-ia]").forEach(b=>b.onclick=async()=>{const x=I.list[+b.dataset.ia];const d=await claudeDest(t,x.name);if(d){d.tag=1;editDest(t,null,d);I.list=I.list.filter(y=>y!==x)}});
- m.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{const x=I.list[+b.dataset.ir];researchDlg(t,`Étudier ${x.name} (${x.country}) avec les vrais prix, et proposer 2 ou 3 destinations proches du même esprit.`)});
- m.querySelectorAll("[data-ix]").forEach(b=>b.onclick=()=>{I.list.splice(+b.dataset.ix,1);render()});
+ const r6=$("#rsx6");r6&&(r6.onclick=()=>{EX={...EXDEF,safe:EX.safe,dur:r6.dataset.d};setEx({});go("explorer")});
  const m5=$("#more5");m5&&(m5.onclick=()=>{MORE[t.id]=1;render();m.querySelectorAll(".dc5")[8]?.querySelector("[data-open]")?.focus({preventScroll:true})});
  const rcp=$("#rscp");rcp&&(rcp.onclick=()=>askResearch(t));
  const rq=$("#rsq");rq&&(rq.onclick=()=>researchDlg(t));
@@ -204,16 +188,16 @@ function swipeDeck(t){
 }
 
 /* ---------- new trip, in three steps ---------- */
-function newTrip(W0){
+function newTrip(W0,pre){
  /* start from the habits of the latest trip: same departure cities, same criteria */
- const lastT=[...S.trips].sort((a,b)=>(b.created||0)-(a.created||0))[0],d0=addD(today(),60),W=W0&&W0.step?W0:{step:1,name:"",start:d0,end:addD(d0,7),flex:false,trav:2,cap:+lastT?.cap||1200,orig:lastT?.origins?.length?lastT.origins.map(o=>o.label):["Paris"],moods:[],crit:lastT?.criteria?.length?lastT.criteria.map(c=>c.id):["calme","road","bain"],notes:"",research:true};
+ const lastT=[...S.trips].sort((a,b)=>(b.created||0)-(a.created||0))[0],d0=addD(today(),60),W=W0&&W0.step?W0:{...{step:1,name:"",start:d0,end:addD(d0,7),flex:false,trav:2,cap:+lastT?.cap||1200,orig:lastT?.origins?.length?lastT.origins.map(o=>o.label):["Paris"],moods:[],crit:lastT?.criteria?.length?lastT.criteria.map(c=>c.id):["calme","road","bain"],notes:"",research:true},...(pre||{})};
  const draw=()=>{const st=W.step;setTimeout(()=>{if(dlg.open)DLGCTX={k:"nw",W}},0);openDlg(`<form id="nw"><div class="dh"><h2>Nouveau voyage</h2><span class="nw-st" aria-label="Étape ${st} sur 3">${[1,2,3].map(n=>`<i class="${n<=st?"on":""}"></i>`).join("")}</span>${xBtn}</div><div class="dbody">
  ${st===1?`<h3 class="nw-q">Quand ?</h3><label class="fld"><span>Un nom pour ce voyage</span><input name="name" required autofocus value="${esc(W.name)}" placeholder="Ex. Grèce en septembre"></label>
   <div class="cols"><label class="fld"><span>Départ au plus tôt</span><input type="date" name="start" value="${W.start}" required></label><label class="fld"><span>Retour au plus tard</span><input type="date" name="end" value="${W.end}" required></label></div>
   <label class="chk"><input type="checkbox" name="flex"${W.flex?" checked":""}> Dates souples : comparer aussi un jour plus tard au départ et un jour plus tôt au retour</label>`:""}
  ${st===2?`<h3 class="nw-q">D'où, et pour combien ?</h3><div><span class="lab">Villes de départ</span><div class="chips" id="org">${W.orig.map((o,i)=>`<button type="button" class="chip on" data-ro="${i}">${esc(o)} ${ic("x")}</button>`).join("")}<span class="addo"><input id="newo" placeholder="Ajouter une ville" aria-label="Ajouter une ville de départ"><button type="button" class="btn sm" id="addo">Ajouter</button></span></div></div>
   <div class="cols"><div><span class="lab">Voyageurs</span><span class="stepnum"><button type="button" data-tr="-1" aria-label="Moins">−</button><span>${W.trav}</span><button type="button" data-tr="1" aria-label="Plus">+</button></span></div>
-  <label class="fld"><span>Budget maximum, en plus de vos dépenses habituelles : <b id="capv">${eur(W.cap)}</b></span><input type="range" name="cap" min="300" max="6000" step="50" value="${W.cap}"></label></div>`:""}
+  <label class="fld"><span>Budget maximum, en plus de vos dépenses habituelles : <b id="capv">${eur(W.cap)}</b></span><input type="range" name="cap" min="300" max="12000" step="50" value="${W.cap}"></label></div>`:""}
  ${st===3?`<h3 class="nw-q">Quelles envies ?</h3><div class="moods sm">${MOODS.map(([k,l])=>`<button type="button" class="mood${W.moods.includes(k)?" on":""}" data-wm="${k}" aria-pressed="${W.moods.includes(k)}">${ic(k)}<span>${esc(l)}</span></button>`).join("")}</div>
   <div><span class="lab">Ce qui compte pour vous</span><div class="chips">${CRIT_PRESET.map(c=>`<button type="button" class="chip${W.crit.includes(c[0])?" on":""}" data-wc="${c[0]}" aria-pressed="${W.crit.includes(c[0])}">${esc(c[1])}</button>`).join("")}${(lastT?.criteria||[]).filter(c=>!CRIT_PRESET.some(p=>p[0]===c.id)).map(c=>`<button type="button" class="chip${W.crit.includes(c.id)?" on":""}" data-wc="${esc(c.id)}" aria-pressed="${W.crit.includes(c.id)}">${esc(c.label)}</button>`).join("")}</div></div>
   <label class="fld"><span>En une phrase</span><input name="notes" value="${esc(W.notes)}" placeholder="Ex. nature, calme, un peu de camping, tout en cabine"></label>
@@ -238,7 +222,7 @@ function newTrip(W0){
    const doc={id,name:W.name,status:"idee",start:W.start,end:W.end,travellers:W.trav,cap:W.cap,notes:str(notes,600),combos,origins:W.orig.map((l,i)=>({id:"o"+(i+1)+nid().slice(0,4),label:l})),airports:{},
     criteria:[...CRIT_PRESET.filter(c=>W.crit.includes(c[0])).map(c=>({id:c[0],label:c[1],w:c[2]})),...(lastT?.criteria||[]).filter(c=>W.crit.includes(c.id)&&!CRIT_PRESET.some(p=>p[0]===c.id)).map(c=>({id:c.id,label:c.label,w:c.w}))],budgetW:1.3,settings:{...DEF,tent:W.moods.includes("road")?2:0},members:me?[me]:[],created:Date.now()};
    if(W.research)doc.research={status:"pending",ask:`Trouver 6 à 8 destinations pour « ${W.name} » : ${notes||"selon nos critères"}.`,at:today(),by:me||""};
-   saving(f,()=>put("trips/"+id,doc),()=>{S.tid=id;lsSet("carnet.tid",id);if(!S.trips.some(x=>x.id===id))S.trips.push(normTrip(doc));watchTrip();closeDlg();go("rever");toast(W.research?"Voyage créé. Copiez la demande pour lancer la recherche.":"Voyage créé. Ajoutez vos premières destinations.",4500)})};
+   saving(f,()=>put("trips/"+id,doc),()=>{S.tid=id;lsSet("carnet.tid",id);if(!S.trips.some(x=>x.id===id))S.trips.push(normTrip(doc));watchTrip();closeDlg();go("rever");const xi=W.idea&&xAll().find(x=>x.id===W.idea);if(xi){addIdea(normTrip(doc),xi);return}toast(W.research?"Voyage créé. Copiez la demande pour lancer la recherche.":"Voyage créé. Ajoutez vos premières destinations.",4500)})};
  })};
  draw();
 }

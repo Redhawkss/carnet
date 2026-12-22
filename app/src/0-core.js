@@ -26,13 +26,14 @@ const P={
  rever:'<path d="M4 18c3-6 6-9 8-9s5 3 8 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="6" r="2" fill="currentColor"/>',
  choisir:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
  preparer:'<path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+ explorer:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c3 2.6 3 14.4 0 17M12 3.5c-3 2.6-3 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.3"/>',
  partir:'<path d="M3 15l18-7-4 10-5-3-3 4v-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const toast=(t,ms=2600,undo)=>{document.querySelectorAll(".toast").forEach(x=>x.remove());const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=t;
  if(undo){const b=document.createElement("button");b.type="button";b.textContent="Annuler";b.onclick=()=>{e.remove();undo()};e.append(b);ms=Math.max(ms,6000)}document.body.append(e);setTimeout(()=>e.remove(),ms)};
 
 /* ---------- engraved landscapes ---------- */
-const KINDS={ile:"Île",cote:"Côte",montagne:"Montagne",ville:"Ville",desert:"Désert, dunes",volcan:"Volcan"};
+const KINDS={ile:"Île",cote:"Côte",montagne:"Montagne",ville:"Ville",desert:"Désert, dunes",volcan:"Volcan",campagne:"Campagne",lac:"Lac",nord:"Grand Nord",foret:"Forêt",savane:"Savane"};
 let artN=0;
 function art(kind,seed){
  let h=0;for(const ch of String(seed||"x"))h=(h*31+ch.charCodeAt(0))>>>0;
@@ -50,6 +51,11 @@ function art(kind,seed){
  else if(kind==="ville"){land=ridge(hz,22,3,"var(--olive)",".35");let x=20+r()*40;while(x<W-30){const w=14+r()*26,ht=14+r()*36;land+=r()<.22?`<path d="M${x.toFixed(0)} ${hz}v-${(ht*.6).toFixed(0)}a${(w/2).toFixed(0)} ${(w/2).toFixed(0)} 0 0 1 ${w.toFixed(0)} 0v${(ht*.6).toFixed(0)}z" fill="var(--bronze)" opacity=".55"/>`:`<rect x="${x.toFixed(0)}" y="${(hz-ht).toFixed(0)}" width="${w.toFixed(0)}" height="${ht.toFixed(0)}" fill="var(--stone)" opacity=".75"/>`;x+=w+2+r()*6}}
  else if(kind==="desert"){land=ridge(hz-8,26,3,"var(--sand)",".9")+ridge(hz+16,22,4,"var(--bronze)",".45")+ridge(hz+34,14,3,"var(--sand)",".8");sea=""}
  else if(kind==="volcan"){const x=120+r()*160;land=`<path d="M${x-120} ${hz}L${x-14} ${hz-62}h28L${x+120} ${hz}Z" fill="var(--stone)" opacity=".8"/><path d="M${x-14} ${hz-62}h28l-6 10h-16z" fill="var(--bronze)" opacity=".6"/><path d="M${x-8} ${hz-70}c-6-10 4-14 0-24" stroke="var(--stone)" stroke-width="1.2" fill="none" opacity=".7"/>`}
+ else if(kind==="campagne"){land=ridge(hz-6,30,3,"var(--olive)",".4")+ridge(hz+14,18,4,"var(--sand)",".75")+ridge(hz+32,12,3,"var(--olive)",".55");let x=30+r()*60;for(let i=0;i<4+r()*4;i++){const t=16+r()*18;land+=`<path d="M${x.toFixed(0)} ${(hz+8).toFixed(0)}q-5 -${(t*.6).toFixed(0)} 0 -${t.toFixed(0)}q5 ${(t*.4).toFixed(0)} 0 ${t.toFixed(0)}z" fill="var(--olive)" opacity=".85"/>`;x+=16+r()*50}for(let i=0;i<5;i++)land+=`<path d="M${40+i*70} ${H}l${20-i*6} -${(H-hz-20).toFixed(0)}" stroke="var(--bronze)" stroke-opacity=".35" stroke-width="1"/>`;sea=""}
+ else if(kind==="lac"){land=ridge(hz,64,3,"var(--stone)",".55")+ridge(hz,30,5,"var(--olive)",".5")+`<rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--card)"/><rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--water)" opacity=".3"/><path d="M${(120+r()*140).toFixed(0)} ${(hz+22).toFixed(0)}h26l-4 5h-18z" fill="var(--ink)" opacity=".35"/>`+sea.replace(/<rect[^>]*>/,"");sea=""}
+ else if(kind==="nord"){const f=60+r()*60;land=`<path d="M0 ${f*.35}C90 ${f*.1} 170 ${f*.7} 260 ${f*.3} S370 ${f*.4} 400 ${f*.15}" fill="none" stroke="var(--water)" stroke-width="9" opacity=".22"/><path d="M0 ${f*.6}C110 ${f*.35} 190 ${f*.9} 290 ${f*.5} S380 ${f*.6} 400 ${f*.45}" fill="none" stroke="var(--olive)" stroke-width="6" opacity=".25"/><path d="M0 ${hz}L0 ${hz-46}L46 ${hz-70}L88 ${hz-38}L132 ${hz}Z" fill="var(--sea)" opacity=".5"/><path d="M${W} ${hz}V${hz-52}L${W-60} ${hz-80}L${W-112} ${hz-34}L${W-160} ${hz}Z" fill="var(--sea)" opacity=".38"/><path d="M46 ${hz-70}l-11 6 8 3 5 5 10 -4z" fill="var(--card)" opacity=".85"/><path d="M${W-60} ${hz-80}l-12 8 9 2 6 6 10 -6z" fill="var(--card)" opacity=".85"/>`}
+ else if(kind==="foret"){land=ridge(hz-14,34,4,"var(--olive)",".35");for(const[y,o,k]of[[hz+4,".5",9],[hz+30,".75",7]]){let x=-6;while(x<W){const t=(k===9?26:40)*(.7+r()*.6),w=t*.52;land+=`<path d="M${x.toFixed(0)} ${(y+22).toFixed(0)}l${(w/2).toFixed(0)} -${t.toFixed(0)} ${(w/2).toFixed(0)} ${t.toFixed(0)}z" fill="var(--olive)" opacity="${o}"/>`;x+=w*(.55+r()*.6)}}sea=""}
+ else if(kind==="savane"){land=ridge(hz,10,3,"var(--bronze)",".35")+`<rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--sand)" opacity=".7"/>`;let x=50+r()*60;for(let i=0;i<3;i++){const s=.7+r()*.6,y=hz+4+r()*18;land+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}v-${(26*s).toFixed(0)}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="${(2*s).toFixed(1)}"/><path d="M${(x-28*s).toFixed(0)} ${(y-24*s).toFixed(0)}q${(28*s).toFixed(0)} -${(20*s).toFixed(0)} ${(56*s).toFixed(0)} 0z" fill="var(--olive)" opacity=".85"/>`;x+=90+r()*60}sea=""}
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--panel)"/><stop offset="1" stop-color="var(--card)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/><circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(13+r()*8).toFixed(0)}" fill="var(--sand)" opacity=".9"/>${sea}${land}<path d="M0 ${hz.toFixed(1)}H${W}" stroke="var(--ink)" stroke-opacity=".12" stroke-width=".7"/></svg>`;
 }
 const guessKind=(n,c)=>{const s=(n+" "+c).toLowerCase();if(/teide|etna|tenerife|catane|lanzarote|volcan/.test(s))return"volcan";if(/maroc|marrakech|fuerteventura|désert|desert|jordanie/.test(s))return"desert";if(/madère|dolomit|venise|alpes|montagne|andorre|pyrén/.test(s))return"montagne";if(/île|ile|corfou|crète|rhodes|minorque|majorque|palma|sardaigne|sicile|malte|chypre|naxos|ibiza/.test(s))return"ile";if(/rome|paris|lisbonne|madrid|berlin|prague|vienne/.test(s))return"ville";return"cote"};
@@ -81,11 +87,11 @@ const STATUS_OPT=[["idee","Rêver"],["choisi","Préparer"],["encours","Partir"],
 let db=null,user=null,sample=null,assets=null,downloads=null,me=null;
 const SUBC=["dests","days","items","exp","bk","mem","px","votes"];
 /* seen: something to show has arrived; got: the store itself has answered, so it is safe to write from it */
-const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],votes:[],ready:false,seen:{},got:{},slow:false};
+const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],votes:[],wish:[],atlas:[],ready:false,seen:{},got:{},slow:false};
 try{S.tid=localStorage.getItem("carnet.tid")}catch(e){}
 let subs=[];
 const trip=()=>S.trips.find(t=>t.id===S.tid)||null;
-const VALID=["voyages","reglages","jour",...STEPS.map(s=>s[0])];
+const VALID=["voyages","explorer","reglages","jour",...STEPS.map(s=>s[0])];
 const goOn=t=>{const c=planCombo(t);return t.status==="encours"||t.status==="fini"||S.exp.some(e=>!e.bk)||S.mem.length>0||!!(t.chosen&&c&&today()>=addD(c.dep,-14))};
 const stepsOf=t=>STEPS.filter(s=>s[0]!=="partir"||goOn(t));
 const planCombo=t=>t&&(t.combos.find(c=>c.id===t.plan?.combo)||(t.chosen?t.combos[0]:null)||null);
@@ -132,7 +138,7 @@ function whenReady(k,fn){if(S.got[k])return Promise.resolve(fn());toast("Un inst
   w.tm=setTimeout(()=>{waits=waits.filter(x=>x!==w);toast("Rien n'a été modifié : le voyage n'a pas fini de se charger.",6000);res(false)},10000);waits.push(w)})}
 let watched=null,slowT=null;
 function watchTrip(){
- if(pendTimer)flushPend();watched=S.tid;subs.forEach(u=>{try{u()}catch(e){}});subs=[];for(const k of SUBC)S[k]=[];S.seen={};S.got={trips:S.got.trips};S.slow=false;PEND={};waits.forEach(w=>w.drop());waits=[];clearTimeout(slowT);
+ if(pendTimer)flushPend();watched=S.tid;subs.forEach(u=>{try{u()}catch(e){}});subs=[];for(const k of SUBC)S[k]=[];S.seen={};S.got={trips:S.got.trips,wish:S.got.wish};S.slow=false;PEND={};waits.forEach(w=>w.drop());waits=[];clearTimeout(slowT);
  const t=trip();if(!t||!db)return;
  slowT=setTimeout(()=>{if(SUBC.some(k=>!S.seen[k])){S.slow=true;render()}},10000);
  for(const k of SUBC){const u=db.collection(`trips/${t.id}/${k}`).onSnapshot(s=>{S[k]=rows(s);S.seen[k]=1;
@@ -239,8 +245,8 @@ const xBtn='<button type="button" class="btn ghost sm" data-close aria-label="Fe
 let pend=false;
 function shell(){
  const t=trip(),v=view();
- $("#steps").innerHTML=t?stepsOf(t).map(([h,l],i)=>`<a href="#${h}"${v===h||(!i&&v==="jour")?' aria-current="page"':""}>${i?`<i>${i}</i>`:""}${l}</a>`).join(""):"";
- const on=t&&ongoing(t);$("#tabs").innerHTML=t?stepsOf(t).map(([h,l])=>on&&h==="voyage"?["jour","Aujourd'hui"]:[h,l]).map(([h,l])=>`<a href="#${h}"${v===h?' aria-current="page"':""}>${ic(h==="jour"?"voyage":h)}<span>${l}</span></a>`).join(""):"";
+ $("#steps").innerHTML=`<a href="#explorer"${v==="explorer"?' aria-current="page"':""}>Explorer</a>`+(t?stepsOf(t).map(([h,l],i)=>`<a href="#${h}"${v===h||(!i&&v==="jour")?' aria-current="page"':""}>${i?`<i>${i}</i>`:""}${l}</a>`).join(""):`<a href="#voyages"${v==="voyages"?' aria-current="page"':""}>Voyages</a>`);
+ const on=t&&ongoing(t);$("#tabs").innerHTML=(t?[...(goOn(t)?[]:[["explorer","Explorer"]]),...stepsOf(t)]:[["explorer","Explorer"],["voyages","Voyages"]]).map(([h,l])=>on&&h==="voyage"?["jour","Aujourd'hui"]:[h,l]).map(([h,l])=>`<a href="#${h}"${v===h?' aria-current="page"':""}>${ic(h==="jour"||h==="voyages"?"voyage":h)}<span>${l}</span></a>`).join("");
  $("#tools").innerHTML=(S.trips.length?`<select id="tsel" aria-label="Voyage">${S.trips.map(x=>`<option value="${esc(x.id)}"${x.id===S.tid?" selected":""}>${esc(x.name)}</option>`).join("")}<option value="__all">Tous mes voyages…</option></select>`:"")+(t?`<a class="gear" href="#reglages" title="Réglages du voyage" aria-label="Réglages du voyage"${v==="reglages"?' aria-current="page"':""}>${ic("gear")}</a>`:"");
 }
 const formVals=f=>{const v={};for(const e of f.elements){if(!e.name||/^(file|submit|button)$/.test(e.type))continue;v[e.name]=e.type==="checkbox"?e.checked:e.value}return v};
@@ -254,7 +260,8 @@ function render(){
  if(same&&v==="reglages"&&main.querySelector("form[data-dirty]")){pend=true;return}
  const kept=same?[...main.querySelectorAll("form[data-dirty]")].filter(f=>f.id).map(f=>[f.id,formVals(f)]):[],sig=same?focusSig(a,main):null;
  pend=false;lastV=key;shell();artN=0;const sx=scrollY;
- if(v==="voyages"||!t)vHome();
+ if(v==="explorer"&&db)vExplore();
+ else if(v==="voyages"||!t)vHome();
  else if(v!=="reglages"&&SUBC.some(k=>!S.seen[k]))main.innerHTML=`<div class="empty" role="status"><h2>${esc(t.name)}</h2><p>${S.slow?"Le voyage tarde à arriver. Vérifiez votre connexion : il s'affichera tout seul.":"Ouverture du voyage…"}</p></div>`;
  else({voyage:vTrip,rever:vDreamV5,choisir:vChoose,preparer:vPrepare,partir:vGo,reglages:vSet,jour:vDay})[v](t);
  for(const[id,vals]of kept){const f=document.getElementById(id);if(f){fillForm(f,vals);f.dataset.dirty=1}}

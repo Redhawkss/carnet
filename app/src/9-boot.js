@@ -5,6 +5,7 @@ async function boot(){
  [db,user,sample,assets,downloads]=await Promise.all([use("db"),use("user"),use("sample"),use("assets"),use("downloads")]);
  if(user){try{me=await user.id()}catch(e){me=null}}
  if(!db){clearTimeout(timer);S.ready=true;render();return}
+ for(const k of["wish","atlas"])db.collection(k).onSnapshot(s=>{S[k]=rows(s);if(!s.metadata?.fromCache){S.got[k]=1;const L=waits.filter(w=>w.k===k);waits=waits.filter(w=>w.k!==k);L.forEach(w=>w.run())}if(/^(explorer|voyages|rever)$/.test(view()))render()},e=>console.error(e));
  db.collection("trips").onSnapshot(snap=>{
   clearTimeout(timer);S.trips=rows(snap).map(normTrip);S.ready=true;if(!snap.metadata?.fromCache)S.got.trips=1;
   if(!trip()&&S.trips.length){S.tid=[...S.trips].sort((a,b)=>(b.created||0)-(a.created||0))[0].id}

@@ -1,11 +1,11 @@
 {
   "name": "carnet-app",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "private": true,
   "description": "Carnet de voyages (page Claude) : sources, assemblage et tests",
   "scripts": {
     "build": "python3 tools/build.py",
-    "test": "python3 tools/build.py && node tests/app.test.js && node tests/fiabilite.test.js"
+    "test": "python3 tools/build.py && node tests/app.test.js && node tests/fiabilite.test.js && node tests/explorer.test.js"
   },
   "devDependencies": {
     "jsdom": "31.3.0"
