@@ -1,8 +1,9 @@
 
 /* ---------- settings ---------- */
+let ADV=false;
 function vSet(t){
  const m=$("#main"),s=t.settings||{},aps=Object.entries(t.airports||{});
- m.innerHTML=`<div class="ph"><span class="eye">${esc(t.name)}</span><h1>Réglages</h1><p>Pour vous deux : période, dates possibles, départs et parkings, critères, hypothèses de calcul. ${"Pour inviter votre partenaire, utilisez le menu Partager en haut de la page, avec le droit de modifier."}</p></div><div class="setg">
+ m.innerHTML=`<div class="ph"><span class="eye">${esc(t.name)}</span><h1>Réglages</h1><p>Période, budget, dates et critères. Le reste est rangé dans les réglages avancés.</p></div><div class="setg">
  <form class="card" id="s1"><h2>Le voyage</h2><div class="cols">
   <label class="fld"><span>Nom</span><input name="name" value="${esc(t.name)}" required></label>
   <label class="fld"><span>Étape</span><select name="status">${STATUS_OPT.map(([k,l])=>`<option value="${k}"${(t.status==="compare"?"idee":t.status)===k?" selected":""}>${l}</option>`).join("")}</select></label>
@@ -17,15 +18,16 @@ function vSet(t){
   <div id="cmb">${t.combos.map(c=>`<div class="addrow" data-c="${esc(c.id)}"><label class="fld" style="flex:1"><span>Aller</span><input type="date" name="dep" value="${esc(c.dep)}"></label><label class="fld" style="flex:1"><span>Retour</span><input type="date" name="ret" value="${esc(c.ret)}"></label><span class="mut" style="align-self:center;min-width:5em">${nightsOf(c)} nuits</span><button type="button" class="btn ghost sm danger" data-rmc aria-label="Retirer"${t.combos.length<2?" disabled":""}>✕</button></div>`).join("")}</div>
   <div class="acts" style="margin-top:12px"><button type="button" class="btn sm" id="addc">${ic("plus")}Une combinaison</button><button type="button" class="btn sm" id="genc">Toutes, à un jour près</button><span style="flex:1"></span><button class="btn pri">Enregistrer</button></div></form>
 
+ <form class="card" id="s4"><h2>Critères et poids</h2><p class="note" style="margin-bottom:10px">Le match d'une destination est la moyenne de ses notes, pondérée par ces poids. Le budget compte aussi, calculé automatiquement.</p>
+  <div id="crt">${(t.criteria||[]).map(c=>`<div class="addrow" data-k="${esc(c.id)}"><input class="in" name="cl" value="${esc(c.label)}" aria-label="Critère"><label class="fld" style="flex:0 0 110px"><span>Poids</span><input type="number" name="cw" min="0" max="5" step="0.1" value="${esc(c.w)}"></label><button type="button" class="btn ghost sm danger" data-rmk aria-label="Retirer">✕</button></div>`).join("")}</div>
+  <div class="acts" style="margin-top:8px;align-items:end"><button type="button" class="btn sm" id="addk">${ic("plus")}Critère</button><label class="fld" style="width:150px"><span>Poids du budget</span><input type="number" name="bw" min="0" max="5" step="0.1" value="${esc(t.budgetW??1.3)}"></label><span style="flex:1"></span><button class="btn pri">Enregistrer</button></div></form>
+
+ <details class="adv6"${ADV?" open":""}><summary>Réglages avancés : départs, parkings, calculs, sauvegarde</summary><div class="setg">
  <form class="card" id="s3"><h2>Départs et parkings</h2><p class="note" style="margin-bottom:10px">Les villes de départ servent au comparateur. Chaque aéroport a son parking, avec un prix par combinaison de dates (laisser vide s'il n'y en a pas).</p>
   <div id="org">${t.origins.map(o=>`<div class="addrow" data-o="${esc(o.id)}"><input class="in" name="ol" value="${esc(o.label)}" aria-label="Ville de départ"><button type="button" class="btn ghost sm danger" data-rmo aria-label="Retirer"${t.origins.length<2?" disabled":""}>✕</button></div>`).join("")}</div>
   <button type="button" class="btn sm" id="addo" style="margin:8px 0 16px">${ic("plus")}Ville de départ</button>
   <div class="scroll"><table class="ftab"><thead><tr><th>Code</th><th>Aéroport</th><th>Parking retenu</th>${t.combos.map(c=>`<th>${esc(cLabel(c))}</th>`).join("")}<th>Indicatif</th><th></th></tr></thead><tbody id="apb">${aps.map(([k,a])=>`<tr data-a="${esc(k)}"><td style="width:80px"><input name="code" value="${esc(k)}" maxlength="4" aria-label="Code"></td><td><input name="name" value="${esc(a.name||"")}" aria-label="Nom"></td><td><input name="lot" value="${esc(a.lot||"")}" aria-label="Parking"></td>${t.combos.map(c=>`<td style="width:96px"><input type="number" min="0" name="p_${esc(c.id)}" value="${esc(a.park?.[c.id]??"")}" aria-label="Prix ${esc(cLabel(c))}"></td>`).join("")}<td><input type="checkbox" name="est" ${a.est?"checked":""} aria-label="Tarif indicatif"></td><td><button type="button" class="btn ghost sm danger" data-rma aria-label="Retirer">✕</button></td></tr>`).join("")}</tbody></table></div>
   <div class="acts" style="margin-top:12px"><button type="button" class="btn sm" id="adda">${ic("plus")}Aéroport</button><span style="flex:1"></span><button class="btn pri">Enregistrer</button></div></form>
-
- <form class="card" id="s4"><h2>Critères et poids</h2><p class="note" style="margin-bottom:10px">Le match d'une destination est la moyenne de ses notes, pondérée par ces poids. Le budget compte aussi, calculé automatiquement.</p>
-  <div id="crt">${(t.criteria||[]).map(c=>`<div class="addrow" data-k="${esc(c.id)}"><input class="in" name="cl" value="${esc(c.label)}" aria-label="Critère"><label class="fld" style="flex:0 0 110px"><span>Poids</span><input type="number" name="cw" min="0" max="5" step="0.1" value="${esc(c.w)}"></label><button type="button" class="btn ghost sm danger" data-rmk aria-label="Retirer">✕</button></div>`).join("")}</div>
-  <div class="acts" style="margin-top:8px;align-items:end"><button type="button" class="btn sm" id="addk">${ic("plus")}Critère</button><label class="fld" style="width:150px"><span>Poids du budget</span><input type="number" name="bw" min="0" max="5" step="0.1" value="${esc(t.budgetW??1.3)}"></label><span style="flex:1"></span><button class="btn pri">Enregistrer</button></div></form>
 
  <form class="card" id="s5"><h2>Hypothèses de calcul</h2><div class="cols">
   <label class="fld"><span>Valise en soute A/R pour le groupe (€)</span><input type="number" name="bagPrice" min="0" value="${esc(s.bagPrice??80)}"></label>
@@ -35,10 +37,12 @@ function vSet(t){
   <div class="acts" style="margin-top:12px;justify-content:flex-end"><button class="btn pri">Enregistrer</button></div></form>
 
  <div class="card"><h2>Sauvegarde</h2><p class="note" style="margin-bottom:12px">${"Un fichier avec tous vos voyages, photos et confirmations comprises, à garder en lieu sûr."}</p><div class="acts2" style="margin-top:0">${downloads?'<button class="btn" id="bkx">Exporter tous les voyages</button>':""}<label class="btn">Importer un fichier<input type="file" id="bki" accept=".json,application/json" hidden></label></div></div>
- <div class="card"><h2>Supprimer le voyage</h2><p class="note" style="margin-bottom:12px">Efface le voyage, ses destinations, son itinéraire, sa liste et ses dépenses, pour vous deux. Irréversible.</p><button class="btn danger" id="delt">Supprimer « ${esc(t.name)} »</button></div>
+ </div></details>
+ <div class="card"><h2>Supprimer le voyage</h2><p class="note" style="margin-bottom:12px">Efface le voyage, ses destinations, son itinéraire, sa liste et ses dépenses. Irréversible.</p><button class="btn danger" id="delt">Supprimer « ${esc(t.name)} »</button></div>
  </div>`;
  const P="trips/"+t.id,save=(e,data,then)=>saving(e.target,()=>patch(P,data),()=>{toast("Enregistré");render();then&&then()});
  $("#s1").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);save(e,{name:str(f.get("name"),80).trim()||t.name,status:f.get("status"),start:f.get("start"),end:f.get("end"),travellers:Math.max(1,Math.round(num(f.get("travellers"))))||2,cap:num(f.get("cap")),notes:str(f.get("notes"),1200)},()=>{const out=t.combos.filter(c=>c.dep<f.get("start")||c.ret>f.get("end"));if(out.length)toast("Enregistré. Pensez aux dates possibles : "+out.map(cLabel).join(", ")+" (hors de cette période).",7000)})};
+ m.querySelector(".adv6").ontoggle=e=>{ADV=e.target.open};
  const cmb=$("#cmb");
  const cRow=(dep,ret)=>{const r=document.createElement("div");r.className="addrow";r.dataset.c=nid().slice(0,6);r.innerHTML=`<label class="fld" style="flex:1"><span>Aller</span><input type="date" name="dep" value="${esc(dep)}"></label><label class="fld" style="flex:1"><span>Retour</span><input type="date" name="ret" value="${esc(ret)}"></label><span class="mut" style="align-self:center;min-width:5em">nouvelle</span><button type="button" class="btn ghost sm danger" data-rmc aria-label="Retirer">✕</button>`;cmb.append(r)};
  $("#addc").onclick=()=>cRow(t.start,t.end);
@@ -63,9 +67,9 @@ function vSet(t){
  $("#s4").onsubmit=e=>{e.preventDefault();const criteria=[...crt.querySelectorAll(".addrow")].map(r=>({id:r.dataset.k,label:r.querySelector("[name=cl]").value.trim(),w:num(r.querySelector("[name=cw]").value)})).filter(c=>c.label);save(e,{criteria,budgetW:num(new FormData(e.target).get("bw"))})};
  $("#s5").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);save(e,{settings:{bagPrice:num(f.get("bagPrice")),franchise:num(f.get("franchise")),carExp:Math.min(1,Math.max(.4,num(f.get("carExp"))||.75))}})};
  const bx=$("#bkx");bx&&(bx.onclick=exportAll);$("#bki").onchange=e=>{const f=e.target.files?.[0];e.target.value="";f&&importFile(f)};
- $("#delt").onclick=()=>confirmDlg("Supprimer « "+t.name+" » ?","Toutes les données de ce voyage seront effacées pour vous deux. Cette action est irréversible.","Supprimer définitivement",async()=>{
+ $("#delt").onclick=()=>confirmDlg("Supprimer « "+t.name+" » ?","Toutes les données de ce voyage seront effacées. Cette action est irréversible.","Supprimer définitivement",async()=>{
   /* files first (photos, confirmations): they hold personal data and must not outlive the trip */
-  const files=[...S.bk.flatMap(b=>(b.files||[]).map(f=>f.id)),...S.mem.map(m=>m.photo)].filter(Boolean);
+  const files=[...S.bk.flatMap(b=>(b.files||[]).map(f=>f.id)),...S.mem.map(m=>m.photo),...S.dests.map(d=>d.photo)].filter(Boolean);
   for(const id of new Set(files))await assets?.delete(id).catch(()=>{});
   if(!await allOk(SUBC.flatMap(k=>S[k].map(x=>del(`trips/${t.id}/${k}/${x.id}`))))){toast("Suppression incomplète : réessayez, le voyage est toujours là.",7000);return}
   if(!await del(P))return;S.tid=null;try{localStorage.removeItem("carnet.tid")}catch(e){}go("voyages");toast("Voyage supprimé")});
@@ -78,7 +82,7 @@ async function exportAll(){
  const docs={};try{for(const t of S.trips){docs["trips/"+t.id]=t;for(const c of SUBC)for(const x of await readCol(`trips/${t.id}/${c}`))docs[`trips/${t.id}/${c}/${x.id}`]=x}}
  catch(e){toast("Sauvegarde annulée : tout n'a pas pu être lu. Réessayez avec une bonne connexion.",7000);return}
  /* photos and confirmations travel in the file too */
- const ids=new Set();for(const[p,x]of Object.entries(docs)){if(/\/bk\//.test(p))for(const f of x.files||[])ids.add(f.id);if(/\/mem\//.test(p)&&x.photo)ids.add(x.photo)}
+ const ids=new Set();for(const[p,x]of Object.entries(docs)){if(/\/bk\//.test(p))for(const f of x.files||[])ids.add(f.id);if(/\/(mem|dests)\//.test(p)&&x.photo)ids.add(x.photo)}
  const files={};let miss=0;for(const id of ids){const d=await blobData(id);if(d)files[id]=d;else miss++}
  if(Object.keys(files).length)docs.__files=files;
  const data=JSON.stringify({app:"carnet",v:2,exported:new Date().toISOString(),docs});if(miss)toast(miss+" fichier"+(miss>1?"s":"")+" n'ont pas pu être ajoutés à la sauvegarde",5000);
@@ -88,7 +92,7 @@ function importFile(f){const r=new FileReader();r.onload=()=>{let j=null;try{j=J
  if(!j||j.app!=="carnet"||!j.docs){toast("Ce fichier n'est pas une sauvegarde du carnet");return}
  const paths=Object.keys(j.docs).filter(p=>/^trips\/[^/]+(\/(dests|days|items|exp|bk|mem|px|votes)\/[^/]+)?$/.test(p)),trips=paths.filter(p=>p.split("/").length===2).map(p=>j.docs[p]);
  confirmDlg(`Importer ${trips.length} voyage${trips.length>1?"s":""} ?`,`${trips.map(t=>t.name).join(", ")}. Un voyage déjà présent ici est remplacé par la version du fichier.`,"Importer",async()=>{
-  const ids=new Set(trips.map(t=>t.id)),filesOf=(p,x)=>/\/bk\//.test(p)?(x.files||[]).map(y=>y.id):/\/mem\//.test(p)&&x.photo?[x.photo]:[],gone=[],oldF=new Set();
+  const ids=new Set(trips.map(t=>t.id)),filesOf=(p,x)=>/\/bk\//.test(p)?(x.files||[]).map(y=>y.id):/\/(mem|dests)\//.test(p)&&x.photo?[x.photo]:[],gone=[],oldF=new Set();
   try{for(const t of S.trips.filter(x=>ids.has(x.id)))for(const c of SUBC)for(const x of await readCol(`trips/${t.id}/${c}`)){const p=`trips/${t.id}/${c}/${x.id}`;filesOf(p,x).forEach(i=>oldF.add(i));if(!j.docs[p])gone.push(p)}}
   catch(e){toast("Import annulé : le carnet actuel n'a pas pu être lu. Rien n'a changé.",7000);return}
   /* files from the backup are uploaded again; their new ids replace the old ones */

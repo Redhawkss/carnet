@@ -41,10 +41,6 @@ await t("Double appui dans le tri",async()=>{
  const A=open({hash:"rever"});await A.sleep(300);const n=()=>Object.keys(A.store.get(V)?.picks||{}).length;await deck(A);A.$('#dlg [data-s="1"]').click();await A.sleep(300);const n1=n();
  const b=A.$('#dlg [data-s="1"]');b.click();b.click();await A.sleep(500);ok(n()===n1+1,"un double appui ne compte que pour une destination");
 });
-await t("Fenêtre « C'est un match » fermée",async()=>{
- const A=open({hash:"rever",prep:s=>{const p={};for(const k of s.keys()){const m=/dests\/(.+)/.exec(k);if(m)p[m[1]]=1}s.set("trips/demo/votes/u2",{id:"u2",picks:p})}});await A.sleep(300);await deck(A);A.$('#dlg [data-s="1"]').click();await A.sleep(260);
- ok(!!A.$("#dlg .match5"),"le match s'affiche");A.$("#dlg").close();await A.sleep(1500);ok(!A.$("#dlg").open,"et ne rouvre pas le tri une fois fermé");
-});
 await t("Fiche incomplète",async()=>{
  const A=open({hash:"rever",prep:s=>{const k="trips/demo/dests/vallon",d={...s.get(k),bnb:"",hot:""};s.set(k,d)}});await A.sleep(300);const c=card(A,"vallon"),x=A.text(c);
  ok(/Il manque : logement/.test(x)&&/≥/.test(x),"ce qui manque est écrit, le prix est un minimum");ok(!/Le moins cher|Meilleur match|\d+ ?% match/.test(x),"elle n'est pas classée");
@@ -68,10 +64,6 @@ await t("Réservation payée sans montant",async()=>{
  const A=open(resa);await A.sleep(300);A.$$(".bkr").find(r=>r.dataset.k==="voiture").querySelector("button").click();await A.sleep(20);A.$('#dlg [data-seg="bst"] [data-v="paye"]').click();A.submit("#dlg #bkf");await A.sleep(60);
  ok(A.$("#dlg").open&&!A.store.has("trips/demo/bk/voiture"),"le prix payé est demandé avant d'enregistrer");
 });
-await t("Arrivée du partenaire",async()=>{
- const A=open({hash:"choisir",prep:s=>{for(const[k,v]of s)if(/dests\//.test(k))s.set(k,{...v,votes:{}});s.set(V,{id:"u1",picks:{duo:1,forum:1,minos:1}})}});await A.sleep(300);
- ok(A.$$(".love button").length===3,"mes coups de cœur restent tant que l'autre n'a rien écarté");A.set("trips/demo/votes/u2",{id:"u2",picks:{minos:-1}});await A.sleep(60);ok(A.$$(".love button").length===2,"une destination écartée par l'autre sort de la liste");
-});
 await t("Voiture et calendrier",async()=>{
  const A=open({...resa,trip:{chosen:"forum",chosenName:"Forum",settings:{tent:0,cd:9,lod:"best",npe:2,rpd:1,fk:1},plan:{combo:"k3",origin:"y",cd:"",mode:"auto"}}});await A.sleep(300);A.$("#ics").click();await A.sleep(40);
  const e=A.saved[0].data.split("BEGIN:VEVENT").find(x=>/Rendre la voiture/.test(x));ok(/DTSTART;VALUE=DATE:20280917/.test(e||""),"la voiture n'est jamais rendue après le vol retour");
@@ -84,10 +76,6 @@ await t("Annuler la suppression de la destination choisie",async()=>{
 });
 await t("Voyage sans dates possibles",async()=>{
  const A=open({hash:"voyage",prep:s=>s.set("trips/demo",{id:"demo",name:"Ancien",start:"2028-09-10",end:"2028-09-18"})});await A.sleep(300);ok(/Ancien/.test(A.text())&&!A.errors.length,"il s'ouvre quand même");
-});
-await t("Comptes à trois",async()=>{
- const A=open({hash:"partir",trip:{members:["u1","u2","u3"]},prep:s=>{s.set("trips/demo/exp/e1",{id:"e1",label:"Gîte",amount:300,cat:"hebergement",date:"2028-05-01",payer:"u1",created:1})}});await A.sleep(300);
- const x=A.text();ok((x.match(/doit 100/g)||[]).length===2,"chacun voit ce qu'il doit");
 });
 await t("Réglages changés à deux en même temps",async()=>{
  const A=open({hash:"rever"});await A.sleep(300);A.$('[data-tent="-1"]').click();const s0=A.store.get("trips/demo");A.store.set("trips/demo",{...s0,settings:{...s0.settings,rpd:2}});await A.sleep(700);const s=A.store.get("trips/demo").settings;ok(s.tent===2&&s.rpd===2,"les deux réglages sont gardés");
@@ -106,6 +94,24 @@ await t("Aucune promesse que rien ne tient",async()=>{
  const A=open({hash:"rever",trip:{research:{status:"pending",ask:"x",at:"2026-01-01"}}});await A.sleep(300);ok(!!A.$("#rscp")&&!/21 h 17|le soir/.test(A.text()),"la recherche dit qu'elle se lance à la demande");
  const B=open(resa);await B.sleep(300);ok(!/lundi soir/.test(B.text())&&!!B.$("[data-askp]"),"le suivi des prix aussi");
  const html=require("fs").readFileSync(require("path").join(process.env.CARNET_DIST||require("path").join(__dirname,"..","dist"),"index.html"),"utf8");ok(!/googleapis|gstatic/.test(html),"aucune police chargée chez un tiers");
+});
+await t("Ensemble, sur un seul écran",async()=>{
+ for(const h of["voyage","rever","choisir","preparer","reglages"]){const A=open({hash:h});await A.sleep(300);ok(!/partenaire|Inviter|à trier à deux|Payé par/i.test(A.w.document.body.textContent.split("const ")[0]+A.text()),h+" : plus d'invitation ni de partenaire")}
+});
+await t("Partir attend son heure",async()=>{
+ const A=open({hash:"voyage",prep:s=>s.delete("trips/demo/exp/e1")});await A.sleep(300);ok(!/Partir/.test(A.$("#tabs").textContent)&&A.$$(".stepper a").length===3,"l'onglet reste caché loin du départ");
+ const B=open({hash:"voyage",prep:s=>s.delete("trips/demo/exp/e1"),trip:{status:"encours"}});await B.sleep(300);ok(/Partir/.test(B.$("#tabs").textContent),"et apparaît quand le voyage commence");
+});
+await t("Liens préremplis",async()=>{
+ const A=open({...resa,prep:s=>{const k="trips/demo/dests/duo";s.set(k,{...s.get(k),iata:"AAA",iataB:"BBB"})}});await A.sleep(300);const L=k=>[...A.$(`.bkr[data-k="${k}"]`).querySelectorAll("a")].map(a=>new URL(a.href));
+ const v=L("vols");ok(v.length===2&&v[0].searchParams.get("q")==="One way flights to BBB from LIL on 2028-09-11"&&v[1].searchParams.get("q")==="One way flights to LIL from AAA on 2028-09-17","vols : les deux trajets, aux bonnes dates");
+ const n=L("s20280911");ok(n.some(u=>/booking/.test(u.host)&&u.searchParams.get("checkin")==="2028-09-11"&&u.searchParams.get("checkout")==="2028-09-13"&&u.searchParams.get("group_adults")==="2"),"logement : lieu, dates et voyageurs");
+ ok(/camping Anse aux Pins/.test(L("s20280913")[0].searchParams.get("query")),"tente : campings près de l'étape");ok(A.$$(".bkr a").every(a=>a.protocol==="https:"&&/noopener/.test(a.rel)),"liens sûrs");
+});
+await t("Photo d'une destination",async()=>{
+ const A=open({hash:"rever"});await A.sleep(300);A.w.createImageBitmap=async()=>{throw new Error("sans canvas")};card(A,"forum").querySelector("[data-open]").click();await A.sleep(30);
+ const put=async n=>{const f=A.$("#dlg #phf");Object.defineProperty(f,"files",{value:[new A.w.File(["x"],n,{type:"image/jpeg"})]});f.dispatchEvent(new A.w.Event("change"));await A.sleep(100)};await put("a.jpg");
+ const id=A.store.get("trips/demo/dests/forum").photo;ok(id&&card(A,"forum").querySelector("img.ph6")?.src.endsWith(id),"elle s'affiche sur la carte");await put("b.jpg");ok(A.deleted.includes(id)&&A.store.get("trips/demo/dests/forum").photo!==id,"la remplacer efface l'ancienne");
 });
 console.log(`\n${passed} réussis, ${failed} en échec`);process.exit(failed?1:0);
 })();

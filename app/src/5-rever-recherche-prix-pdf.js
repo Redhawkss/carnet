@@ -57,14 +57,14 @@ function badgesOf(t,list,cap){
 }
 const climRow=d=>(d.sun||d.air||d.sea)?`<span class="cl5">${d.sun?`<span title="Ensoleillement moyen par jour">${ic("sun")}${esc(d.sun)} h</span>`:""}${d.air?`<span title="Température moyenne en journée">${ic("thermo")}${esc(d.air)}°</span>`:""}${d.sea?`<span title="Température de la mer">${ic("wave")}${esc(d.sea)}°</span>`:""}</span>`:"";
 function cardV5(t,r,cap,bd){
- const d=r.d,cost=r.cost,mp=myPick(d),tp=theirPick(t,d),pn=partner(t),love=pn&&isBoth(t,d);
+ const d=r.d,cost=r.cost,mp=myPick(d);
  return `<article class="dc5${cost>cap?" over":""}${mp<0?" dropped":""}${t.chosen===d.id?" chosen":""}" data-d="${esc(d.id)}">
- <button class="a5 art" data-open>${art(d.kind||guessKind(d.name,d.country),d.name)}<span class="m5" title="Match : vos critères pondérés et le budget comparé aux autres destinations">${pctH(r)}</span>${love?` <span class="l5">${ic("heart")}à deux</span>`:t.chosen===d.id?` <span class="l5">choisie</span>`:d.tag?` <span class="l5 nw">nouveau</span>`:""}<span class="vh">, ouvrir ${esc(d.name)}</span></button>
+ <button class="a5 art" data-open>${pic(d)}<span class="m5" title="Match : vos critères pondérés et le budget comparé aux autres destinations">${pctH(r)}</span>${t.chosen===d.id?` <span class="l5">choisie</span>`:d.tag?` <span class="l5 nw">nouveau</span>`:""}<span class="vh">, ouvrir ${esc(d.name)}</span></button>
  <div class="b5"><button class="t5" data-open tabindex="-1"><h3>${esc(d.name)}</h3><span class="ct">${esc(d.country||"")}</span></button>
   <div class="p5"><b>${costT(r)}</b><span>${r.plan?"votre plan, tout compris":`${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}`}${cost>cap?' · <em>au-dessus du budget</em>':""}</span></div>
   ${r.miss.length?`<p class="gap5">Il manque : ${esc(r.miss.join(", "))}</p>`:""}${climRow(d)}
   ${(bd||[]).length?`<div class="bd5">${bd.map(([c,l])=>`<span class="bdg ${c}">${esc(l)}</span>`).join("")}</div>`:""}
-  <div class="picks"><button class="pk keep" data-pick="1" aria-pressed="${mp>0}">${ic("heart")}Garder</button><button class="pk drop" data-pick="-1" aria-pressed="${mp<0}" aria-label="Écarter ${esc(d.name)}">${ic("x")}</button>${pn?`<span class="them">${esc(who(pn))}<br><b>${tp>0?"garde":tp<0?"écarte":"n'a pas trié"}</b></span>`:""}</div></div></article>`;
+  <div class="picks"><button class="pk keep" data-pick="1" aria-pressed="${mp>0}">${ic("heart")}Garder</button><button class="pk drop" data-pick="-1" aria-pressed="${mp<0}" aria-label="Écarter ${esc(d.name)}">${ic("x")}</button></div></div></article>`;
 }
 
 /* ---------- dream: map of wishes ---------- */
@@ -80,10 +80,10 @@ function dreamMap(t,list,cap){
  for(const q of [...pos].sort((a,b)=>b.pct-a.pct)){const lbl=q.r.d.name,sub=costT(q.r),w=Math.max(lbl.length*8.4,sub.length*7)+6,{x,y,rad}=q;
   const C=[["start",x+rad+5,y-1,{x0:x+rad+3,x1:x+rad+5+w,y0:y-15,y1:y+17}],["end",x-rad-5,y-1,{x0:x-rad-5-w,x1:x-rad-3,y0:y-15,y1:y+17}],["middle",x,y-rad-20,{x0:x-w/2,x1:x+w/2,y0:y-rad-34,y1:y-rad-3}],["middle",x,y+rad+15,{x0:x-w/2,x1:x+w/2,y0:y+rad+2,y1:y+rad+33}]];
   const c=C.find(k=>!hit(k[3]));if(c){boxes.push(c[3]);q.lab={anc:c[0],tx:c[1],ty:c[2],lbl,sub}}}
- const pins=[...pos].sort((a,b)=>a.pct-b.pct).map(q=>{const r=q.r,d=r.d,{x,y,rad,pct}=q,over=r.cost>cap,love=partner(t)&&isBoth(t,d),mine=myPick(d)>0,out=myPick(d)<0,L=q.lab,sub=costT(r);
-  return {pct,html:`<g class="pin${over?" over":""}${love?" love":mine?" mine":""}${out?" out":""}${t.chosen===d.id?" ch":""}" data-pin="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)} ${esc(sub)}, ${r.pct==null?noPct(r):pct+" % de match"}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad+9).toFixed(1)}" class="hit"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" class="dot"/>${love?`<path d="M${x.toFixed(1)} ${(y+3).toFixed(1)}c-2.6-1.6-4-3.2-4-5a2 2 0 0 1 4-1 2 2 0 0 1 4 1c0 1.8-1.4 3.4-4 5z" class="hrt"/>`:""}${L?`<text x="${L.tx.toFixed(1)}" y="${L.ty.toFixed(1)}" text-anchor="${L.anc}" class="pl">${esc(L.lbl)}</text> <text x="${L.tx.toFixed(1)}" y="${(L.ty+14).toFixed(1)}" text-anchor="${L.anc}" class="ps">${esc(L.sub)}</text>`:""}${L?"":`<title>${esc(d.name)} ${esc(sub)}</title>`}</g>`}});
+ const pins=[...pos].sort((a,b)=>a.pct-b.pct).map(q=>{const r=q.r,d=r.d,{x,y,rad,pct}=q,over=r.cost>cap,mine=myPick(d)>0,out=myPick(d)<0,L=q.lab,sub=costT(r);
+  return {pct,html:`<g class="pin${over?" over":""}${mine?" mine":""}${out?" out":""}${t.chosen===d.id?" ch":""}" data-pin="${esc(d.id)}" tabindex="0" role="button" aria-label="${esc(d.name)} ${esc(sub)}, ${r.pct==null?noPct(r):pct+" % de match"}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rad+9).toFixed(1)}" class="hit"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" class="dot"/>${L?`<text x="${L.tx.toFixed(1)}" y="${L.ty.toFixed(1)}" text-anchor="${L.anc}" class="pl">${esc(L.lbl)}</text> <text x="${L.tx.toFixed(1)}" y="${(L.ty+14).toFixed(1)}" text-anchor="${L.anc}" class="ps">${esc(L.sub)}</text>`:""}${L?"":`<title>${esc(d.name)} ${esc(sub)}</title>`}</g>`}});
  return `<figure class="mapc dm"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Carte des envies"><rect width="${W}" height="${H}" class="sea"/><path d="${landPath(pr)}" class="land"/>${grid}${pins.map(p=>p.html).join("")}</svg>
- <figcaption><span class="lg"><i class="lg-in"></i>dans le budget</span><span class="lg"><i class="lg-ov"></i>au-dessus</span>${partner(t)?`<span class="lg"><i class="lg-lv"></i>coup de cœur à deux</span>`:`<span class="lg"><i class="lg-mn"></i>gardée</span>`}<span class="lg">taille : match</span>${miss?`<span>· ${miss} sans position</span>${sample?` <button class="btn ghost sm" data-geod>Placer</button>`:""}`:""}</figcaption></figure>`;
+ <figcaption><span class="lg"><i class="lg-in"></i>dans le budget</span><span class="lg"><i class="lg-ov"></i>au-dessus</span><span class="lg"><i class="lg-mn"></i>gardée</span><span class="lg">taille : match</span>${miss?`<span>· ${miss} sans position</span>${sample?` <button class="btn ghost sm" data-geod>Placer</button>`:""}`:""}</figcaption></figure>`;
 }
 async function geocodeDests(t){
  const L=S.dests.filter(d=>!hasLL(d));if(!L.length)return;
@@ -142,7 +142,7 @@ function vDreamV5(t){
  ${list.length?`<details class="ctlw" ${innerWidth>640||window._ctlOpen?"open":""}><summary><span><b>${cf.combo==="best"?"Dates les moins chères":esc(cLabel(t.combos.find(c=>c.id===cf.combo)))}</b> · ${cf.origin==="best"?"départ le moins cher":esc(t.origins.find(o=>o.id===cf.origin)?.label)} · ${cf.tent} nuit${cf.tent>1?"s":""} de tente</span><span class="mut">Modifier</span></summary><div class="ctl">${t.combos.length>1?`<div><span class="lab">Dates</span>${SEGS("combo",[["best","Les moins chères"],...t.combos.map(c=>[c.id,cLabel(c)])],cf.combo)}</div>`:""}
   <div><span class="lab">Départ</span>${SEGS("origin",[["best","Le moins cher"],...t.origins.map(o=>[o.id,o.label])],cf.origin)}</div>
   <div><span class="lab">Nuits sous tente</span><span class="stepnum"><button data-tent="-1" aria-label="Moins">−</button><span>${cf.tent}</span><button data-tent="1" aria-label="Plus">+</button></span></div>
-  <div class="grow"></div><div><span class="shared">Réglages partagés à deux</span><button class="btn sm" id="more" style="margin-top:4px">Voiture, logement, restos…</button></div></div></details>
+  <div class="grow"></div><div><button class="btn sm" id="more">Voiture, logement, restos…</button></div></div></details>
  <div class="filters"><div class="seg" data-dvseg role="group" aria-label="Affichage"><button type="button" data-dv="cards" aria-pressed="${dv!=="map"}">${ic("cards")}Cartes</button><button type="button" data-dv="map" aria-pressed="${dv==="map"}">${ic("map")}Carte</button></div>
   ${SEGS("filter",[["all",`Toutes ${cnt.all}`],["love",`Coups de cœur ${cnt.love}`],["todo",`À trier ${cnt.todo}`],["out",`Écartées ${cnt.out}`]],cf.filter)}
   <label class="srt">Trier par<select class="in" id="sort">${[["t","budget total"],["n","prix par nuit"],["s","match"]].map(o=>`<option value="${o[0]}"${cf.sort===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label></div>
@@ -172,21 +172,21 @@ function vDreamV5(t){
 function swipeDeck(t){
  const queue=S.dests.filter(d=>!myPick(d)).map(d=>d.id),hist=[],later=new Set();let i=0,kept=0,out=0;
  const cur=()=>S.dests.find(d=>d.id===queue[i]);
- const finish=()=>openDlg(`<div class="dh"><h2>C'est trié</h2>${xBtn}</div><div class="dbody"><div class="dk-end"><b>${kept}</b> gardée${kept>1?"s":""} · <b>${out}</b> écartée${out>1?"s":""}</div><p style="margin:0">${partner(t)?"Vos coups de cœur vous attendent dans Choisir.":"Vos coups de cœur vous attendent dans Choisir. Partagez le carnet pour que votre partenaire trie aussi."}</p></div><div class="df"><button class="btn" data-close id="dk-love">Voir mes coups de cœur</button><a class="btn pri" href="#choisir" data-close>Choisir</a></div>`,dl=>{dl.querySelector("#dk-love").onclick=()=>{setView({filter:"love"});closeDlg()}});
+ const finish=()=>openDlg(`<div class="dh"><h2>C'est trié</h2>${xBtn}</div><div class="dbody"><div class="dk-end"><b>${kept}</b> gardée${kept>1?"s":""} · <b>${out}</b> écartée${out>1?"s":""}</div><p style="margin:0">${kept>1?"Il reste à les départager, deux par deux.":kept?"Gardez-en une autre pour pouvoir comparer.":"Rien ne vous a tentés : cherchez d'autres idées dans Rêver."}</p></div><div class="df"><button class="btn" data-close id="dk-love">Voir nos coups de cœur</button><a class="btn pri" href="#choisir" data-close>Les départager</a></div>`,dl=>{dl.querySelector("#dk-love").onclick=()=>{setView({filter:"love"});closeDlg()}});
  const draw=()=>{const d=cur();if(!d)return finish();const r=evalAll(t).find(x=>x.d.id===d.id)||null;
   openDlg(`<div class="dk"><div class="dk-top"><button class="btn ghost sm" id="dk-undo"${hist.length?"":" disabled"} aria-label="Revenir à la précédente">${ic("undo")}</button><span class="dk-n">${i+1} / ${queue.length}</span>${xBtn}</div>
   <div class="dk-stage"><article class="dk-card" id="dkc" tabindex="0" aria-label="${esc(d.name)}"><span class="stamp s-keep">Garder</span><span class="stamp s-drop">Écarter</span>
-   <span class="art">${art(d.kind||guessKind(d.name,d.country),d.name)}</span>
+   <span class="art">${pic(d)}</span>
    <div class="dk-b"><div class="dk-h"><h2>${esc(d.name)}</h2><span class="m5">${r?pctH(r):"à compléter"}</span></div><span class="ct">${esc(d.country||"")}</span>
    ${r?`<div class="p5"><b>${costT(r)}</b><span>${r.miss.length?`il manque : ${esc(r.miss.join(", "))} · `:""}${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}</span></div>`:`<p class="note">Prix à compléter</p>`}
-   ${climRow(d)}${d.route?`<p class="dk-r">${esc(d.route)}</p>`:""}</div></article></div>
-  <div class="dk-btns"><button class="dk-x" data-s="-1" aria-label="Écarter">${ic("x")}</button><button class="dk-l" data-s="0">Plus tard</button><button class="dk-h2" data-s="1" aria-label="Garder">${ic("heart")}</button></div>
-  <p class="note" style="text-align:center;margin:0">Glissez à droite pour garder, à gauche pour écarter.</p></div>`,dl=>{
+   ${climRow(d)}${d.route?`<p class="dk-r">${esc(d.route)}</p>`:""}${linksHTML([["Voir des photos",photosQ(d)]])}</div></article></div>
+  <div class="dk-btns"><button class="dk-x" data-s="-1" aria-label="Écarter">${ic("x")}</button><button class="dk-l" data-s="0">On en reparle</button><button class="dk-h2" data-s="1" aria-label="Garder">${ic("heart")}</button></div>
+  <p class="note" style="text-align:center;margin:0">D'accord tous les deux ? Glissez à droite pour garder, à gauche pour écarter.</p></div>`,dl=>{
    dl.classList.add("dkd");const c=dl.querySelector("#dkc");let x0=null,dx=0,id=null,gone=false;
    const set=v=>{c.style.transform=`translateX(${v}px) rotate(${v/18}deg)`;c.style.setProperty("--k",Math.max(0,Math.min(1,v/110)));c.style.setProperty("--d",Math.max(0,Math.min(1,-v/110)))};
    /* one card, one answer: a second tap or key does nothing */
    const fly=v=>{if(gone)return;gone=true;c.style.transition="transform .28s ease, opacity .28s ease";c.style.opacity="0";set(v*480);setTimeout(()=>act(v),200)};
-   c.onpointerdown=e=>{if(gone)return;x0=e.clientX;dx=0;id=e.pointerId;c.setPointerCapture(id);c.style.transition="none"};
+   c.onpointerdown=e=>{if(gone||e.target.closest("a"))return;x0=e.clientX;dx=0;id=e.pointerId;c.setPointerCapture(id);c.style.transition="none"};
    c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;set(dx)};
    c.onpointerup=c.onpointercancel=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>110)fly(dx>0?1:-1);else{c.style.transition="transform .2s ease";set(0)}};
    dl.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const v=+b.dataset.s;if(v)fly(v);else if(!gone){gone=true;act(0)}});
@@ -197,7 +197,7 @@ function swipeDeck(t){
  const act=v=>{const d=cur();if(!d)return;
   if(!v){if(later.has(d.id))i++;else{later.add(d.id);queue.push(queue.splice(i,1)[0])}draw();return}
   const open=!!dlg.querySelector(".dk");hist.push({id:d.id,v});i++;setVote(t,d.id,v);if(!open)return;v>0?kept++:out++;
-  if(v>0&&theirPick(t,d)>0){openDlg(`<div class="match5"><span>${ic("heart")}</span><h2>C'est un match</h2><p>${esc(who(partner(t)))} a aussi gardé ${esc(d.name)}.</p></div>`);setTimeout(()=>{if(dlg.open&&dlg.querySelector(".match5"))draw()},1300)}else draw()};
+  draw()};
  if(!S.got.votes){whenReady("votes",()=>swipeDeck(t));return}
  if(!queue.length){toast("Tout est déjà trié");return}
  draw();

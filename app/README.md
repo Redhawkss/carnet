@@ -1,6 +1,6 @@
 # Carnet de voyages — l'application
 
-Le carnet vit sur claude.ai, comme une page Claude (artefact) avec sa base de données partagée à deux. Ce dossier en garde les sources, l'assemblage et les tests. Vos voyages ne sont pas ici : ils restent dans la base du carnet, sur claude.ai.
+Le carnet vit sur claude.ai, comme une page Claude (artefact) avec sa base de données. On s'en sert à deux sur le même écran : pas de second compte, pas d'invitation. Ce dossier en garde les sources, l'assemblage et les tests. Vos voyages ne sont pas ici : ils restent dans la base du carnet, sur claude.ai.
 
 ## Organisation
 
@@ -37,10 +37,12 @@ Demandez-le à Claude dans la conversation du carnet : il met à jour le contenu
 
 ## Données
 
-- Base du carnet : `trips/{voyage}` avec ses collections `dests`, `days`, `items`, `exp`, `bk` (réservations), `mem` (souvenirs), `px` (relevés de prix), `votes` (un document par personne avec ses choix, pour que personne n'écrase ceux de l'autre).
+- Base du carnet : `trips/{voyage}` avec ses collections `dests`, `days`, `items`, `exp`, `bk` (réservations), `mem` (souvenirs), `px` (relevés de prix), `votes` (les choix faits ensemble, dans le document du compte connecté). Une fiche peut porter `photo` (fichier), `iata` et `iataB` (codes des aéroports, pour les liens).
 - Une fiche existante est enregistrée champ par champ : seuls les champs modifiés sont écrits. `update()` fusionne les objets : pour retirer une clé, on écrit `null` (fonction `diff`).
 - Une écriture répond vrai seulement quand la base l'a confirmée (`write`) ; un formulaire garde sa saisie tant que ce n'est pas le cas (`saving`).
 - Une action faite avant la fin du chargement attend la réponse de la base (`whenReady`).
+- Les liens vers Google Flights, Booking, Airbnb, DiscoverCars et Google Maps sont construits dans `0-core.js` ; rien n'est envoyé avant d'avoir touché un lien.
+- L'onglet Partir n'apparaît que deux semaines avant le départ (`goOn`).
 - `evalAll` calcule budget et match une seule fois pour tous les écrans. Un prix laissé vide est inconnu, pas gratuit : la fiche n'est pas classée.
 - Supprimer un voyage efface aussi ses fichiers (photos, confirmations) ; la sauvegarde les contient.
 - Ce qui vient de la base, de Claude ou des pages web est toujours échappé avant affichage.

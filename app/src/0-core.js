@@ -54,11 +54,31 @@ function art(kind,seed){
 }
 const guessKind=(n,c)=>{const s=(n+" "+c).toLowerCase();if(/teide|etna|tenerife|catane|lanzarote|volcan/.test(s))return"volcan";if(/maroc|marrakech|fuerteventura|désert|desert|jordanie/.test(s))return"desert";if(/madère|dolomit|venise|alpes|montagne|andorre|pyrén/.test(s))return"montagne";if(/île|ile|corfou|crète|rhodes|minorque|majorque|palma|sardaigne|sicile|malte|chypre|naxos|ibiza/.test(s))return"ile";if(/rome|paris|lisbonne|madrid|berlin|prague|vienne/.test(s))return"ville";return"cote"};
 
+/* a real photo when there is one, over the drawn landscape that stays as a fallback */
+const pic=d=>art(d.kind||guessKind(d.name||"",d.country||""),d.name)+(d.photo?`<img class="ph6" src="/_blob/${encodeURIComponent(d.photo)}" alt="" onerror="this.remove()">`:"");
+/* ---------- links: open the right site with the dates and places already filled in ---------- */
+const url=(b,q)=>b+"?"+new URLSearchParams(q);
+const lk=(href,t)=>`<a class="lk6" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t)}<span aria-hidden="true"> ↗</span></a>`;
+const gf=q=>url("https://www.google.com/travel/flights",{q,curr:"EUR",gl:"FR",hl:"en"});
+const plain=s=>String(s||"").replace(/\s*\(.*$/,"").trim();
+function flightLinks(t,r){const d=r.d,A=d.iata||plain(cityA(d)),B=d.iataB||plain(cityB(d)),from=r.ap||t.origins.find(o=>o.id===r.o)?.label||"",back=r.ap2||from,c=r.combo;
+ if(r.mode!=="ow")return[["Vols sur Google Flights",gf(`Flights to ${A} from ${from} on ${c.dep} through ${c.ret}`)]];
+ const[i,o]=r.sens==="ba"?[B,A]:[A,B];return[["Vol aller",gf(`One way flights to ${i} from ${from} on ${c.dep}`)],["Vol retour",gf(`One way flights to ${back} from ${o} on ${c.ret}`)]]}
+const mapsQ=q=>url("https://www.google.com/maps/search/",{api:1,query:q});
+const photosQ=d=>url("https://www.google.com/search",{tbm:"isch",q:plain(d.name).replace(/\s*[↔→]\s*/g," ")+" "+(d.country||"")+" paysage"});
+function stayLinks(t,place,a,b,night){const p=plain(place),n=+t.travellers||2;if(!p)return[];if(night==="tente")return[["Campings sur la carte",mapsQ("camping "+p)]];
+ const bk=["Booking",url("https://www.booking.com/searchresults.fr.html",{ss:p,checkin:a,checkout:b,group_adults:n,no_rooms:Math.ceil(n/2),group_children:0})],ab=["Airbnb",url(`https://www.airbnb.fr/s/${encodeURIComponent(p)}/homes`,{checkin:a,checkout:b,adults:n})];return night==="hotel"?[bk]:[ab,bk]}
+function postLinks(t,Pl,p){const r=Pl.base;if(p.cat==="vols")return flightLinks(t,r);if(p.cat==="voiture")return[["DiscoverCars","https://www.discovercars.com/"]];
+ if(p.cat==="parking")return[["Chercher ce parking",url("https://www.google.com/search",{q:`réserver parking aéroport ${String(t.airports?.[r.ap]?.lot||r.ap).split(",")[0]}`})]];
+ return stayLinks(t,p.key==="heb"?cityA(r.d):p.place,p.date,p.date2,p.night)}
+const linksHTML=L=>L.length?`<span class="lks6">${L.map(([l,h])=>lk(h,l)).join("")}</span>`:"";
+
 /* ---------- state ---------- */
+/* Partir (expenses, memories) only shows from two weeks before the departure, or once there is something in it */
 const STEPS=[["voyage","Aperçu"],["rever","Rêver"],["choisir","Choisir"],["preparer","Préparer"],["partir","Partir"]];
 const STATUS={idee:"Rêver",compare:"Rêver",choisi:"Préparer",encours:"Partir",fini:"Terminé"};
 const STATUS_OPT=[["idee","Rêver"],["choisi","Préparer"],["encours","Partir"],["fini","Terminé"]];
-let db=null,user=null,sample=null,assets=null,downloads=null,me=null,names={};
+let db=null,user=null,sample=null,assets=null,downloads=null,me=null;
 const SUBC=["dests","days","items","exp","bk","mem","px","votes"];
 /* seen: something to show has arrived; got: the store itself has answered, so it is safe to write from it */
 const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],votes:[],ready:false,seen:{},got:{},slow:false};
@@ -66,11 +86,13 @@ try{S.tid=localStorage.getItem("carnet.tid")}catch(e){}
 let subs=[];
 const trip=()=>S.trips.find(t=>t.id===S.tid)||null;
 const VALID=["voyages","reglages","jour",...STEPS.map(s=>s[0])];
+const goOn=t=>{const c=planCombo(t);return t.status==="encours"||t.status==="fini"||S.exp.some(e=>!e.bk)||S.mem.length>0||!!(t.chosen&&c&&today()>=addD(c.dep,-14))};
+const stepsOf=t=>STEPS.filter(s=>s[0]!=="partir"||goOn(t));
 const planCombo=t=>t&&(t.combos.find(c=>c.id===t.plan?.combo)||(t.chosen?t.combos[0]:null)||null);
 const ongoing=t=>{const c=planCombo(t);if(!t?.chosen||!c)return false;const d=today();return d>=c.dep&&d<=c.ret};
 const view=()=>{const h=location.hash.slice(1);if(VALID.includes(h))return h;const t=trip();return t?(ongoing(t)?"jour":"voyage"):"voyages"};
 
-/* settings: shared between the two travellers (trip.settings); only view choices stay on this device */
+/* settings live with the trip (trip.settings); only view choices stay on this device */
 const DEF={tent:3,lod:"best",npe:2,rpd:1,fk:1,cd:5,bag:false,bagPrice:80,franchise:7,carExp:.75};
 const VDEF={combo:"best",origin:"best",sort:"t",filter:"all"};
 let PEND={},pendTimer=null,pendTid=null;
@@ -120,10 +142,6 @@ function watchTrip(){
 /* add me to the travellers, once, from a list the store has confirmed */
 const joined=new Set();
 function joinTrip(){const t=trip();if(!t||!me||!S.got.trips||joined.has(t.id)||t.members.includes(me))return;joined.add(t.id);patch(`trips/${t.id}`,{members:[...t.members,me]},true)}
-async function loadNames(){if(!user)return;const ids=[...new Set([me,...(trip()?.members||[]),...S.exp.map(e=>e.payer),...S.items.map(i=>i.who)].filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;ids.forEach(i=>names[i]="");try{const ps=await user.profiles(ids);let ch=false;for(const i of ids){const n=ps?.[i]?.name||"";if(n){names[i]=n.split(" ")[0];ch=true}}if(ch)render()}catch(e){}}
-const who=id=>id?(names[id]||(id===me?"Moi":"Partenaire")):"Nous deux";
-const partner=t=>(t.members||[]).find(u=>u!==me)||null;
-
 /* ---------- cost engine ---------- */
 const PRICE=[.8,1,1.25];
 const blank=v=>v===""||v==null;
@@ -170,14 +188,11 @@ function evalAll(t,cf=cfg()){const Pl=t.chosen?planEst(t):null,B=Pl&&!Pl.noFligh
  const R=S.dests.map(d=>{if(B&&d.id===t.chosen)return{...Pl.base,plan:true,cost:B.total,pn:Pl.N?B.total/Pl.N:B.total,miss:B.miss};return best(t,d,cf)}).filter(Boolean);scoreAll(t,R);return R}
 const costT=r=>(r.miss.length?"≥ ":"")+eur(r.cost);
 const byCost=(a,b)=>(a.miss.length?1:0)-(b.miss.length?1:0)||a.cost-b.cost;
-/* each person keeps their picks in their own document (trips/{id}/votes/{uid}): nobody's write can erase the other's.
+/* one shared choice, made together on one screen; stored in the document of the account that sorts (trips/{id}/votes/{uid}).
    Picks saved earlier on the destination itself (d.votes) still count until replaced. */
 const pickOf=(uid,d)=>{const v=S.votes.find(x=>x.id===uid);const p=v?.picks?.[d.id];return +(p!=null?p:(d.votes||{})[uid])||0};
 const myPick=d=>pickOf(me,d);
-const theirPick=(t,d)=>{const p=partner(t);return p?pickOf(p,d):null};
-/* shortlist: I keep it and my partner has not dropped it. Both: we both keep it. */
-const isLove=(t,d)=>myPick(d)>0&&!(theirPick(t,d)<0);
-const isBoth=(t,d)=>myPick(d)>0&&theirPick(t,d)>0;
+const isLove=(t,d)=>myPick(d)>0;
 function planEst(t){
  const d=S.dests.find(x=>x.id===t.chosen);if(!d)return null;
  const cf=cfg(),pl=t.plan||{},c=t.combos.find(x=>x.id===pl.combo)||t.combos[0],cdo=pl.cd===""||pl.cd==null?undefined:+pl.cd,fm=hasOW(d)&&pl.mode&&pl.mode!=="auto"?pl.mode:undefined;
@@ -224,8 +239,8 @@ const xBtn='<button type="button" class="btn ghost sm" data-close aria-label="Fe
 let pend=false;
 function shell(){
  const t=trip(),v=view();
- $("#steps").innerHTML=t?STEPS.map(([h,l],i)=>`<a href="#${h}"${v===h||(!i&&v==="jour")?' aria-current="page"':""}>${i?`<i>${i}</i>`:""}${l}</a>`).join(""):"";
- const on=t&&ongoing(t);$("#tabs").innerHTML=t?STEPS.map(([h,l])=>on&&h==="voyage"?["jour","Aujourd'hui"]:[h,l]).map(([h,l])=>`<a href="#${h}"${v===h?' aria-current="page"':""}>${ic(h==="jour"?"voyage":h)}<span>${l}</span></a>`).join(""):"";
+ $("#steps").innerHTML=t?stepsOf(t).map(([h,l],i)=>`<a href="#${h}"${v===h||(!i&&v==="jour")?' aria-current="page"':""}>${i?`<i>${i}</i>`:""}${l}</a>`).join(""):"";
+ const on=t&&ongoing(t);$("#tabs").innerHTML=t?stepsOf(t).map(([h,l])=>on&&h==="voyage"?["jour","Aujourd'hui"]:[h,l]).map(([h,l])=>`<a href="#${h}"${v===h?' aria-current="page"':""}>${ic(h==="jour"?"voyage":h)}<span>${l}</span></a>`).join(""):"";
  $("#tools").innerHTML=(S.trips.length?`<select id="tsel" aria-label="Voyage">${S.trips.map(x=>`<option value="${esc(x.id)}"${x.id===S.tid?" selected":""}>${esc(x.name)}</option>`).join("")}<option value="__all">Tous mes voyages…</option></select>`:"")+(t?`<a class="gear" href="#reglages" title="Réglages du voyage" aria-label="Réglages du voyage"${v==="reglages"?' aria-current="page"':""}>${ic("gear")}</a>`:"");
 }
 const formVals=f=>{const v={};for(const e of f.elements){if(!e.name||/^(file|submit|button)$/.test(e.type))continue;v[e.name]=e.type==="checkbox"?e.checked:e.value}return v};
@@ -244,7 +259,7 @@ function render(){
  else({voyage:vTrip,rever:vDreamV5,choisir:vChoose,preparer:vPrepare,partir:vGo,reglages:vSet,jour:vDay})[v](t);
  for(const[id,vals]of kept){const f=document.getElementById(id);if(f){fillForm(f,vals);f.dataset.dirty=1}}
  main.querySelectorAll(".scroll").forEach(e=>{e.tabIndex=0;e.setAttribute("role","region");e.setAttribute("aria-label","Tableau, à faire défiler")});
- focusBack(sig,main);window.scrollTo(0,sx);loadNames();
+ focusBack(sig,main);window.scrollTo(0,sx);
 }
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!dlg.open)render()},0));
 /* a list whose choice is made no longer holds the redraw */
