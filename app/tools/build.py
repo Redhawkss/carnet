@@ -16,9 +16,11 @@ def main():
     page = (SRC / "page.html").read_text(encoding="utf-8")
     assert page.rstrip().replace("\n", "").endswith("<script>{"), "page.html doit se terminer par <script> puis {"
     body = "".join((SRC / f).read_text(encoding="utf-8") for f in ORDER)
-    atlas = "\n".join(l for l in (SRC / "atlas.txt").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#"))
-    assert not set("`\\$") & set(atlas), "atlas.txt : pas d'accent grave, de barre oblique inverse ni de $"
-    page += f"\n/* the catalogue: app/src/atlas.txt */\nconst ATLAS_TXT=`{atlas}`;\n"
+    def data(name):
+        text = "\n".join(l for l in (SRC / name).read_text(encoding="utf-8").splitlines() if l and not l.startswith("#"))
+        assert not set("`\\$") & set(text), name + " : pas d'accent grave, de barre oblique inverse ni de $"
+        return text
+    page += f"\n/* the catalogue: app/src/atlas.txt and pays.txt */\nconst ATLAS_TXT=`{data('atlas.txt')}`;\nconst PAYS_TXT=`{data('pays.txt')}`;\n"
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(page + body, encoding="utf-8")
     shutil.copy(APP / "vendor" / "jspdf.umd.min.js", DIST / "jspdf.umd.min.js")

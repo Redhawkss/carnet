@@ -9,8 +9,8 @@ function vSet(t){
   <label class="fld"><span>Étape</span><select name="status">${STATUS_OPT.map(([k,l])=>`<option value="${k}"${(t.status==="compare"?"idee":t.status)===k?" selected":""}>${l}</option>`).join("")}</select></label>
   <label class="fld"><span>Départ au plus tôt</span><input type="date" name="start" value="${esc(t.start)}"></label>
   <label class="fld"><span>Retour au plus tard</span><input type="date" name="end" value="${esc(t.end)}"></label>
-  <label class="fld"><span>Voyageurs</span><input type="number" name="travellers" min="1" max="12" value="${esc(t.travellers||2)}"></label>
   <label class="fld"><span>Budget maximum (€)</span><input type="number" name="cap" min="0" step="50" value="${esc(t.cap||"")}"></label></div>
+  <div style="margin-top:14px"><span class="lab">Qui part ?</span><div id="ptyS"></div></div>
   <label class="fld" style="margin-top:12px"><span>Vos envies et contraintes${", lues par Claude à chaque demande"}</span><textarea name="notes" placeholder="Ex. couple, aime la nature et le calme, tout en bagage cabine, accueil LGBT important">${esc(t.notes||"")}</textarea></label>
   <div class="acts" style="margin-top:12px;justify-content:flex-end"><button class="btn pri">Enregistrer</button></div></form>
 
@@ -41,7 +41,8 @@ function vSet(t){
  <div class="card"><h2>Supprimer le voyage</h2><p class="note" style="margin-bottom:12px">Efface le voyage, ses destinations, son itinéraire, sa liste et ses dépenses. Irréversible.</p><button class="btn danger" id="delt">Supprimer « ${esc(t.name)} »</button></div>
  </div>`;
  const P="trips/"+t.id,save=(e,data,then)=>saving(e.target,()=>patch(P,data),()=>{toast("Enregistré");render();then&&then()});
- $("#s1").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);save(e,{name:str(f.get("name"),80).trim()||t.name,status:f.get("status"),start:f.get("start"),end:f.get("end"),travellers:Math.max(1,Math.round(num(f.get("travellers"))))||2,cap:num(f.get("cap")),notes:str(f.get("notes"),1200)},()=>{const out=t.combos.filter(c=>c.dep<f.get("start")||c.ret>f.get("end"));if(out.length)toast("Enregistré. Pensez aux dates possibles : "+out.map(cLabel).join(", ")+" (hors de cette période).",7000)})};
+ partyBox($("#ptyS"),partyOf(t),()=>{$("#s1").dataset.dirty=1});
+ $("#s1").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);save(e,{name:str(f.get("name"),80).trim()||t.name,status:f.get("status"),start:f.get("start"),end:f.get("end"),...(q=>({party:q,travellers:pHeads(q)}))(normParty(JSON.parse(f.get("party")||"null"),t.travellers)),cap:num(f.get("cap")),notes:str(f.get("notes"),1200)},()=>{const out=t.combos.filter(c=>c.dep<f.get("start")||c.ret>f.get("end"));if(out.length)toast("Enregistré. Pensez aux dates possibles : "+out.map(cLabel).join(", ")+" (hors de cette période).",7000)})};
  m.querySelector(".adv6").ontoggle=e=>{ADV=e.target.open};
  const cmb=$("#cmb");
  const cRow=(dep,ret)=>{const r=document.createElement("div");r.className="addrow";r.dataset.c=nid().slice(0,6);r.innerHTML=`<label class="fld" style="flex:1"><span>Aller</span><input type="date" name="dep" value="${esc(dep)}"></label><label class="fld" style="flex:1"><span>Retour</span><input type="date" name="ret" value="${esc(ret)}"></label><span class="mut" style="align-self:center;min-width:5em">nouvelle</span><button type="button" class="btn ghost sm danger" data-rmc aria-label="Retirer">✕</button>`;cmb.append(r)};

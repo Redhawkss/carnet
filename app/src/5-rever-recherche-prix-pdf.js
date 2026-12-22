@@ -61,7 +61,7 @@ function cardV5(t,r,cap,bd){
  return `<article class="dc5${cost>cap?" over":""}${mp<0?" dropped":""}${t.chosen===d.id?" chosen":""}" data-d="${esc(d.id)}">
  <button class="a5 art" data-open>${pic(d)}<span class="m5" title="Match : vos critères pondérés et le budget comparé aux autres destinations">${pctH(r)}</span>${t.chosen===d.id?` <span class="l5">choisie</span>`:d.tag?` <span class="l5 nw">nouveau</span>`:""}<span class="vh">, ouvrir ${esc(d.name)}</span></button>
  <div class="b5"><button class="t5" data-open tabindex="-1"><h3>${esc(d.name)}</h3><span class="ct">${esc(d.country||"")}</span></button>
-  <div class="p5"><b>${costT(r)}</b><span>${r.plan?"votre plan, tout compris":`${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}`}${cost>cap?' · <em>au-dessus du budget</em>':""}</span></div>
+  <div class="p5"><b>${costT(r)}</b><span>${d.est?.fl&&d.est?.idea?"estimation · ":""}${r.plan?"votre plan, étapes comprises":`${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}`}${cost>cap?' · <em>au-dessus du budget</em>':""}</span></div>
   ${r.miss.length?`<p class="gap5">Il manque : ${esc(r.miss.join(", "))}</p>`:""}${climRow(d)}
   ${(bd||[]).length?`<div class="bd5">${bd.map(([c,l])=>`<span class="bdg ${c}">${esc(l)}</span>`).join("")}</div>`:""}
   <div class="picks"><button class="pk keep" data-pick="1" aria-pressed="${mp>0}">${ic("heart")}Garder</button><button class="pk drop" data-pick="-1" aria-pressed="${mp<0}" aria-label="Écarter ${esc(d.name)}">${ic("x")}</button></div></div></article>`;
@@ -97,7 +97,7 @@ Réponds uniquement en JSON : {"places":[{"id":"identifiant donné","lat":nombre
 /* ---------- dream: moods, ideas, research by Claude ---------- */
 const MOODS=[["sun","Soleil et baignade","du soleil, une mer à 20 °C ou plus et des plages calmes",["bain","chaleur"]],["road","Roadtrip sauvage","des routes panoramiques, de la nature et des nuits en camping possibles",["road","camp"]],["city","Villes et tables","de belles villes à parcourir à pied et de bonnes tables abordables",["cult","gastro"]],["hike","Randonnée","des sentiers de côte ou de montagne et de la nature",["rando","calme"]],["isle","Îles calmes","de petites îles peu fréquentées",["calme","bain"]],["spark","Surprenez-moi","des endroits auxquels ils n'auraient pas pensé",[]]];
 /* new ideas come from Explorer, already set to the length of this trip */
-function moodStrip(t){const n=nightsOf(planCombo(t)||t.combos[0]),D=XD.reduce((a,b)=>Math.abs(b[3]-n)<Math.abs(a[3]-n)?b:a),k=xAll().filter(x=>x.dur.includes(D[0])&&(!EX.safe||xLaw(x)<2)).length;
+function moodStrip(t){const n=nightsOf(planCombo(t)||t.combos[0]),D=XD.reduce((a,b)=>Math.abs(b[3]-n)<Math.abs(a[3]-n)?b:a),k=xAll().filter(x=>x.dur.includes(D[0])&&x.who.includes(partyOf(t).t[0])&&(!EX.safe||xLaw(x)<2)).length;
  return `<section class="insp"><div class="insp-h"><h2>Envie de nouvelles idées ?</h2><div class="acts"><button class="btn" id="rsx6" data-d="${D[0]}">${ic("explorer").replace("<svg",'<svg class="hsm"')}Explorer ${k} idées de cette durée</button><button class="btn" id="rsq">${ic("spark")}Recherche avec les vrais prix</button></div></div></section>`}
 function researchBanner(t){
  const r=t.research;if(!r||!r.status||r.status==="seen")return"";
@@ -123,7 +123,7 @@ function vDreamV5(t){
  const many=innerWidth<=640&&!MORE[t.id]&&list.length>10,shown=many?list.slice(0,8):list;
  const under=list.filter(r=>!r.miss.length&&r.cost<=cap&&myPick(r.d)>=0).length;
  m.innerHTML=`<div class="ph dh5"><span class="eye">${esc(t.name)}</span><h1>Rêver</h1>
- <p>${list.length?`${list.length} destination${list.length>1?"s":""}, ${under} dans le budget${cnt.love?`, ${cnt.love} coup${cnt.love>1?"s":""} de cœur`:""}.`:"Commencez par une ambiance, une destination, ou laissez Claude chercher pour vous."} Budget en plus de vos dépenses habituelles, pour ${+t.travellers||2} voyageurs.</p>
+ <p>${list.length?`${list.length} destination${list.length>1?"s":""}, ${under} dans le budget${cnt.love?`, ${cnt.love} coup${cnt.love>1?"s":""} de cœur`:""}.`:"Commencez par une ambiance, une destination, ou laissez Claude chercher pour vous."} Budget en plus de vos dépenses habituelles, ${pTxt(partyOf(t))}.</p>
  <div class="ph-a">${cnt.todo?`<button class="btn pri" id="stack">${ic("heart")}Trier ${cnt.todo} destination${cnt.todo>1?"s":""}</button>`:""}<button class="btn" id="add">${ic("plus")}Destination</button></div></div>
  ${researchBanner(t)}
  ${moodStrip(t)}
@@ -143,7 +143,7 @@ function vDreamV5(t){
  const st=$("#stack");st&&(st.onclick=()=>swipeDeck(t));
  m.querySelectorAll("[data-pin]").forEach(g=>{const d=S.dests.find(x=>x.id===g.dataset.pin);if(!d)return;g.onclick=()=>openDest(t,d);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDest(t,d)}}});
  m.querySelectorAll("[data-geod]").forEach(b=>b.onclick=()=>geocodeDests(t));
- const r6=$("#rsx6");r6&&(r6.onclick=()=>{EX={...EXDEF,safe:EX.safe,dur:r6.dataset.d};setEx({});go("explorer")});
+ const r6=$("#rsx6");r6&&(r6.onclick=()=>{EX={...EXDEF,...xKeep(),party:partyOf(t),dur:r6.dataset.d};setEx({});go("explorer")});
  const m5=$("#more5");m5&&(m5.onclick=()=>{MORE[t.id]=1;render();m.querySelectorAll(".dc5")[8]?.querySelector("[data-open]")?.focus({preventScroll:true})});
  const rcp=$("#rscp");rcp&&(rcp.onclick=()=>askResearch(t));
  const rq=$("#rsq");rq&&(rq.onclick=()=>researchDlg(t));
@@ -165,7 +165,7 @@ function swipeDeck(t){
    ${r?`<div class="p5"><b>${costT(r)}</b><span>${r.miss.length?`il manque : ${esc(r.miss.join(", "))} · `:""}${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}</span></div>`:`<p class="note">Prix à compléter</p>`}
    ${climRow(d)}${d.route?`<p class="dk-r">${esc(d.route)}</p>`:""}${linksHTML([["Voir des photos",photosQ(d)]])}</div></article></div>
   <div class="dk-btns"><button class="dk-x" data-s="-1" aria-label="Écarter">${ic("x")}</button><button class="dk-l" data-s="0">On en reparle</button><button class="dk-h2" data-s="1" aria-label="Garder">${ic("heart")}</button></div>
-  <p class="note" style="text-align:center;margin:0">D'accord tous les deux ? Glissez à droite pour garder, à gauche pour écarter.</p></div>`,dl=>{
+  <p class="note" style="text-align:center;margin:0">${partyOf(t).t==="couple"?"D'accord tous les deux ? ":partyOf(t).t==="solo"?"":"D'accord tous ensemble ? "}Glissez à droite pour garder, à gauche pour écarter.</p></div>`,dl=>{
    dl.classList.add("dkd");const c=dl.querySelector("#dkc");let x0=null,dx=0,id=null,gone=false;
    const set=v=>{c.style.transform=`translateX(${v}px) rotate(${v/18}deg)`;c.style.setProperty("--k",Math.max(0,Math.min(1,v/110)));c.style.setProperty("--d",Math.max(0,Math.min(1,-v/110)))};
    /* one card, one answer: a second tap or key does nothing */
@@ -190,14 +190,14 @@ function swipeDeck(t){
 /* ---------- new trip, in three steps ---------- */
 function newTrip(W0,pre){
  /* start from the habits of the latest trip: same departure cities, same criteria */
- const lastT=[...S.trips].sort((a,b)=>(b.created||0)-(a.created||0))[0],d0=addD(today(),60),W=W0&&W0.step?W0:{...{step:1,name:"",start:d0,end:addD(d0,7),flex:false,trav:2,cap:+lastT?.cap||1200,orig:lastT?.origins?.length?lastT.origins.map(o=>o.label):["Paris"],moods:[],crit:lastT?.criteria?.length?lastT.criteria.map(c=>c.id):["calme","road","bain"],notes:"",research:true},...(pre||{})};
+ const lastT=[...S.trips].sort((a,b)=>(b.created||0)-(a.created||0))[0],d0=addD(today(),60),W=W0&&W0.step?W0:{...{step:1,name:"",start:d0,end:addD(d0,7),flex:false,party:lastT?partyOf(lastT):normParty(null,2),cap:+lastT?.cap||1200,orig:lastT?.origins?.length?lastT.origins.map(o=>o.label):["Paris"],moods:[],crit:lastT?.criteria?.length?lastT.criteria.map(c=>c.id):["calme","road","bain"],notes:"",research:true},...(pre||{})};
  const draw=()=>{const st=W.step;setTimeout(()=>{if(dlg.open)DLGCTX={k:"nw",W}},0);openDlg(`<form id="nw"><div class="dh"><h2>Nouveau voyage</h2><span class="nw-st" aria-label="Étape ${st} sur 3">${[1,2,3].map(n=>`<i class="${n<=st?"on":""}"></i>`).join("")}</span>${xBtn}</div><div class="dbody">
  ${st===1?`<h3 class="nw-q">Quand ?</h3><label class="fld"><span>Un nom pour ce voyage</span><input name="name" required autofocus value="${esc(W.name)}" placeholder="Ex. Grèce en septembre"></label>
   <div class="cols"><label class="fld"><span>Départ au plus tôt</span><input type="date" name="start" value="${W.start}" required></label><label class="fld"><span>Retour au plus tard</span><input type="date" name="end" value="${W.end}" required></label></div>
   <label class="chk"><input type="checkbox" name="flex"${W.flex?" checked":""}> Dates souples : comparer aussi un jour plus tard au départ et un jour plus tôt au retour</label>`:""}
  ${st===2?`<h3 class="nw-q">D'où, et pour combien ?</h3><div><span class="lab">Villes de départ</span><div class="chips" id="org">${W.orig.map((o,i)=>`<button type="button" class="chip on" data-ro="${i}">${esc(o)} ${ic("x")}</button>`).join("")}<span class="addo"><input id="newo" placeholder="Ajouter une ville" aria-label="Ajouter une ville de départ"><button type="button" class="btn sm" id="addo">Ajouter</button></span></div></div>
-  <div class="cols"><div><span class="lab">Voyageurs</span><span class="stepnum"><button type="button" data-tr="-1" aria-label="Moins">−</button><span>${W.trav}</span><button type="button" data-tr="1" aria-label="Plus">+</button></span></div>
-  <label class="fld"><span>Budget maximum, en plus de vos dépenses habituelles : <b id="capv">${eur(W.cap)}</b></span><input type="range" name="cap" min="300" max="12000" step="50" value="${W.cap}"></label></div>`:""}
+  <div><span class="lab">Qui part ?</span><div id="ptyN"></div></div>
+  <div class="cols">  <label class="fld"><span>Budget maximum, en plus de vos dépenses habituelles : <b id="capv">${eur(W.cap)}</b></span><input type="range" name="cap" min="300" max="20000" step="50" value="${W.cap}"></label></div>`:""}
  ${st===3?`<h3 class="nw-q">Quelles envies ?</h3><div class="moods sm">${MOODS.map(([k,l])=>`<button type="button" class="mood${W.moods.includes(k)?" on":""}" data-wm="${k}" aria-pressed="${W.moods.includes(k)}">${ic(k)}<span>${esc(l)}</span></button>`).join("")}</div>
   <div><span class="lab">Ce qui compte pour vous</span><div class="chips">${CRIT_PRESET.map(c=>`<button type="button" class="chip${W.crit.includes(c[0])?" on":""}" data-wc="${c[0]}" aria-pressed="${W.crit.includes(c[0])}">${esc(c[1])}</button>`).join("")}${(lastT?.criteria||[]).filter(c=>!CRIT_PRESET.some(p=>p[0]===c.id)).map(c=>`<button type="button" class="chip${W.crit.includes(c.id)?" on":""}" data-wc="${esc(c.id)}" aria-pressed="${W.crit.includes(c.id)}">${esc(c.label)}</button>`).join("")}</div></div>
   <label class="fld"><span>En une phrase</span><input name="notes" value="${esc(W.notes)}" placeholder="Ex. nature, calme, un peu de camping, tout en cabine"></label>
@@ -208,7 +208,7 @@ function newTrip(W0,pre){
   dl.querySelectorAll("[data-ro]").forEach(x=>x.onclick=()=>{W.orig.splice(+x.dataset.ro,1);keep();draw()});
   const ao=dl.querySelector("#addo");ao&&(ao.onclick=()=>{const v=dl.querySelector("#newo").value.trim();if(v&&!W.orig.includes(v))W.orig.push(str(v,40));keep();draw()});
   const no=dl.querySelector("#newo");no&&(no.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ao.click()}});
-  dl.querySelectorAll("[data-tr]").forEach(x=>x.onclick=()=>{W.trav=Math.max(1,Math.min(12,W.trav+ +x.dataset.tr));keep();draw()});
+  const pn=dl.querySelector("#ptyN");pn&&partyBox(pn,W.party,q=>{W.party=q});
   const rg=dl.querySelector("[name=cap]");rg&&(rg.oninput=()=>{dl.querySelector("#capv").textContent=eur(rg.value)});
   dl.querySelectorAll("[data-wm]").forEach(x=>x.onclick=()=>{keep();const k=x.dataset.wm,on=!W.moods.includes(k);W.moods=on?[...W.moods,k]:W.moods.filter(y=>y!==k);if(on)for(const c of MOODS.find(m=>m[0]===k)[3])if(!W.crit.includes(c))W.crit.push(c);draw()});
   dl.querySelectorAll("[data-wc]").forEach(x=>x.onclick=()=>{keep();const k=x.dataset.wc;W.crit=W.crit.includes(k)?W.crit.filter(y=>y!==k):[...W.crit,k];draw()});
@@ -219,7 +219,7 @@ function newTrip(W0,pre){
    const id=W.id=W.id||nid(),combos=[];const deps=W.flex?[W.start,addD(W.start,1)]:[W.start],rets=W.flex?[addD(W.end,-1),W.end]:[W.end];
    for(const a of deps)for(const r of rets)if(a<r)combos.push({id:"c"+a.slice(5).replace("-","")+r.slice(5).replace("-",""),dep:a,ret:r});
    const moodTxt=W.moods.map(k=>MOODS.find(m=>m[0]===k)[2]).join(" ; "),notes=[W.notes,moodTxt].filter(Boolean).join(". ");
-   const doc={id,name:W.name,status:"idee",start:W.start,end:W.end,travellers:W.trav,cap:W.cap,notes:str(notes,600),combos,origins:W.orig.map((l,i)=>({id:"o"+(i+1)+nid().slice(0,4),label:l})),airports:{},
+   const doc={id,name:W.name,status:"idee",start:W.start,end:W.end,party:W.party,travellers:pHeads(W.party),cap:W.cap,notes:str(notes,600),combos,origins:W.orig.map((l,i)=>({id:"o"+(i+1)+nid().slice(0,4),label:l})),airports:{},
     criteria:[...CRIT_PRESET.filter(c=>W.crit.includes(c[0])).map(c=>({id:c[0],label:c[1],w:c[2]})),...(lastT?.criteria||[]).filter(c=>W.crit.includes(c.id)&&!CRIT_PRESET.some(p=>p[0]===c.id)).map(c=>({id:c.id,label:c.label,w:c.w}))],budgetW:1.3,settings:{...DEF,tent:W.moods.includes("road")?2:0},members:me?[me]:[],created:Date.now()};
    if(W.research)doc.research={status:"pending",ask:`Trouver 6 à 8 destinations pour « ${W.name} » : ${notes||"selon nos critères"}.`,at:today(),by:me||""};
    saving(f,()=>put("trips/"+id,doc),()=>{S.tid=id;lsSet("carnet.tid",id);if(!S.trips.some(x=>x.id===id))S.trips.push(normTrip(doc));watchTrip();closeDlg();go("rever");const xi=W.idea&&xAll().find(x=>x.id===W.idea);if(xi){addIdea(normTrip(doc),xi);return}toast(W.research?"Voyage créé. Copiez la demande pour lancer la recherche.":"Voyage créé. Ajoutez vos premières destinations.",4500)})};
@@ -277,7 +277,7 @@ async function routeBook(t){
  /* cover */
  font("helvetica","bold",8.5);col(ACC);doc.text("CARNET DE ROUTE",M,y+8,{charSpace:1.4});y+=22;
  font("times","normal",34);col(INK);for(const l of doc.splitTextToSize(pdfT(d.name),CW)){doc.text(l,M,y+30);y+=36}y+=4;
- para(`${dLong(c.dep)} – ${dLong(c.ret)} ${pd(c.ret).getFullYear()} · ${Pl.N} nuits · ${+t.travellers||2} voyageurs`,11.5,"helvetica","normal",MUT);
+ para(`${dLong(c.dep)} – ${dLong(c.ret)} ${pd(c.ret).getFullYear()} · ${Pl.N} nuits · ${pTxt(partyOf(t))}`,11.5,"helvetica","normal",MUT);
  para(`${r.mode==="ow"?"Aller simple "+routeTxt(r):"Boucle depuis "+cityA(d)} · ${flTxt(r)} · depuis ${t.origins.find(o=>o.id===Pl.o)?.label||""}`,10.5,"helvetica","normal",MUT);
  para(`Budget prévu ${B.miss.length?"(incomplet) ":""}${eur(B.total)}${B.sure?` · ${eur(B.sure)} réservés`:""}${t.cap?` · plafond ${eur(t.cap)}`:""}`,10.5,"helvetica","bold",INK);y+=10;
  /* map */

@@ -74,7 +74,7 @@ await t("Un seul prix pour la destination choisie",async()=>{
  await A.go("choisir");await A.sleep(40);
  ok(plan&&A.text(A.$(".ch5")).replace(/\D/g,"").includes(plan),"Choisir affiche le budget du plan, comme l'Aperçu");
  ok(/Match/.test(A.text())&&!/Note globale/.test(A.text()),"le match remplace la note sur 5");
- await A.go("rever");await A.sleep(40);ok(/votre plan, tout compris/.test(A.text(A.$$(".dc5").find(c=>c.dataset.d==="duo"))),"Rêver affiche le même budget");
+ await A.go("rever");await A.sleep(40);ok(/972\s€\s*votre plan, étapes comprises/.test(A.text(A.$$(".dc5").find(c=>c.dataset.d==="duo"))),"Rêver affiche le même budget");
 });
 await t("Partir et Aujourd'hui",async()=>{
  const A=open({hash:"jour"});await A.sleep(250);ok(/Sainte-Claire/.test(A.text()),"la page du jour s'affiche");

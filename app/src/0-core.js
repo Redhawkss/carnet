@@ -72,8 +72,8 @@ function flightLinks(t,r){const d=r.d,A=d.iata||plain(cityA(d)),B=d.iataB||plain
  const[i,o]=r.sens==="ba"?[B,A]:[A,B];return[["Vol aller",gf(`One way flights to ${i} from ${from} on ${c.dep}`)],["Vol retour",gf(`One way flights to ${back} from ${o} on ${c.ret}`)]]}
 const mapsQ=q=>url("https://www.google.com/maps/search/",{api:1,query:q});
 const photosQ=d=>url("https://www.google.com/search",{tbm:"isch",q:plain(d.name).replace(/\s*[↔→]\s*/g," ")+" "+(d.country||"")+" paysage"});
-function stayLinks(t,place,a,b,night){const p=plain(place),n=+t.travellers||2;if(!p)return[];if(night==="tente")return[["Campings sur la carte",mapsQ("camping "+p)]];
- const bk=["Booking",url("https://www.booking.com/searchresults.fr.html",{ss:p,checkin:a,checkout:b,group_adults:n,no_rooms:Math.ceil(n/2),group_children:0})],ab=["Airbnb",url(`https://www.airbnb.fr/s/${encodeURIComponent(p)}/homes`,{checkin:a,checkout:b,adults:n})];return night==="hotel"?[bk]:[ab,bk]}
+function stayLinks(t,place,a,b,night){const p=plain(place),P=partyOf(t),n=pAd(P),kd=pKid(P);if(!p)return[];if(night==="tente")return[["Campings sur la carte",mapsQ("camping "+p)]];
+ const bk=["Booking",url("https://www.booking.com/searchresults.fr.html",{ss:p,checkin:a,checkout:b,group_adults:n,no_rooms:pRooms(P),group_children:kd})],ab=["Airbnb",url(`https://www.airbnb.fr/s/${encodeURIComponent(p)}/homes`,{checkin:a,checkout:b,adults:n,...(kd?{children:kd}:{})})];return night==="hotel"?[bk]:[ab,bk]}
 function postLinks(t,Pl,p){const r=Pl.base;if(p.cat==="vols")return flightLinks(t,r);if(p.cat==="voiture")return[["DiscoverCars","https://www.discovercars.com/"]];
  if(p.cat==="parking")return[["Chercher ce parking",url("https://www.google.com/search",{q:`réserver parking aéroport ${String(t.airports?.[r.ap]?.lot||r.ap).split(",")[0]}`})]];
  return stayLinks(t,p.key==="heb"?cityA(r.d):p.place,p.date,p.date2,p.night)}
@@ -130,7 +130,7 @@ const rows=snap=>(snap?.docs||[]).map(d=>{const v=d.data()||{};return{...v,id:v.
 const okC=c=>c&&c.id&&pd(c.dep)&&pd(c.ret)&&c.dep<c.ret;
 function normTrip(t){const L=(Array.isArray(t.combos)?t.combos:[]).filter(okC),s=pd(t.start)?t.start:L[0]?.dep||addD(today(),60),e=pd(t.end)&&t.end>s?t.end:L[0]?.ret||addD(s,7);
  const og=(Array.isArray(t.origins)?t.origins:[]).filter(o=>o&&o.id);
- return{...t,name:t.name||"Voyage sans nom",start:s,end:e,combos:L.length?L:[{id:"c0",dep:s,ret:e}],origins:og.length?og:[{id:"o1",label:"Départ"}],criteria:(Array.isArray(t.criteria)?t.criteria:[]).filter(c=>c&&c.id),members:Array.isArray(t.members)?t.members:[],airports:Object.fromEntries(Object.entries(t.airports||{}).filter(([,a])=>a)),plan:t.plan||{}}}
+ return{...t,name:t.name||"Voyage sans nom",start:s,end:e,combos:L.length?L:[{id:"c0",dep:s,ret:e}],origins:og.length?og:[{id:"o1",label:"Départ"}],criteria:(Array.isArray(t.criteria)?t.criteria:[]).filter(c=>c&&c.id),members:Array.isArray(t.members)?t.members:[],airports:Object.fromEntries(Object.entries(t.airports||{}).filter(([,a])=>a)),plan:t.plan||{},party:normParty(t.party,t.travellers),travellers:pHeads(normParty(t.party,t.travellers))}}
 /* run an action once the store has really answered for this collection: an edit made too early must not replace what is saved */
 let waits=[];
 function whenReady(k,fn){if(S.got[k])return Promise.resolve(fn());toast("Un instant, le voyage finit de se charger…",3000);
@@ -148,6 +148,31 @@ function watchTrip(){
 /* add me to the travellers, once, from a list the store has confirmed */
 const joined=new Set();
 function joinTrip(){const t=trip();if(!t||!me||!S.got.trips||joined.has(t.id)||t.members.includes(me))return;joined.add(t.id);patch(`trips/${t.id}`,{members:[...t.members,me]},true)}
+/* ---------- who travels ---------- */
+/* solo, couple, amis (c couples and s singles), famille (a adults and k children). Every price in the carnet is for two sharing a room;
+   these factors turn it into the group's price. For a couple every factor is 1. */
+const PT=[["solo","Solo"],["couple","Couple"],["amis","Amis"],["famille","Famille"]];
+const between=(v,a,b,d)=>{const n=Math.round(+v);return isFinite(n)&&v!==""&&v!=null?Math.max(a,Math.min(b,n)):d};
+function normParty(p,trav){const n=Math.max(1,Math.round(+trav)||2);if(!p||!PT.some(x=>x[0]===p.t))p=n===1?{t:"solo"}:n===2?{t:"couple"}:{t:"amis",c:n>>1,s:n%2};
+ const r={t:p.t,c:between(p.c,0,8,2),s:between(p.s,0,12,0),a:between(p.a,1,6,2),k:between(p.k,1,8,2)};if(r.t==="amis"&&2*r.c+r.s<2)r.s=2-2*r.c;return r}
+const pAd=p=>p.t==="solo"?1:p.t==="couple"?2:p.t==="amis"?2*p.c+p.s:p.a,pKid=p=>p.t==="famille"?p.k:0,pHeads=p=>pAd(p)+pKid(p);
+/* rooms: one per couple, one per single, children in their parents' room up to two, then another room for three */
+const pRooms=p=>p.t==="amis"?p.c+p.s:p.t==="famille"?Math.ceil(p.a/2)+Math.ceil(Math.max(0,p.k-2*Math.ceil(p.a/2))/3):1;
+const pHot=p=>pRooms(p)+(p.t==="famille"?.2*Math.min(p.k,2*Math.ceil(p.a/2)):0);
+/* a whole place to rent costs less per head as the group grows */
+const pBnb=p=>1+.55*(pRooms(p)-1)+(p.t==="famille"?.12*Math.min(p.k,2*Math.ceil(p.a/2)):0),pMen=p=>1+.3*(pRooms(p)-1);
+const pTent=p=>p.t==="amis"?p.c+.75*p.s:p.t==="famille"?Math.ceil(p.a/2)+.2*p.k:1,pEat=p=>(pAd(p)+.6*pKid(p))/2,pCars=p=>Math.ceil(pHeads(p)/5);
+const nS=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+const pTxt=p=>p.t==="solo"?"en solo":p.t==="couple"?"en couple":p.t==="amis"?`entre amis, ${[p.c?nS(p.c,"couple"):"",p.s?nS(p.s,"célibataire"):""].filter(Boolean).join(" et ")}`:`en famille, ${nS(p.a,"adulte")} et ${nS(p.k,"enfant")}`;
+const pShort=p=>p.t==="solo"?"en solo":p.t==="couple"?"à deux":p.t==="amis"?`à ${pHeads(p)}`:`à ${pHeads(p)}, en famille`;
+const partyOf=t=>normParty(t.party,t.travellers);
+/* the chooser: four kinds, then the numbers that matter for that kind */
+function partyBox(el,p,on){const S1=(k,l,v)=>`<span class="ptn"><span>${l}</span><span class="stepnum"><button type="button" data-pn="${k}" data-pv="-1" aria-label="${l} : moins">−</button><span aria-live="polite">${v}</span><button type="button" data-pn="${k}" data-pv="1" aria-label="${l} : plus">+</button></span></span>`;
+ const foc=el.contains(document.activeElement)?focusSig(document.activeElement,el):null;
+ el.innerHTML=`<div class="pty"><div class="chips" role="group" aria-label="Type de groupe">${PT.map(([k,l])=>`<button type="button" class="chip${p.t===k?" on":""}" data-pt="${k}" aria-pressed="${p.t===k}">${l}</button>`).join("")}</div>${p.t==="amis"?`<div class="ptns">${S1("c","Couples",p.c)}${S1("s","Célibataires",p.s)}</div>`:p.t==="famille"?`<div class="ptns">${S1("a","Adultes",p.a)}${S1("k","Enfants",p.k)}</div>`:""}<input type="hidden" name="party" value="${esc(JSON.stringify(p))}"></div>`;
+ const set=q=>{const n=normParty(q);partyBox(el,n,on);on(n)};
+ el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>set({...p,t:b.dataset.pt}));el.querySelectorAll("[data-pn]").forEach(b=>b.onclick=()=>set({...p,[b.dataset.pn]:p[b.dataset.pn]+ +b.dataset.pv}));focusBack(foc,el)}
+
 /* ---------- cost engine ---------- */
 const PRICE=[.8,1,1.25];
 const blank=v=>v===""||v==null;
@@ -158,21 +183,21 @@ const cityA=d=>d.A||d.name,cityB=d=>d.B||"";
 function leg(d,c,o,mode){const f=mode==="ow"?d.ow?.fl?.[c]?.[o]:d.fl?.[c]?.[o];if(!f||!(+f[0]))return null;return{p:+f[0],dir:!!f[1],ap:str(f[2],4),ap2:mode==="ow"?str(f[3]||f[2],4):str(f[2],4),sens:mode==="ow"?(f[4]==="ba"?"ba":"ab"):""}}
 function calc1(t,d,c,o,cf,fk,cdo,mode){
  const combo=t.combos.find(x=>x.id===c),F=combo&&leg(d,c,o,mode);if(!F)return null;
- const N=nightsOf(combo),k=PRICE[fk??cf.fk],trav=+t.travellers||2,units=Math.ceil(trav/2),eat=trav/2;
+ const N=nightsOf(combo),k=PRICE[fk??cf.fk],P=partyOf(t),trav=pHeads(P),units=pHot(P),veh=pCars(P),eat=pEat(P);
  const fl=F.p*trav+(cf.bag?(+cf.bagPrice||80):0),mix=!!(F.ap2&&F.ap&&F.ap2!==F.ap),pkv=t.airports?.[F.ap]?.park?.[c],park=+pkv||0;
  const ca=Math.min(Math.max(0,+d.ca||0),N),cb=Math.min(Math.max(0,+d.cb||0),N-ca),split=ca+cb>0,R=N-ca-cb;
- let cd=split?(mode==="ow"?R:R+cb):Math.min(cdo??cf.cd,N+1);if(split&&R>0)cd=Math.max(1,cd);
- const fee=mode==="ow"&&cd?(+d.ow?.fee||0):0,carR=cd?Math.round((+d.car5||0)*Math.pow(cd/5,+cf.carExp||.75))+fee:0,fr=cd?(+cf.franchise||7)*cd:0;
- const keep=mode!=="ow"&&split&&cd?cb*(+d.pk||0):0,back=mode!=="ow"&&split&&cd&&cb?(+d.back||0):0;
- const tent=Math.min(cf.tent,split?R:N),rest=N-tent,cmp=tent*(+d.camp||0)*k*units;
+ let cd=split?(mode==="ow"?R:R+cb):Math.min(cdo??cf.cd,N+1);if(split&&R>0)cd=Math.max(1,cd);if(!blank(d.car5)&&!+d.car5)cd=0; /* a car price of 0 means no car on this trip */
+ const fee=mode==="ow"&&cd?(+d.ow?.fee||0)*veh:0,carR=cd?Math.round((+d.car5||0)*Math.pow(cd/5,+cf.carExp||.75))*veh+fee:0,fr=cd?(+cf.franchise||7)*cd*veh:0;
+ const keep=mode!=="ow"&&split&&cd?cb*(+d.pk||0)*veh:0,back=mode!=="ow"&&split&&cd&&cb?(+d.back||0)*veh:0;
+ const tent=Math.min(cf.tent,split?R:N),rest=N-tent,cmp=tent*(+d.camp||0)*k*pTent(P);
  const roadRest=split?R-tent:rest,stays=(split?(ca?1:0)+(cb?1:0):0)+(roadRest>0?Math.ceil(roadRest/Math.max(1,cf.npe)):0);
- const bnb=(rest*(+d.bnb||0)*k+stays*(+d.men||0))*units,hot=rest*(+d.hot||0)*k*units;
+ const bnb=rest*(+d.bnb||0)*k*pBnb(P)+stays*(+d.men||0)*pMen(P),hot=rest*(+d.hot||0)*k*units;
  /* a price left empty is unknown, not free: never let it win, and say what is missing */
  const nb=blank(d.bnb),nh=blank(d.hot),miss=[];
  const lk=cf.lod==="best"?(nb?(nh?"bnb":"hot"):nh?"bnb":bnb<=hot?"bnb":"hot"):cf.lod,lv=lk==="bnb"?bnb:hot,food=cf.rpd*N*(+d.resto||0)*k*eat;
  if(rest>0&&(lk==="bnb"?nb:nh))miss.push("logement");if(tent>0&&blank(d.camp))miss.push("camping");if(cd>0&&blank(d.car5))miss.push("voiture");if(cf.rpd>0&&blank(d.resto))miss.push("restos");
  const car=carR+fr+keep+back,tot=fl+park+car+cmp+lv+food;
- return{d,c,combo,o,mode,p:F.p,dir:F.dir,ap:F.ap,ap2:F.ap2,mix,sens:F.sens,N,trav,units,fl,park,cd,carR,fee,fr,keep,back,car,split,ca,cb,R,tent,rest,cmp,stays,bnb,hot,lk,lv,lod:cmp+lv,food,k,t:tot,cost:tot,pn:N?tot/N:tot,miss,nopark:blank(pkv)};
+ return{d,c,combo,o,mode,p:F.p,dir:F.dir,ap:F.ap,ap2:F.ap2,mix,sens:F.sens,N,trav,units,uT:pTent(P),uB:pBnb(P),veh,eat,fl,park,cd,carR,fee,fr,keep,back,car,split,ca,cb,R,tent,rest,cmp,stays,bnb,hot,lk,lv,lod:cmp+lv,food,k,t:tot,cost:tot,pn:N?tot/N:tot,miss,nopark:blank(pkv)};
 }
 /* force: "loop" | "ow" | undefined (follow the destination's choice, auto = cheaper) */
 function calc(t,d,c,o,cf,fk,cdo,force){
@@ -192,7 +217,7 @@ function scoreAll(t,R){const v=R.filter(r=>!r.miss.length).map(r=>r.cost),mn=Mat
 /* every destination, priced and scored once for all the screens; the chosen one counts for its plan (stages, real prices) */
 function evalAll(t,cf=cfg()){const Pl=t.chosen?planEst(t):null,B=Pl&&!Pl.noFlight?budget(t,Pl):null;
  const R=S.dests.map(d=>{if(B&&d.id===t.chosen)return{...Pl.base,plan:true,cost:B.total,pn:Pl.N?B.total/Pl.N:B.total,miss:B.miss};return best(t,d,cf)}).filter(Boolean);scoreAll(t,R);return R}
-const costT=r=>(r.miss.length?"≥ ":"")+eur(r.cost);
+const costT=r=>(r.miss.length?"≥ ":r.d?.est?.fl&&r.d.est.idea?"≈ ":"")+eur(r.cost);
 const byCost=(a,b)=>(a.miss.length?1:0)-(b.miss.length?1:0)||a.cost-b.cost;
 /* one shared choice, made together on one screen; stored in the document of the account that sorts (trips/{id}/votes/{uid}).
    Picks saved earlier on the destination itself (d.votes) still count until replaced. */
@@ -203,14 +228,14 @@ function planEst(t){
  const d=S.dests.find(x=>x.id===t.chosen);if(!d)return null;
  const cf=cfg(),pl=t.plan||{},c=t.combos.find(x=>x.id===pl.combo)||t.combos[0],cdo=pl.cd===""||pl.cd==null?undefined:+pl.cd,fm=hasOW(d)&&pl.mode&&pl.mode!=="auto"?pl.mode:undefined;
  let o=pl.origin;if(!calc(t,d,c.id,o,cf,undefined,cdo,fm))o=best(t,d,cf,c.id,undefined,cdo,fm)?.o;
- const base=o?calc(t,d,c.id,o,cf,undefined,cdo,fm):null,N=nightsOf(c),k=PRICE[cf.fk],u=Math.ceil((+t.travellers||2)/2);
+ const base=o?calc(t,d,c.id,o,cf,undefined,cdo,fm):null,N=nightsOf(c),k=PRICE[cf.fk],P=partyOf(t);
  let heb=0,prev=null,n={tente:0,log:0,und:0},defined=false,km=0;const nights=[];
  for(let i=0;i<=N;i++){const date=addD(c.dep,i),x=S.days.find(y=>y.date===date);km+=num(x?.km);if(i===N)break;
   const ty=x?.night||"";if(x&&(x.night||x.place))defined=true;let v;
   if(x&&String(x.cost??"")!=="")v=num(x.cost);
-  else if(ty==="tente")v=(+d.camp||0)*k*u;
-  else if(ty==="airbnb")v=((+d.bnb||0)*k+(!prev||prev.night!=="airbnb"||prev.place!==x.place?(+d.men||0):0))*u;
-  else if(ty==="hotel")v=(+d.hot||0)*k*u;
+  else if(ty==="tente")v=(+d.camp||0)*k*pTent(P);
+  else if(ty==="airbnb")v=(+d.bnb||0)*k*pBnb(P)+(!prev||prev.night!=="airbnb"||prev.place!==x.place?(+d.men||0)*pMen(P):0);
+  else if(ty==="hotel")v=(+d.hot||0)*k*pHot(P);
   else if(ty==="ami"||ty==="transport")v=0;
   else v=base?base.lod/Math.max(1,N):0;
   if(ty==="tente")n.tente++;else if(ty)n.log++;else n.und++;heb+=v;nights.push({i,date,place:x?.place||"",night:ty,v,real:!!(x&&String(x.cost??"")!=="")});prev=x||{}}

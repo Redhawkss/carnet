@@ -17,6 +17,7 @@ Le carnet vit sur claude.ai, comme une page Claude (artefact) avec sa base de do
 | `src/9-boot.js` | Démarrage. |
 | `vendor/jspdf.umd.min.js` | jsPDF 4.2.1 (licence MIT), chargé seulement au moment d'un export PDF. |
 | `src/atlas.txt` | Le catalogue d'Explorer : une idée de voyage par ligne (durées, modes, buts, saison, itinéraire). Le format est décrit en tête du fichier. Repères écrits à la main, jamais des prix relevés. |
+| `src/pays.txt` | Coût moyen par pays : dépense par jour et par personne, et voiture par jour. Sources et date en tête du fichier. |
 | `src/6-explorer.js` | L'espace Explorer : filtres, rayons, envies, idées trouvées par Claude. |
 | `vendor/fonts/` | Inter et Cormorant Garamond (licence OFL), servies avec le carnet : aucune requête vers un tiers. |
 | `dist/` | Ce qui est mis en ligne : `index.html`, `jspdf.umd.min.js` et `fonts/`. |
@@ -45,6 +46,8 @@ Demandez-le à Claude dans la conversation du carnet : il met à jour le contenu
 - Une action faite avant la fin du chargement attend la réponse de la base (`whenReady`).
 - Les liens vers Google Flights, Booking, Airbnb, DiscoverCars et Google Maps sont construits dans `0-core.js` ; rien n'est envoyé avant d'avoir touché un lien.
 - L'onglet Partir n'apparaît que deux semaines avant le départ (`goOn`).
+- Les voyageurs (`party` : solo, couple, amis, famille) passent tous par `normParty` et les fonctions `pXxx` de `0-core.js` : chambres, voitures, repas, places de vol. Le couple vaut toujours 1.
+- Explorer estime un budget tout compris (`xCost`) ; un voyage ne compte que ce qui dépasse les dépenses habituelles. Les deux totaux ne se comparent pas directement.
 - Hors voyages, deux collections : `wish` (les envies gardées) et `atlas` (les idées ajoutées par Claude).
 - `evalAll` calcule budget et match une seule fois pour tous les écrans. Un prix laissé vide est inconnu, pas gratuit : la fiche n'est pas classée.
 - Supprimer un voyage efface aussi ses fichiers (photos, confirmations) ; la sauvegarde les contient.

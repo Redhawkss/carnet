@@ -1,0 +1,85 @@
+# pays | coût par jour et par personne, en euros, chambre double partagée, repas, transports locaux et visites, niveau moyen | voiture de location par jour
+# Moyennes arrondies (décembre 2026) de : Partir / Ouest-France (budget sur place par pays), Advised Traveler (octobre 2026) et Digital Backpacker (octobre 2026).
+# Voitures d'Europe et du Maghreb ramenées à 70 % : 20 relevés réels étaient bien plus bas que les moyennes.
+France|125|31
+Belgique|135|31
+Pays-Bas|150|35
+Allemagne|125|31
+Suisse|225|46
+Autriche|140|35
+Royaume-Uni|155|35
+Irlande|150|35
+Danemark|180|42
+Suède|160|38
+Norvège|200|49
+Finlande|155|38
+Islande|215|59
+Îles Féroé|200|56
+Estonie|95|28
+Lettonie|85|28
+Lituanie|82|28
+Pologne|78|28
+Tchéquie|95|28
+Hongrie|90|28
+Slovénie|110|28
+Croatie|110|28
+Monténégro|85|28
+Bosnie-Herzégovine|75|28
+Albanie|70|28
+Macédoine du Nord|60|28
+Grèce|100|29
+Bulgarie|70|24
+Roumanie|75|24
+Turquie|85|27
+Géorgie|70|45
+Arménie|62|42
+Malte|115|27
+Chypre|100|24
+Italie|130|29
+Espagne|110|27
+Portugal|105|27
+Maroc|70|24
+Tunisie|60|27
+Égypte|68|45
+Jordanie|112|42
+Oman|118|50
+Sénégal|70|55
+Cap-Vert|100|55
+Afrique du Sud|92|38
+Namibie|128|85
+Botswana|120|110
+Kenya|125|90
+Tanzanie|125|110
+Maurice|112|40
+Japon|125|55
+Corée du Sud|104|50
+Taïwan|88|50
+Vietnam|50|45
+Laos|50|45
+Cambodge|54|45
+Thaïlande|60|38
+Indonésie|62|40
+Malaisie|57|38
+Philippines|58|45
+Inde|48|42
+Sri Lanka|62|45
+Népal|46|60
+Ouzbékistan|72|50
+Kirghizistan|62|65
+Mongolie|60|90
+Australie|160|65
+Nouvelle-Zélande|163|70
+Canada|150|65
+États-Unis|165|65
+Mexique|85|45
+Guatemala|72|50
+Costa Rica|110|60
+Panama|95|50
+Colombie|80|50
+Pérou|75|55
+Bolivie|58|70
+Équateur|66|55
+Chili|105|55
+Argentine|95|55
+Uruguay|112|50
+Brésil|92|45

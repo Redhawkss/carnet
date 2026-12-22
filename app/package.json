@@ -1,6 +1,6 @@
 {
   "name": "carnet-app",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "private": true,
   "description": "Carnet de voyages (page Claude) : sources, assemblage et tests",
   "scripts": {
