@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble le carnet en une page : dist/index.html (+ la bibliothèque PDF à côté).
+"""Assemble le carnet en une page : dist/index.html (+ la bibliothèque PDF et les polices à côté).
 
     python3 app/tools/build.py
 
@@ -19,6 +19,7 @@ def main():
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(page + body, encoding="utf-8")
     shutil.copy(APP / "vendor" / "jspdf.umd.min.js", DIST / "jspdf.umd.min.js")
+    shutil.copytree(APP / "vendor" / "fonts", DIST / "fonts", dirs_exist_ok=True)
     print(f"dist/index.html : {len(page + body) // 1024} Ko")
 
 if __name__ == "__main__":

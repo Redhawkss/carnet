@@ -15,7 +15,7 @@ const dShort=s=>{const d=pd(s);return d?`${DOW[d.getDay()]} ${d.getDate()}`:""};
 const dLong=s=>{const d=pd(s);return d?`${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`:""};
 const dDay=s=>{const d=pd(s);return d?`${d.getDate()} ${MON[d.getMonth()]}${d.getFullYear()!==new Date().getFullYear()?" "+d.getFullYear():""}`:""};
 const cLabel=c=>c?`${dShort(c.dep)} → ${dShort(c.ret)} ${MON[pd(c.ret).getMonth()]}`:"";
-const daysTo=s=>{const d=pd(s);return d?Math.ceil((d-pd(today()))/864e5):null};
+const daysTo=s=>{const d=pd(s);return d?Math.round((d-pd(today()))/864e5):null};
 const P={
  plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
  spark:'<path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z" fill="currentColor"/>',
@@ -59,12 +59,14 @@ const STEPS=[["voyage","Aperçu"],["rever","Rêver"],["choisir","Choisir"],["pre
 const STATUS={idee:"Rêver",compare:"Rêver",choisi:"Préparer",encours:"Partir",fini:"Terminé"};
 const STATUS_OPT=[["idee","Rêver"],["choisi","Préparer"],["encours","Partir"],["fini","Terminé"]];
 let db=null,user=null,sample=null,assets=null,downloads=null,me=null,names={};
-const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],votes:[],ready:false};
+const SUBC=["dests","days","items","exp","bk","mem","px","votes"];
+/* seen: something to show has arrived; got: the store itself has answered, so it is safe to write from it */
+const S={trips:[],tid:null,dests:[],days:[],items:[],exp:[],bk:[],mem:[],px:[],votes:[],ready:false,seen:{},got:{},slow:false};
 try{S.tid=localStorage.getItem("carnet.tid")}catch(e){}
 let subs=[];
 const trip=()=>S.trips.find(t=>t.id===S.tid)||null;
 const VALID=["voyages","reglages","jour",...STEPS.map(s=>s[0])];
-const planCombo=t=>t&&(t.combos.find(c=>c.id===t.plan?.combo)||null);
+const planCombo=t=>t&&(t.combos.find(c=>c.id===t.plan?.combo)||(t.chosen?t.combos[0]:null)||null);
 const ongoing=t=>{const c=planCombo(t);if(!t?.chosen||!c)return false;const d=today();return d>=c.dep&&d<=c.ret};
 const view=()=>{const h=location.hash.slice(1);if(VALID.includes(h))return h;const t=trip();return t?(ongoing(t)?"jour":"voyage"):"voyages"};
 
@@ -73,7 +75,7 @@ const DEF={tent:3,lod:"best",npe:2,rpd:1,fk:1,cd:5,bag:false,bagPrice:80,franchi
 const VDEF={combo:"best",origin:"best",sort:"t",filter:"all"};
 let PEND={},pendTimer=null,pendTid=null;
 function flushPend(){clearTimeout(pendTimer);pendTimer=null;const tid=pendTid,t=S.trips.find(x=>x.id===tid),sent={...PEND};if(!t||!Object.keys(sent).length)return;
- patch("trips/"+tid,{settings:{...(t.settings||{}),...sent}}).then(()=>{if(S.tid===tid)for(const k in sent)if(PEND[k]===sent[k])delete PEND[k]})}
+ patch("trips/"+tid,{settings:sent}).then(()=>{if(S.tid!==tid)return;for(const k in sent)if(PEND[k]===sent[k])delete PEND[k];render()})}
 function cfg(){const t=trip();const c={...DEF,...(t?.settings||{}),...PEND};let v={...VDEF};try{Object.assign(v,JSON.parse(localStorage.getItem("carnet.v."+S.tid)||"{}"))}catch(e){}
  if(t){if(v.combo!=="best"&&!t.combos.some(x=>x.id===v.combo))v.combo="best";if(v.origin!=="best"&&!t.origins.some(x=>x.id===v.origin))v.origin="best"}return{...c,...v}}
 function setView(p){let v={};try{v=JSON.parse(localStorage.getItem("carnet.v."+S.tid)||"{}")}catch(e){}Object.assign(v,p);try{localStorage.setItem("carnet.v."+S.tid,JSON.stringify(v))}catch(e){}render()}
@@ -81,24 +83,50 @@ function setShared(p){const t=trip();if(!t)return;pendTid=t.id;Object.assign(PEN
 
 /* ---------- db ---------- */
 const queue={};
-const write=(path,fn)=>{queue[path]=(queue[path]||Promise.resolve()).then(fn).catch(e=>{console.error(e);toast("Enregistrement refusé : "+(e?.message||"droits insuffisants"))});return queue[path]};
+/* a write answers true once the store has confirmed it, false if it was refused.
+   Callers say « enregistré » only on true, and keep what was typed on false. */
+const WERR={quota_exceeded:"le carnet est plein",revoked:"la connexion au carnet est perdue, rechargez la page",invalid_argument:"vous n'avez peut-être pas le droit de modifier ce carnet",resource_exhausted:"trop de demandes à la fois, réessayez dans un instant",unavailable:"le carnet est injoignable, réessayez dans un instant"};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const write=(path,fn,quiet)=>{const run=()=>Promise.resolve().then(fn).then(()=>true);
+ queue[path]=(queue[path]||Promise.resolve()).then(run).catch(e=>e?.code==="unavailable"?pause(400+Math.random()*600).then(run):Promise.reject(e))
+  .catch(e=>{console.error(e);if(!quiet)toast("Rien n'a été enregistré : "+(WERR[e?.code]||e?.message||"droits insuffisants")+".",7000);return false});return queue[path]};
 const put=(path,data)=>write(path,()=>db.doc(path).set(JSON.parse(JSON.stringify(data))));
-const patch=(path,data)=>write(path,()=>db.doc(path).update(JSON.parse(JSON.stringify(data))));
+/* update() merges nested objects: send only what changed, and null for a key to remove (see diff) */
+const patch=(path,data,quiet)=>write(path,()=>db.doc(path).update(JSON.parse(JSON.stringify(data))),quiet);
 const del=path=>write(path,()=>db.doc(path).delete());
+const allOk=L=>Promise.all(L).then(r=>r.every(x=>x!==false));
+const isObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+const diff=(o,n)=>{const r={};for(const k of new Set([...Object.keys(o||{}),...Object.keys(n)])){const a=o?.[k],b=n[k];if(b===undefined){if(a!=null)r[k]=null;continue}if(JSON.stringify(a)===JSON.stringify(b))continue;r[k]=isObj(a)&&isObj(b)?diff(a,b):b}return r};
 const rows=snap=>(snap?.docs||[]).map(d=>{const v=d.data()||{};return{...v,id:v.id||d.id}});
-let watched=null;
+/* a trip document can come from an import or an older version: give every screen the fields it relies on */
+const okC=c=>c&&c.id&&pd(c.dep)&&pd(c.ret)&&c.dep<c.ret;
+function normTrip(t){const L=(Array.isArray(t.combos)?t.combos:[]).filter(okC),s=pd(t.start)?t.start:L[0]?.dep||addD(today(),60),e=pd(t.end)&&t.end>s?t.end:L[0]?.ret||addD(s,7);
+ const og=(Array.isArray(t.origins)?t.origins:[]).filter(o=>o&&o.id);
+ return{...t,name:t.name||"Voyage sans nom",start:s,end:e,combos:L.length?L:[{id:"c0",dep:s,ret:e}],origins:og.length?og:[{id:"o1",label:"Départ"}],criteria:(Array.isArray(t.criteria)?t.criteria:[]).filter(c=>c&&c.id),members:Array.isArray(t.members)?t.members:[],airports:Object.fromEntries(Object.entries(t.airports||{}).filter(([,a])=>a)),plan:t.plan||{}}}
+/* run an action once the store has really answered for this collection: an edit made too early must not replace what is saved */
+let waits=[];
+function whenReady(k,fn){if(S.got[k])return Promise.resolve(fn());toast("Un instant, le voyage finit de se charger…",3000);
+ return new Promise(res=>{const w={k,run:()=>{clearTimeout(w.tm);res(fn())},drop:()=>{clearTimeout(w.tm);res(false)}};
+  w.tm=setTimeout(()=>{waits=waits.filter(x=>x!==w);toast("Rien n'a été modifié : le voyage n'a pas fini de se charger.",6000);res(false)},10000);waits.push(w)})}
+let watched=null,slowT=null;
 function watchTrip(){
- if(pendTimer)flushPend();watched=S.tid;subs.forEach(u=>{try{u()}catch(e){}});subs=[];S.dests=[];S.days=[];S.items=[];S.exp=[];S.bk=[];S.mem=[];S.px=[];S.votes=[];PEND={};
+ if(pendTimer)flushPend();watched=S.tid;subs.forEach(u=>{try{u()}catch(e){}});subs=[];for(const k of SUBC)S[k]=[];S.seen={};S.got={trips:S.got.trips};S.slow=false;PEND={};waits.forEach(w=>w.drop());waits=[];clearTimeout(slowT);
  const t=trip();if(!t||!db)return;
- for(const k of["dests","days","items","exp","bk","mem","px","votes"]){const u=db.collection(`trips/${t.id}/${k}`).onSnapshot(s=>{S[k]=rows(s);render()},e=>console.error(e));if(typeof u==="function")subs.push(u)}
- if(me&&!(t.members||[]).includes(me))patch(`trips/${t.id}`,{members:[...(t.members||[]),me]});
+ slowT=setTimeout(()=>{if(SUBC.some(k=>!S.seen[k])){S.slow=true;render()}},10000);
+ for(const k of SUBC){const u=db.collection(`trips/${t.id}/${k}`).onSnapshot(s=>{S[k]=rows(s);S.seen[k]=1;
+   if(!s.metadata?.fromCache){S.got[k]=1;const L=waits.filter(w=>w.k===k);waits=waits.filter(w=>w.k!==k);L.forEach(w=>w.run())}render()},
+  e=>{console.error(e);S.seen[k]=1;S.got[k]=0;toast("Une partie du voyage n'a pas pu être lue : rechargez la page.",8000);render()});if(typeof u==="function")subs.push(u)}
 }
+/* add me to the travellers, once, from a list the store has confirmed */
+const joined=new Set();
+function joinTrip(){const t=trip();if(!t||!me||!S.got.trips||joined.has(t.id)||t.members.includes(me))return;joined.add(t.id);patch(`trips/${t.id}`,{members:[...t.members,me]},true)}
 async function loadNames(){if(!user)return;const ids=[...new Set([me,...(trip()?.members||[]),...S.exp.map(e=>e.payer),...S.items.map(i=>i.who)].filter(Boolean))].filter(i=>!(i in names));if(!ids.length)return;ids.forEach(i=>names[i]="");try{const ps=await user.profiles(ids);let ch=false;for(const i of ids){const n=ps?.[i]?.name||"";if(n){names[i]=n.split(" ")[0];ch=true}}if(ch)render()}catch(e){}}
 const who=id=>id?(names[id]||(id===me?"Moi":"Partenaire")):"Nous deux";
 const partner=t=>(t.members||[]).find(u=>u!==me)||null;
 
 /* ---------- cost engine ---------- */
 const PRICE=[.8,1,1.25];
+const blank=v=>v===""||v==null;
 /* a destination can be a loop (fly to A and back) or a two-city route (fly into one city, home from the other).
    ca / cb: nights in city A / city B without the car; the rest are road nights. */
 const hasOW=d=>!!(d.ow&&d.ow.fl&&Object.values(d.ow.fl).some(x=>x&&Object.values(x).some(f=>+(f||[])[0]>0)));
@@ -107,7 +135,7 @@ function leg(d,c,o,mode){const f=mode==="ow"?d.ow?.fl?.[c]?.[o]:d.fl?.[c]?.[o];i
 function calc1(t,d,c,o,cf,fk,cdo,mode){
  const combo=t.combos.find(x=>x.id===c),F=combo&&leg(d,c,o,mode);if(!F)return null;
  const N=nightsOf(combo),k=PRICE[fk??cf.fk],trav=+t.travellers||2,units=Math.ceil(trav/2),eat=trav/2;
- const fl=F.p*trav+(cf.bag?(+cf.bagPrice||80):0),mix=!!(F.ap2&&F.ap&&F.ap2!==F.ap),park=+(t.airports?.[F.ap]?.park?.[c])||0;
+ const fl=F.p*trav+(cf.bag?(+cf.bagPrice||80):0),mix=!!(F.ap2&&F.ap&&F.ap2!==F.ap),pkv=t.airports?.[F.ap]?.park?.[c],park=+pkv||0;
  const ca=Math.min(Math.max(0,+d.ca||0),N),cb=Math.min(Math.max(0,+d.cb||0),N-ca),split=ca+cb>0,R=N-ca-cb;
  let cd=split?(mode==="ow"?R:R+cb):Math.min(cdo??cf.cd,N+1);if(split&&R>0)cd=Math.max(1,cd);
  const fee=mode==="ow"&&cd?(+d.ow?.fee||0):0,carR=cd?Math.round((+d.car5||0)*Math.pow(cd/5,+cf.carExp||.75))+fee:0,fr=cd?(+cf.franchise||7)*cd:0;
@@ -115,9 +143,12 @@ function calc1(t,d,c,o,cf,fk,cdo,mode){
  const tent=Math.min(cf.tent,split?R:N),rest=N-tent,cmp=tent*(+d.camp||0)*k*units;
  const roadRest=split?R-tent:rest,stays=(split?(ca?1:0)+(cb?1:0):0)+(roadRest>0?Math.ceil(roadRest/Math.max(1,cf.npe)):0);
  const bnb=(rest*(+d.bnb||0)*k+stays*(+d.men||0))*units,hot=rest*(+d.hot||0)*k*units;
- const lk=cf.lod==="best"?(bnb<=hot?"bnb":"hot"):cf.lod,lv=lk==="bnb"?bnb:hot,food=cf.rpd*N*(+d.resto||0)*k*eat;
+ /* a price left empty is unknown, not free: never let it win, and say what is missing */
+ const nb=blank(d.bnb),nh=blank(d.hot),miss=[];
+ const lk=cf.lod==="best"?(nb?(nh?"bnb":"hot"):nh?"bnb":bnb<=hot?"bnb":"hot"):cf.lod,lv=lk==="bnb"?bnb:hot,food=cf.rpd*N*(+d.resto||0)*k*eat;
+ if(rest>0&&(lk==="bnb"?nb:nh))miss.push("logement");if(tent>0&&blank(d.camp))miss.push("camping");if(cd>0&&blank(d.car5))miss.push("voiture");if(cf.rpd>0&&blank(d.resto))miss.push("restos");
  const car=carR+fr+keep+back,tot=fl+park+car+cmp+lv+food;
- return{d,c,combo,o,mode,p:F.p,dir:F.dir,ap:F.ap,ap2:F.ap2,mix,sens:F.sens,N,trav,units,fl,park,cd,carR,fee,fr,keep,back,car,split,ca,cb,R,tent,rest,cmp,stays,bnb,hot,lk,lv,lod:cmp+lv,food,k,t:tot,pn:N?tot/N:tot};
+ return{d,c,combo,o,mode,p:F.p,dir:F.dir,ap:F.ap,ap2:F.ap2,mix,sens:F.sens,N,trav,units,fl,park,cd,carR,fee,fr,keep,back,car,split,ca,cb,R,tent,rest,cmp,stays,bnb,hot,lk,lv,lod:cmp+lv,food,k,t:tot,cost:tot,pn:N?tot/N:tot,miss,nopark:blank(pkv)};
 }
 /* force: "loop" | "ow" | undefined (follow the destination's choice, auto = cheaper) */
 function calc(t,d,c,o,cf,fk,cdo,force){
@@ -130,13 +161,23 @@ const routeTxt=r=>{if(!r)return"";const d=r.d,A=cityA(d),B=cityB(d);if(r.mode===
 const flTxt=r=>{const d=r.d,A=cityA(d),B=cityB(d);if(r.mode!=="ow")return`aller-retour ${A}`;return r.sens==="ba"?`arrivée ${B}, retour de ${A}`:`arrivée ${A}, retour de ${B}`};
 function best(t,d,cf,cFix,oFix,cdo,force){let r=null;const cs=cFix?[cFix]:(cf.combo==="best"?t.combos.map(x=>x.id):[cf.combo]),os=oFix?[oFix]:(cf.origin==="best"?t.origins.map(x=>x.id):[cf.origin]);
  for(const c of cs)for(const o of os){const x=calc(t,d,c,o,cf,undefined,cdo,force);if(x&&(!r||x.t<r.t))r=x}return r}
-function scoreAll(t,R){const v=R.map(r=>r.t),mn=Math.min(...v),mx=Math.max(...v);R.forEach(r=>{const cr=t.criteria||[];let s=0,w=0;for(const c of cr){const x=+r.d.sc?.[c.id];if(x){s+=x*c.w;w+=c.w}}const bw=+t.budgetW||0;if(bw){s+=(5-4*(r.t-mn)/((mx-mn)||1))*bw;w+=bw}r.sc=w?s/w:0})}
+/* match: weighted criteria + budget compared with the other complete destinations. No match while a price or every note is missing. */
+function scoreAll(t,R){const v=R.filter(r=>!r.miss.length).map(r=>r.cost),mn=Math.min(...v),mx=Math.max(...v),cr=t.criteria||[];
+ R.forEach(r=>{let s=0,w=0,n=0;for(const c of cr){const x=+r.d.sc?.[c.id];if(x&&+c.w){s+=x*c.w;w+=+c.w;n++}}const bw=+t.budgetW||0,full=!r.miss.length;if(bw&&full){s+=(5-4*(r.cost-mn)/((mx-mn)||1))*bw;w+=bw}
+  r.sc=full&&w&&(n||!cr.length)?s/w:null;r.pct=r.sc==null?null:Math.round(r.sc*20)})}
+/* every destination, priced and scored once for all the screens; the chosen one counts for its plan (stages, real prices) */
+function evalAll(t,cf=cfg()){const Pl=t.chosen?planEst(t):null,B=Pl&&!Pl.noFlight?budget(t,Pl):null;
+ const R=S.dests.map(d=>{if(B&&d.id===t.chosen)return{...Pl.base,plan:true,cost:B.total,pn:Pl.N?B.total/Pl.N:B.total,miss:B.miss};return best(t,d,cf)}).filter(Boolean);scoreAll(t,R);return R}
+const costT=r=>(r.miss.length?"≥ ":"")+eur(r.cost);
+const byCost=(a,b)=>(a.miss.length?1:0)-(b.miss.length?1:0)||a.cost-b.cost;
 /* each person keeps their picks in their own document (trips/{id}/votes/{uid}): nobody's write can erase the other's.
    Picks saved earlier on the destination itself (d.votes) still count until replaced. */
 const pickOf=(uid,d)=>{const v=S.votes.find(x=>x.id===uid);const p=v?.picks?.[d.id];return +(p!=null?p:(d.votes||{})[uid])||0};
 const myPick=d=>pickOf(me,d);
 const theirPick=(t,d)=>{const p=partner(t);return p?pickOf(p,d):null};
-const isLove=(t,d)=>{const a=myPick(d),b=theirPick(t,d);return a>0&&(b===null||b>0)};
+/* shortlist: I keep it and my partner has not dropped it. Both: we both keep it. */
+const isLove=(t,d)=>myPick(d)>0&&!(theirPick(t,d)<0);
+const isBoth=(t,d)=>myPick(d)>0&&theirPick(t,d)>0;
 function planEst(t){
  const d=S.dests.find(x=>x.id===t.chosen);if(!d)return null;
  const cf=cfg(),pl=t.plan||{},c=t.combos.find(x=>x.id===pl.combo)||t.combos[0],cdo=pl.cd===""||pl.cd==null?undefined:+pl.cd,fm=hasOW(d)&&pl.mode&&pl.mode!=="auto"?pl.mode:undefined;
@@ -159,10 +200,23 @@ function planEst(t){
 
 /* ---------- dialogs ---------- */
 const dlg=$("#dlg");
-function openDlg(html,onReady){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();onReady&&onReady(dlg);const f=dlg.querySelector("[autofocus]");f&&f.focus()}
-function closeDlg(){if(dlg.open)dlg.close();dlg.innerHTML="";if(pend)render()}
-dlg.addEventListener("close",()=>{dlg.innerHTML="";DLGCTX=null;if(pend)render()});
+/* where the keyboard was, so a redraw can put it back */
+const FKEY=["d","i","k","o","c","a","t","x","date","seg"];
+function focusSig(e,root){if(!e||e===root||!root.contains(e))return null;if(e.id)return"#"+CSS.escape(e.id);const q=(n,x)=>`[data-${n}="${String(x.dataset[n]).replace(/["\\]/g,"\\$&")}"]`;
+ const own=Object.keys(e.dataset).filter(k=>/^[a-z]+$/.test(k)&&!/^dirty$/.test(k)).map(k=>q(k,e)).join("");let up="",p=e.parentElement;for(;p&&p!==root;p=p.parentElement){const k=FKEY.find(k=>k in p.dataset);if(k){up=q(k,p)+" ";break}}
+ const cls=[...e.classList].filter(c=>!/^(on|done|now)$/.test(c)).map(c=>"."+CSS.escape(c)).join("");return own||up||e.name?up+e.tagName.toLowerCase()+(e.name?`[name="${e.name}"]`:"")+(own||cls):null}
+const focusBack=(sig,root)=>{if(!sig)return;try{root.querySelector(sig)?.focus({preventScroll:true})}catch(e){}};
+function openDlg(html,onReady,label){const sig=dlg.open?focusSig(document.activeElement,dlg):null;dlg.className="";dlg.innerHTML=html;
+ const h=dlg.querySelector("h2");if(label||!h){dlg.removeAttribute("aria-labelledby");dlg.setAttribute("aria-label",label||"Carnet")}else{h.id="dlgt";dlg.removeAttribute("aria-label");dlg.setAttribute("aria-labelledby","dlgt")}
+ if(!dlg.open)dlg.showModal();onReady&&onReady(dlg);const f=dlg.querySelector("[autofocus]");f?f.focus():focusBack(sig,dlg)}
+function closeDlg(){if(dlg.open)dlg.close();dlg.className="";dlg.innerHTML="";if(pend)render()}
+dlg.addEventListener("close",()=>{dlg.className="";dlg.innerHTML="";DLGCTX=null;if(pend)render()});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))closeDlg()});
+/* a form waits for the store's answer; what was typed stays there until it is saved */
+const BUSYF=new Set(),NEWID={};
+function saving(form,p,done){const id=form.id,b=form.querySelector(".btn.pri"),tx=b?.innerHTML;if(BUSYF.has(id))return Promise.resolve(false);BUSYF.add(id);if(b){b.disabled=true;b.textContent="Enregistrement…"}
+ const back=()=>{BUSYF.delete(id);if(b){b.disabled=false;b.innerHTML=tx}},tm=setTimeout(()=>{back();toast("Pas encore confirmé. Votre saisie est toujours là : gardez la page ouverte.",7000)},12000);
+ return Promise.resolve(typeof p==="function"?p():p).then(r=>{clearTimeout(tm);back();if(r===false)return false;const f=form.isConnected?form:document.getElementById(id);if(f)delete f.dataset.dirty;done&&done(f);return true})}
 function confirmDlg(title,text,ok,fn){openDlg(`<div class="dh"><h2>${esc(title)}</h2></div><div class="dbody"><p style="margin:0">${esc(text)}</p></div><div class="df"><button class="btn" data-close>Annuler</button><button class="btn pri" id="cok" style="background:var(--bad);border-color:var(--bad);color:#fff">${esc(ok)}</button></div>`,d=>d.querySelector("#cok").onclick=()=>{closeDlg();fn()})}
 const xBtn='<button type="button" class="btn ghost sm" data-close aria-label="Fermer">'+'<svg viewBox="0 0 24 24" aria-hidden="true">'+'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
 
@@ -174,14 +228,32 @@ function shell(){
  const on=t&&ongoing(t);$("#tabs").innerHTML=t?STEPS.map(([h,l])=>on&&h==="voyage"?["jour","Aujourd'hui"]:[h,l]).map(([h,l])=>`<a href="#${h}"${v===h?' aria-current="page"':""}>${ic(h==="jour"?"voyage":h)}<span>${l}</span></a>`).join(""):"";
  $("#tools").innerHTML=(S.trips.length?`<select id="tsel" aria-label="Voyage">${S.trips.map(x=>`<option value="${esc(x.id)}"${x.id===S.tid?" selected":""}>${esc(x.name)}</option>`).join("")}<option value="__all">Tous mes voyages…</option></select>`:"")+(t?`<a class="gear" href="#reglages" title="Réglages du voyage" aria-label="Réglages du voyage"${v==="reglages"?' aria-current="page"':""}>${ic("gear")}</a>`:"");
 }
+const formVals=f=>{const v={};for(const e of f.elements){if(!e.name||/^(file|submit|button)$/.test(e.type))continue;v[e.name]=e.type==="checkbox"?e.checked:e.value}return v};
+const fillForm=(f,v)=>{for(const e of f.elements)if(e.name in v&&e.type!=="file")e.type==="checkbox"?e.checked=!!v[e.name]:e.value=v[e.name]};
+let lastV="",selDone=null;
 function render(){
  if(!S.ready)return;setTimeout(hotRestore,0);
- const a=document.activeElement;if(a&&$("#main").contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/range|checkbox|radio/.test(a.type)){pend=true;return}
- pend=false;shell();artN=0;const v=view(),t=trip(),sx=scrollY;
- if(v==="voyages"||!t)vHome();else({voyage:vTrip,rever:vDreamV5,choisir:vChoose,preparer:vPrepare,partir:vGo,reglages:vSet,jour:vDay})[v](t);
- window.scrollTo(0,sx);loadNames();
+ const v=view(),t=trip(),main=$("#main"),a=document.activeElement,key=v+"|"+(t?.id||""),same=key===lastV;
+ /* never redraw under someone who is typing, nor over a settings form being edited */
+ if(same&&a&&main.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/range|checkbox|radio/.test(a.type)&&a!==selDone){pend=true;return}
+ if(same&&v==="reglages"&&main.querySelector("form[data-dirty]")){pend=true;return}
+ const kept=same?[...main.querySelectorAll("form[data-dirty]")].filter(f=>f.id).map(f=>[f.id,formVals(f)]):[],sig=same?focusSig(a,main):null;
+ pend=false;lastV=key;shell();artN=0;const sx=scrollY;
+ if(v==="voyages"||!t)vHome();
+ else if(v!=="reglages"&&SUBC.some(k=>!S.seen[k]))main.innerHTML=`<div class="empty" role="status"><h2>${esc(t.name)}</h2><p>${S.slow?"Le voyage tarde à arriver. Vérifiez votre connexion : il s'affichera tout seul.":"Ouverture du voyage…"}</p></div>`;
+ else({voyage:vTrip,rever:vDreamV5,choisir:vChoose,preparer:vPrepare,partir:vGo,reglages:vSet,jour:vDay})[v](t);
+ for(const[id,vals]of kept){const f=document.getElementById(id);if(f){fillForm(f,vals);f.dataset.dirty=1}}
+ main.querySelectorAll(".scroll").forEach(e=>{e.tabIndex=0;e.setAttribute("role","region");e.setAttribute("aria-label","Tableau, à faire défiler")});
+ focusBack(sig,main);window.scrollTo(0,sx);loadNames();
 }
 document.addEventListener("focusout",()=>setTimeout(()=>{if(pend&&!dlg.open)render()},0));
+/* a list whose choice is made no longer holds the redraw */
+document.addEventListener("change",e=>{selDone=e.target.tagName==="SELECT"?e.target:null},true);
+for(const n of["pointerdown","keydown"])document.addEventListener(n,()=>{selDone=null},true);
+const setDirty=e=>{const f=e.target.closest?.("#main form");if(f)f.dataset.dirty=1};
+$("#main").addEventListener("input",setDirty);
+$("#main").addEventListener("click",e=>{if(e.target.closest("#addc,#genc,#addo,#adda,#addk,[data-rmc],[data-rmo],[data-rma],[data-rmk]"))setDirty(e)});
 window.addEventListener("hashchange",()=>{if(location.hash==="#jour")JD=null;render();window.scrollTo(0,0)});
-document.addEventListener("change",e=>{if(e.target.id==="tsel"){const v=e.target.value;if(v==="__all"){location.hash="voyages";render();return}S.tid=v;try{localStorage.setItem("carnet.tid",v)}catch(x){}watchTrip();location.hash="voyage";render()}});
+document.addEventListener("change",e=>{if(e.target.id==="tsel"){const v=e.target.value;if(v==="__all"){location.hash="voyages";render();return}S.tid=v;try{localStorage.setItem("carnet.tid",v)}catch(x){}watchTrip();joinTrip();location.hash="voyage";render()}});
+const copyTxt=(txt,msg)=>(navigator.clipboard?.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg,4500),()=>openDlg(`<div class="dh"><h2>À copier</h2>${xBtn}</div><div class="dbody"><textarea class="in" style="min-height:220px" readonly aria-label="Texte à copier">${esc(txt)}</textarea></div>`));
 const go=h=>{if(location.hash==="#"+h)render();else location.hash=h};

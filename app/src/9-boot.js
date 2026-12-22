@@ -6,10 +6,11 @@ async function boot(){
  if(user){try{me=await user.id()}catch(e){me=null}}
  if(!db){clearTimeout(timer);S.ready=true;render();return}
  db.collection("trips").onSnapshot(snap=>{
-  clearTimeout(timer);S.trips=rows(snap);S.ready=true;
+  clearTimeout(timer);S.trips=rows(snap).map(normTrip);S.ready=true;if(!snap.metadata?.fromCache)S.got.trips=1;
   if(!trip()&&S.trips.length){S.tid=[...S.trips].sort((a,b)=>(b.created||0)-(a.created||0))[0].id}
   if(!trip())S.tid=null;
   if(S.tid!==watched){watched=S.tid;watchTrip()}
+  joinTrip();
   render();
  },err=>{clearTimeout(timer);S.ready=true;console.error(err);$("#main").innerHTML=`<div class="empty"><h2>Lecture impossible</h2><p>${esc(err?.message||"Vos voyages n'ont pas pu être lus.")}</p></div>`});
 }

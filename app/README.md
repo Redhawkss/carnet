@@ -16,9 +16,10 @@ Le carnet vit sur claude.ai, comme une page Claude (artefact) avec sa base de do
 | `src/5-rever-recherche-prix-pdf.js` | Rêver (ambiances, carte des envies, tri en glissant), recherche par Claude, suivi des prix, confirmations jointes, carnet de route et carnet souvenir en PDF, saisie gardée lors d'une mise à jour. |
 | `src/9-boot.js` | Démarrage. |
 | `vendor/jspdf.umd.min.js` | jsPDF 4.2.1 (licence MIT), chargé seulement au moment d'un export PDF. |
-| `dist/` | Ce qui est mis en ligne : `index.html` et `jspdf.umd.min.js`. |
-| `tests/` | Tests des parcours principaux, avec des données d'exemple (`tests/fixtures`). |
-| `tasks/` | Consignes des deux tâches programmées (recherche de destinations, suivi des prix). |
+| `vendor/fonts/` | Inter et Cormorant Garamond (licence OFL), servies avec le carnet : aucune requête vers un tiers. |
+| `dist/` | Ce qui est mis en ligne : `index.html`, `jspdf.umd.min.js` et `fonts/`. |
+| `tests/` | `app.test.js` : parcours principaux. `fiabilite.test.js` : un test par défaut trouvé à l'audit de décembre 2026. Données entièrement inventées (`tests/fixtures`) : n'y mettez jamais un vrai voyage, le dépôt est public. |
+| `tasks/` | Consignes de la recherche de destinations et du relevé des prix, faits à la demande par Claude. |
 
 ## Assembler et tester
 
@@ -32,11 +33,14 @@ npm test        # assemble dist/ puis vérifie les parcours
 
 ## Mettre à jour le carnet en ligne
 
-Demandez-le à Claude dans la conversation du carnet : il publie `dist/index.html` et `dist/jspdf.umd.min.js` dans l'artefact « Carnet de voyages ». Les données restent en place.
+Demandez-le à Claude dans la conversation du carnet : il met à jour le contenu de `dist/` dans l'artefact « Carnet de voyages ». Les données restent en place.
 
 ## Données
 
 - Base du carnet : `trips/{voyage}` avec ses collections `dests`, `days`, `items`, `exp`, `bk` (réservations), `mem` (souvenirs), `px` (relevés de prix), `votes` (un document par personne avec ses choix, pour que personne n'écrase ceux de l'autre).
-- Une fiche existante est enregistrée champ par champ : seuls les champs modifiés dans le formulaire sont écrits.
+- Une fiche existante est enregistrée champ par champ : seuls les champs modifiés sont écrits. `update()` fusionne les objets : pour retirer une clé, on écrit `null` (fonction `diff`).
+- Une écriture répond vrai seulement quand la base l'a confirmée (`write`) ; un formulaire garde sa saisie tant que ce n'est pas le cas (`saving`).
+- Une action faite avant la fin du chargement attend la réponse de la base (`whenReady`).
+- `evalAll` calcule budget et match une seule fois pour tous les écrans. Un prix laissé vide est inconnu, pas gratuit : la fiche n'est pas classée.
 - Supprimer un voyage efface aussi ses fichiers (photos, confirmations) ; la sauvegarde les contient.
 - Ce qui vient de la base, de Claude ou des pages web est toujours échappé avant affichage.
