@@ -32,7 +32,9 @@ function vSet(t){
  <form class="card" id="s5"><h2>Hypothèses de calcul</h2><div class="cols">
   <label class="fld"><span>Valise en soute A/R pour le groupe (€)</span><input type="number" name="bagPrice" min="0" value="${esc(s.bagPrice??80)}"></label>
   <label class="fld"><span>Rachat de franchise (€/jour)</span><input type="number" name="franchise" min="0" step="0.5" value="${esc(s.franchise??7)}"></label>
-  <label class="fld"><span>Dégressivité de la voiture</span><input type="number" name="carExp" min="0.4" max="1" step="0.05" value="${esc(s.carExp??.75)}"></label></div>
+  <label class="fld"><span>Dégressivité de la voiture</span><input type="number" name="carExp" min="0.4" max="1" step="0.05" value="${esc(s.carExp??.75)}"></label>
+  <label class="fld"><span>Carburant et péages (€ par jour de voiture)</span><input type="number" name="fuel" min="0" step="1" value="${esc(s.fuel??22)}"></label></div>
+  <label class="chk"><input type="checkbox" name="fuelIn" ${s.fuelIn?"checked":""}>Compter le carburant et les péages dans le budget</label>
   <p class="note" style="margin-top:10px">Le prix de la voiture part du prix pour 5 jours : prix × (jours ÷ 5)<sup>dégressivité</sup>. À 1, le prix est proportionnel ; à 0,75, 3 jours coûtent 68 % et 7 jours 129 % du prix de 5 jours.</p>
   <div class="acts" style="margin-top:12px;justify-content:flex-end"><button class="btn pri">Enregistrer</button></div></form>
 
@@ -66,7 +68,7 @@ function vSet(t){
  $("#addk").onclick=()=>{const r=document.createElement("div");r.className="addrow";r.dataset.k="c"+nid().slice(0,6);r.innerHTML=`<input class="in" name="cl" placeholder="Ex. Plongée, vie nocturne…" aria-label="Critère"><label class="fld" style="flex:0 0 110px"><span>Poids</span><input type="number" name="cw" min="0" max="5" step="0.1" value="1"></label><button type="button" class="btn ghost sm danger" data-rmk aria-label="Retirer">✕</button>`;crt.append(r)};
  crt.onclick=e=>{const b=e.target.closest("[data-rmk]");b&&b.closest(".addrow").remove()};
  $("#s4").onsubmit=e=>{e.preventDefault();const criteria=[...crt.querySelectorAll(".addrow")].map(r=>({id:r.dataset.k,label:r.querySelector("[name=cl]").value.trim(),w:num(r.querySelector("[name=cw]").value)})).filter(c=>c.label);save(e,{criteria,budgetW:num(new FormData(e.target).get("bw"))})};
- $("#s5").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);save(e,{settings:{bagPrice:num(f.get("bagPrice")),franchise:num(f.get("franchise")),carExp:Math.min(1,Math.max(.4,num(f.get("carExp"))||.75))}})};
+ $("#s5").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);save(e,{settings:{bagPrice:num(f.get("bagPrice")),franchise:num(f.get("franchise")),fuel:Math.max(0,num(f.get("fuel"))),fuelIn:!!f.get("fuelIn"),carExp:Math.min(1,Math.max(.4,num(f.get("carExp"))||.75))}})};
  const bx=$("#bkx");bx&&(bx.onclick=exportAll);$("#bki").onchange=e=>{const f=e.target.files?.[0];e.target.value="";f&&importFile(f)};
  $("#delt").onclick=()=>confirmDlg("Supprimer « "+t.name+" » ?","Toutes les données de ce voyage seront effacées. Cette action est irréversible.","Supprimer définitivement",async()=>{
   /* files first (photos, confirmations): they hold personal data and must not outlive the trip */

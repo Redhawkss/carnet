@@ -23,7 +23,7 @@ function budget(t,Pl){
  for(const p of P){p.bk=S.bk.find(b=>b.id===p.key)||null;const has=p.bk&&String(p.bk.amount??"")!=="";p.val=has?num(p.bk.amount):p.est;
   if(!has){if(p.cat==="voiture"&&bm.includes("voiture"))miss.add("voiture");if(p.cat==="nuit"&&!(p.est>0)&&p.night!=="transport"){const q=field[p.night];if(q){if(blank(Pl.d[q[0]]))miss.add(q[1])}else bm.filter(x=>x==="logement"||x==="camping").forEach(x=>miss.add(x))}}
   p.mine=has&&!BKST[p.bk.status];if(p.bk?.due)p.due=p.bk.due;p.stale=!!(p.cat==="nuit"&&p.bk&&(has||BKST[p.bk.status])&&((p.bk.label&&p.bk.label!==p.label)||(p.bk.n&&p.bk.n!==p.n)));p.booked=!!(p.bk&&BKST[p.bk.status]);total+=p.val;if(p.booked)sure+=p.val;else open++}
- if(bm.includes("restos"))miss.add("restos");total+=Pl?.restos||0;const keys=new Set(P.map(p=>p.key)),orph=S.bk.filter(b=>!keys.has(b.id)&&(BKST[b.status]||String(b.amount??"")!==""||(b.files||[]).length));return{posts:P,total,sure,open,orph,miss:[...miss]};
+ if(bm.includes("restos"))miss.add("restos");total+=(Pl?.restos||0)+(Pl?.fuIn||0);const keys=new Set(P.map(p=>p.key)),orph=S.bk.filter(b=>!keys.has(b.id)&&(BKST[b.status]||String(b.amount??"")!==""||(b.files||[]).length));return{posts:P,total,sure,open,orph,miss:[...miss]};
 }
 function dueChip(due,done){if(done||!due)return"";const n=daysTo(due);if(n==null)return"";return n<0?`<span class="due late">en retard</span>`:`<span class="due${n<=21?" soon":""}">avant le ${esc(dDay(due))}</span>`}
 function deadlines(t,Pl){

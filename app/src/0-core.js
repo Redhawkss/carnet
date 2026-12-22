@@ -99,7 +99,7 @@ const ongoing=t=>{const c=planCombo(t);if(!t?.chosen||!c)return false;const d=to
 const view=()=>{const h=location.hash.slice(1);if(VALID.includes(h))return h;const t=trip();return t?(ongoing(t)?"jour":"voyage"):"voyages"};
 
 /* settings live with the trip (trip.settings); only view choices stay on this device */
-const DEF={tent:3,lod:"best",npe:2,rpd:1,fk:1,cd:5,bag:false,bagPrice:80,franchise:7,carExp:.75};
+const DEF={tent:3,lod:"best",npe:2,rpd:1,fk:1,cd:5,bag:false,bagPrice:80,franchise:7,carExp:.75,fuel:22,fuelIn:false};
 const VDEF={combo:"best",origin:"best",sort:"t",filter:"all"};
 let PEND={},pendTimer=null,pendTid=null;
 function flushPend(){clearTimeout(pendTimer);pendTimer=null;const tid=pendTid,t=S.trips.find(x=>x.id===tid),sent={...PEND};if(!t||!Object.keys(sent).length)return;
@@ -196,8 +196,9 @@ function calc1(t,d,c,o,cf,fk,cdo,mode){
  const nb=blank(d.bnb),nh=blank(d.hot),miss=[];
  const lk=cf.lod==="best"?(nb?(nh?"bnb":"hot"):nh?"bnb":bnb<=hot?"bnb":"hot"):cf.lod,lv=lk==="bnb"?bnb:hot,food=cf.rpd*N*(+d.resto||0)*k*eat;
  if(rest>0&&(lk==="bnb"?nb:nh))miss.push("logement");if(tent>0&&blank(d.camp))miss.push("camping");if(cd>0&&blank(d.car5))miss.push("voiture");if(cf.rpd>0&&blank(d.resto))miss.push("restos");
- const car=carR+fr+keep+back,tot=fl+park+car+cmp+lv+food;
- return{d,c,combo,o,mode,p:F.p,dir:F.dir,ap:F.ap,ap2:F.ap2,mix,sens:F.sens,N,trav,units,uT:pTent(P),uB:pBnb(P),veh,eat,fl,park,cd,carR,fee,fr,keep,back,car,split,ca,cb,R,tent,rest,cmp,stays,bnb,hot,lk,lv,lod:cmp+lv,food,k,t:tot,cost:tot,pn:N?tot/N:tot,miss,nopark:blank(pkv)};
+ const car=carR+fr+keep+back,/* fuel and tolls are always shown; they only enter the total when the trip's settings say so */
+ fuel=cd?Math.round(cd*num(cf.fuel??22)*veh):0,fuIn=cf.fuelIn?fuel:0,tot=fl+park+car+cmp+lv+food+fuIn;
+ return{fuel,fuIn,d,c,combo,o,mode,p:F.p,dir:F.dir,ap:F.ap,ap2:F.ap2,mix,sens:F.sens,N,trav,units,uT:pTent(P),uB:pBnb(P),veh,eat,fl,park,cd,carR,fee,fr,keep,back,car,split,ca,cb,R,tent,rest,cmp,stays,bnb,hot,lk,lv,lod:cmp+lv,food,k,t:tot,cost:tot,pn:N?tot/N:tot,miss,nopark:blank(pkv)};
 }
 /* force: "loop" | "ow" | undefined (follow the destination's choice, auto = cheaper) */
 function calc(t,d,c,o,cf,fk,cdo,force){
@@ -240,8 +241,8 @@ function planEst(t){
   else v=base?base.lod/Math.max(1,N):0;
   if(ty==="tente")n.tente++;else if(ty)n.log++;else n.und++;heb+=v;nights.push({i,date,place:x?.place||"",night:ty,v,real:!!(x&&String(x.cost??"")!=="")});prev=x||{}}
  if(!defined&&base)heb=base.lod;
- const vols=base?.fl||0,parking=base?.park||0,voiture=base?.car||0,restos=base?.food||0;
- return{d,c,o,base,nights,mode:base?.mode,N,vols,parking,voiture,hebergement:heb,restos,total:vols+parking+voiture+heb+restos,n,km,defined,noFlight:!base};
+ const vols=base?.fl||0,parking=base?.park||0,voiture=base?.car||0,restos=base?.food||0,fuIn=base?.fuIn||0;
+ return{d,c,o,base,nights,mode:base?.mode,N,vols,parking,voiture,hebergement:heb,restos,fuIn,total:vols+parking+voiture+heb+restos+fuIn,n,km,defined,noFlight:!base};
 }
 
 /* ---------- dialogs ---------- */

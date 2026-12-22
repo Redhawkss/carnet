@@ -21,19 +21,24 @@ const wished=x=>S.wish.some(w=>w.id===x.id);
 function monTxt(L){if(L.length>=12)return"toute l'année";const has=new Set(L),out=[];for(const m of L){const p=m===1?12:m-1;if(has.has(p))continue;let e=m;while(has.has(e%12+1))e=e%12+1;out.push(e===m?MON[m-1]:MON[m-1]+"–"+MON[e-1])}return out.join(", ")}
 /* ---- a first idea of the budget, everything included ----
    Per day: the country's average (pays.txt, per person sharing a room) × the idea's own factor × the chosen comfort,
-   split 45 % nights (lowered by 15 %, as checked against 20 destinations with real readings), 30 % meals, 15 % getting around, 10 % visits. Then the group: rooms, children, cars. */
-const PAYS=Object.fromEntries(PAYS_TXT.split("\n").map(l=>{const[n,d,c]=l.split("|");return[n,{d:+d,car:+c}]}));
+   split 45 % nights, 30 % meals, 15 % getting around, 10 % visits. Then the group: rooms, children, cars. */
+const PAYS=Object.fromEntries(PAYS_TXT.split("\n").map(l=>{const[n,d,c,k]=l.split("|");return[n,{d:+d,car:+c,ok:k==="1"}]}));
 const XN=Object.fromEntries(XD.map(d=>[d[0],d[3]])),xNd=x=>XN[x.dur.includes(EX.dur)?EX.dur:x.dur[0]]||7,xMd=x=>x.modes.includes(EX.mode)?EX.mode:x.modes[0];
-const trGuess=h=>!h?140:h<=2?165:h<=3?225:h<=5?345:h<=8?560:h<=12?780:h<=16?920:1250;
+const trGuess=h=>!h?140:h<=2?190:h<=3?260:h<=5?400:h<=8?600:h<=12?830:h<=16?980:1330;
 const nice=v=>v<1000?Math.round(v/10)*10:Math.round(v/50)*50;
+/* by one's own car from Paris: about 0.21 € per km there and back (6.5 l at 1.90 € and tolls), 0.28 € for a van */
+const kmParis=x=>{const q=Math.PI/180;return 1.25*6371*Math.hypot((x.lng-2.35)*q*Math.cos((x.lat+48.85)/2*q),(x.lat-48.85)*q)};
+const isVan=x=>/\bvan\b/i.test(x.name);
+/* regions under tension at the end of 2026: a reminder, never a verdict */
+const TENSE=new Set(["Oman","Jordanie","Égypte"]);
 function xCost(x,n=xNd(x),p=EX.party,std=EX.std){
  const C=PAYS[x.country]||{d:100,car:50},L=(XS.find(s=>s[0]===String(std))||XS[1])[2],day=C.d*x.mu*L,md=xMd(x),A=pAd(p),K=pKid(p),cars=pCars(p),long=md==="f"&&n>=28?.65:n>=28?.8:n>=17?.92:1;
- const own=x.h===0&&md==="r",tr0=x.tr||trGuess(x.h),fare=x.h?tr0*(A+K):tr0*(A+.5*K);
+ const van=isVan(x),own=x.h===0&&md==="r",tr0=x.tr||trGuess(x.h),fare=x.h?tr0*(A+K):tr0*(A+.5*K);
  /* by road without a flight: the cheaper of the train and one's own car, two people paying for its fuel and tolls */
- const tr=(own?Math.min(fare,tr0*1.4*cars):fare)+x.ex*(A+.8*K);
- const nu=n*day*.77*long*(p.t==="solo"?.85:Math.min(pHot(p),pBnb(p)*1.05)),re=n*day*.3*(A+.6*K);
- const go=md==="r"?cars*n*(18+(own?0:C.car*Math.pow(Math.max(1,n/7),-.2)*(L>1?1.2:1))):md==="v"?n*14*(A+.6*K):n*day*(md==="p"?.05:md==="b"?.2:.15)*(A+.5*K),vi=n*day*.1*(A+.5*K);
- const t=tr+nu+re+go+vi;return{n,md,heads:A+K,tr,nu,re,go,vi,t,lo:nice(t*(x.h>5?.75:.8)),hi:nice(t*(x.h>5?1.25:1.2)),pp:t/(A+K)}}
+ const tr=(van&&own?kmParis(x)*2*.28*cars:own?Math.min(fare,kmParis(x)*2*.21*cars):fare)+x.ex*(A+.8*K);
+ const nu=n*day*.9*(van?.5:1)*long*(p.t==="solo"?.85:Math.min(pHot(p),pBnb(p)*1.05)),re=n*day*.3*(A+.6*K);
+ const go=md==="r"?cars*n*(van?35+95*Math.pow(Math.max(1,n/7),-.2):(own?27:22)+(own?0:C.car*Math.pow(Math.max(1,n/7),-.2)*(L>1?1.2:1))):md==="v"?n*14*(A+.6*K):n*day*(md==="p"?.05:md==="b"?.2:.15)*(A+.5*K),vi=n*day*.1*(A+.5*K);
+ const t=tr+nu+re+go+vi;return{n,md,heads:A+K,tr,nu,re,go,vi,t,ok:!!C.ok,lo:nice(t*(C.ok?.85:.8)),hi:nice(t*(C.ok?1.25:1.35)),pp:t/(A+K)}}
 const xDur=x=>{const L=XD.filter(d=>x.dur.includes(d[0]));return L.length?L.length===1?L[0][1]:L[0][1]+" à "+L[L.length-1][1].toLowerCase():""};
 const xMode=x=>x.modes.map(m=>XM.find(k=>k[0]===m)[1]).slice(0,2).join(", ").toLowerCase();
 
@@ -72,7 +77,7 @@ function vExplore(){
  ${row("Pour quoi faire ?","goals",XG,v=>EX.goals.includes(v),(v,s)=>({goals:s?EX.goals:[...EX.goals,v]}))}
  <details class="xmore"${exMore?" open":""}><summary>Plus de filtres${extra?` (${extra})`:""}</summary><div class="xmf">
   <label class="fld"><span>Quand ?</span><select id="xmon"><option value="0">N'importe quand</option>${MON.map((x,i)=>`<option value="${i+1}"${+EX.month===i+1?" selected":""}>${x}</option>`).join("")}</select></label>
-  <label class="fld"><span>Budget maximum par personne</span><select id="xmax"><option value="0">Peu importe</option>${[300,500,800,1200,1800,2500,4000].map(n=>`<option value="${n}"${+EX.max===n?" selected":""}>${eur(n)}, tout compris</option>`).join("")}</select></label>
+  <label class="fld"><span>Budget maximum par personne</span><select id="xmax"><option value="0">Peu importe</option>${[400,600,800,1200,1800,2500,4000,6000].map(n=>`<option value="${n}"${+EX.max===n?" selected":""}>${eur(n)}, tout compris</option>`).join("")}</select></label>
   <label class="fld"><span>Niveau de confort</span><select id="xstd">${XS.map(s=>`<option value="${s[0]}"${EX.std===s[0]?" selected":""}>${s[1]}</option>`).join("")}</select></label>
   <label class="chk"><input type="checkbox" data-xk="nofly"${EX.nofly?" checked":""}>Sans avion</label>
   <label class="chk"><input type="checkbox" data-xk="fav"${EX.fav?" checked":""}>Nos envies seulement (${S.wish.length})</label>
@@ -82,7 +87,7 @@ function vExplore(){
  ${sample&&!EX.fav?`<div class="xask">${exBusy?`<div class="ideas busy" role="status"><span class="lo"><i></i><i></i><i></i></span>Claude cherche d'autres idées, 20 à 60 secondes…</div>`:`<div><b>Pas encore la bonne ?</b><span>Claude en propose huit autres du même type. Elles rejoignent votre catalogue.</span></div><button class="btn" id="xai"${busy?" disabled":""}>${ic("spark")}Chercher d'autres idées</button>`}</div>`:""}`
  :`<div class="xres"><div><h2>Pour commencer</h2><p class="note">Une sélection différente chaque jour.</p></div><div class="acts"><button class="btn sm" id="xrnd">${ic("spark")}Surprenez-nous</button>${S.wish.length?`<button class="btn sm" id="xfav">${ic("heart")}Nos envies (${S.wish.length})</button>`:""}</div></div>
  ${SHELVES.map(([ti,f],i)=>{const F={...EXDEF,...xKeep(),...f},R=[...A.filter(x=>xMatch(x,F))].sort((a,b)=>xRank(a)-xRank(b));return R.length?`<section class="xs"><div class="xsh"><h3>${esc(ti)}</h3><button class="btn ghost sm" data-sh="${i}" aria-label="Tout voir : ${esc(ti)}">Tout voir (${R.length})</button></div><div class="xrow" tabindex="0" role="region" aria-label="${esc(ti)}">${R.slice(0,8).map(xCard).join("")}</div></section>`:""}).join("")}`}
- <p class="note xnote">Budgets tout compris (trajet, nuits, repas, sur place), estimés à partir de moyennes par pays et de vols au départ de Paris. Comptez 20 % d'écart possible, 25 % pour les pays lointains, et davantage en haute saison.${far?` ${far} idée${far>1?"s":""} peu adaptée${far>1?"s":""} ${esc(EX.party.t==="solo"?"en solo":EX.party.t==="amis"?"à un groupe d'amis":EX.party.t==="famille"?"à une famille":"à un couple")} ne s'affiche${far>1?"nt":""} pas.`:""}</p>`;
+ <p class="note xnote">Budgets tout compris (trajet, nuits, repas, sur place), estimés avec les prix de fin 2026, au départ de Paris. Prévoyez jusqu'à 25 % de plus en haute saison ou si vous réservez tard, 35 % là où le coût de la vie n'a pas pu être recoupé.${far?` ${far} idée${far>1?"s":""} peu adaptée${far>1?"s":""} ${esc(EX.party.t==="solo"?"en solo":EX.party.t==="amis"?"à un groupe d'amis":EX.party.t==="famille"?"à une famille":"à un couple")} ne s'affiche${far>1?"nt":""} pas.`:""}</p>`;
  for(const e of m.querySelectorAll(".xchips,.xrow")){const p=pos.find(q=>q[0]===xk(e));if(p)e.scrollLeft=p[1]}
  m.querySelectorAll(".xchips [data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,c=b.dataset.c;setEx(k==="goals"?{goals:EX.goals.includes(c)?EX.goals.filter(g=>g!==c):[...EX.goals,c]}:{[k]:EX[k]===c?"":c})});
  m.querySelector(".xmore").ontoggle=e=>{exMore=e.target.open};
@@ -112,14 +117,15 @@ function openIdea(x,rnd){
  openDlg(`<div class="sheetart art">${pic(x)}</div><div class="dh"><h2 tabindex="-1" autofocus style="outline:0">${esc(x.name)}</h2><span class="note">${esc(x.country)}</span>${xHeart(x)}${xBtn}</div><div class="dbody">
  <p class="xlead">${esc(x.line)}</p>
  <div class="xtags">${[...XD.filter(d=>x.dur.includes(d[0])),...XM.filter(d=>x.modes.includes(d[0])),...XG.filter(d=>x.goals.includes(d[0]))].map(d=>`<span class="bdg">${esc(d[1])}</span>`).join("")}</div>
+ ${TENSE.has(x.country)?`<div class="gapb"><p><b>Région sous tension fin 2026.</b> Lisez les conseils officiels avant de réserver, et prenez des billets remboursables ou modifiables.</p></div>`:""}
  ${law?`<div class="gapb"><p>${law===2?"<b>L'homosexualité y est interdite par la loi.</b> À peser avant de partir, et à revérifier : la loi peut changer.":"<b>Légal, mais la discrétion est conseillée</b> en public, surtout hors des grandes villes."}</p></div>`:""}
  <div><span class="lab">Budget estimé, ${esc(pTxt(EX.party))}, ${c.n} nuits, niveau ${esc(XS.find(s=>s[0]===EX.std)[1].toLowerCase())}</span><p class="xbig"><b>${eur(c.lo)} à ${eur(c.hi)}</b>${c.heads>1?` <span>soit environ ${eur(nice(c.pp))} par personne</span>`:""}</p>
- <table class="xcost"><tbody>${[["Trajet",c.tr,x.h?`avion, environ ${String(x.h).replace(".",",")} h depuis Paris`:c.md==="r"?"train ou votre voiture":"train"],["Nuits",c.nu,EX.party.t==="solo"||EX.party.t==="couple"?"une chambre":nS(pRooms(EX.party),"chambre")],["Repas",c.re,"courses et restaurants"],[c.md==="r"?"Voiture":"Se déplacer",c.go,c.md==="r"?(x.h===0?"carburant":"location et carburant")+(pCars(EX.party)>1?`, ${pCars(EX.party)} voitures`:""):c.md==="v"?"location ou entretien des vélos":"transports locaux"],["Visites",c.vi,"et activités"]].map(([l,v,s])=>`<tr><td>${l}<small>${esc(s)}</small></td><td>${eur(nice(v))}</td></tr>`).join("")}</tbody></table>
+ <table class="xcost"><tbody>${[["Trajet",c.tr,x.h?`avion, environ ${String(x.h).replace(".",",")} h depuis Paris`:c.md==="r"?"train ou votre voiture":"train"],["Nuits",c.nu,EX.party.t==="solo"||EX.party.t==="couple"?"une chambre":nS(pRooms(EX.party),"chambre")],["Repas",c.re,"courses et restaurants"],[c.md==="r"?"Voiture":"Se déplacer",c.go,c.md==="r"?(isVan(x)?"location du van et carburant":x.h===0?"carburant, péages, parkings":"location, carburant, parkings")+(pCars(EX.party)>1?`, ${pCars(EX.party)} voitures`:""):c.md==="v"?"location ou entretien des vélos":"transports locaux"],["Visites",c.vi,"et activités"]].map(([l,v,s])=>`<tr><td>${l}<small>${esc(s)}</small></td><td>${eur(nice(v))}</td></tr>`).join("")}</tbody></table>
  ${x.dur.length>1?`<p class="note">Aussi : ${x.dur.filter(d=>XN[d]!==c.n).map(d=>`${XD.find(k=>k[0]===d)[1].toLowerCase()} ≈ ${eur(nice(xCost(x,XN[d]).t))}`).join(" · ")}.</p>`:""}</div>
  ${st.length?`<div><span class="lab">Un itinéraire possible${st.length>1?", en nuits":""}</span><ol class="xst">${st.map(s=>{const k=/^(.*\S)\s+(\d+)$/.exec(s);return k?`<li><span>${esc(k[1])}</span><b>${k[2]}</b></li>`:`<li><span>${esc(s)}</span></li>`}).join("")}</ol>${(k=>!k||k===c.n?"":`<p class="note">${k<c.n?`${c.n-k} nuit${c.n-k>1?"s":""} de plus à placer librement : le budget compte bien ${c.n} nuits.`:`Itinéraire complet en ${k} nuits : pour ${c.n} nuits, gardez-en une partie.`}</p>`)(st.reduce((n,s)=>n+num((/\s(\d+)$/.exec(s)||[])[1]),0))}</div>`:""}
  <div><span class="lab">Les bons mois</span><div class="xyr" role="img" aria-label="${esc(monTxt(x.mon))}">${MON.map((k,i)=>`<i class="${x.mon.includes(i+1)?"on":""}">${k[0].toUpperCase()}</i>`).join("")}</div></div>
  ${linksHTML([["Voir des photos",photosQ(x)],["Voir la carte",mapsQ(plain(x.name)+" "+x.country)],["Conseils officiels du pays","https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/"]])}
- <p class="note">Estimation, pas un prix relevé. Dans un voyage, le carnet ne compte que ce qui dépasse vos dépenses habituelles : les courses n'y sont pas.${t&&!dup&&!fits?` Votre voyage « ${esc(t.name)} » dure ${nt} nuits : cette idée est pensée pour ${esc(xDur(x).toLowerCase())}.`:""}</p>
+ <p class="note">Estimation, pas un prix relevé, revue en décembre 2026${c.ok?"":" (coût de la vie actualisé, non recoupé)"}.${x.h?" Les compagnies annoncent de nouvelles hausses des vols en 2027.":""} Dans un voyage, le carnet ne compte que ce qui dépasse vos dépenses habituelles : les courses n'y sont pas.${t&&!dup&&!fits?` Votre voyage « ${esc(t.name)} » dure ${nt} nuits : cette idée est pensée pour ${esc(xDur(x).toLowerCase())}.`:""}</p>
  ${x.src?`<button type="button" class="btn ghost sm danger" id="xrm" style="justify-self:start">Retirer du catalogue</button>`:""}</div>
  <div class="df">${rnd?`<button type="button" class="btn" id="xnx">Une autre</button>`:""}${t&&(fits||dup)?`<button type="button" class="btn" id="xadd"${dup?" disabled":""}>${dup?"Déjà dans "+esc(t.name):"Ajouter à "+esc(t.name)}</button>`:""}<button type="button" class="btn pri" id="xnew">En faire un voyage</button></div>`,dl=>{
   dl.querySelectorAll("[data-xw]").forEach(b=>b.onclick=()=>toggleWish(x.id));
@@ -132,7 +138,7 @@ function openIdea(x,rnd){
 function ideaDest(x,t){const C=PAYS[x.country]||{d:100,car:50},L=(XS.find(s=>s[0]===EX.std)||XS[1])[2],day=C.d*x.mu*L,car=xMd(x)==="r",fl={},five=v=>Math.max(5,Math.round(v/5)*5);
  for(const c of t.combos){fl[c.id]={};for(const o of t.origins)fl[c.id][o.id]=[(x.tr||trGuess(x.h))+x.ex,1,""]}
  return{id:"x-"+x.id.slice(0,40),idea:x.id,name:x.name,country:x.country,kind:x.kind,lat:x.lat,lng:x.lng,iata:x.iata,route:x.steps?x.steps+" (en nuits)":"",warn:xLaw(x)===2?"L'homosexualité y est interdite par la loi.":"",notes:x.line,sc:{},
-  fl,car5:car?five(5*C.car):0,hot:five(day*.77),bnb:five(day*.75),men:five(day*.25),camp:five(day*.3),resto:five(day*.38),est:{fl:true,car:true,lod:true,idea:1},flAt:today(),votes:{},tag:1,created:Date.now()}}
+  fl,car5:car?five(5*(isVan(x)?95:C.car)):0,hot:five(day*.9),bnb:five(day*.85),men:five(day*.25),camp:five(day*.3),resto:five(day*.38),est:{fl:true,car:true,lod:true,idea:1},flAt:today(),votes:{},tag:1,created:Date.now()}}
 async function addIdea(t,x){const d=ideaDest(x,t);if(await put(`trips/${t.id}/dests/${d.id}`,d)===false)return;closeDlg();go("rever");toast(x.name+" ajoutée, avec un budget estimé.",4500)}
 /* dates: the next good month, far enough ahead, starting on a Saturday */
 function tripFrom(x){const D=XD.find(d=>d[0]===(x.dur.includes(EX.dur)?EX.dur:x.dur[0]))||XD[1],n=D[3],min=addD(today(),n<=4?21:n<=9?45:75);let s=min;
