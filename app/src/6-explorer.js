@@ -29,16 +29,21 @@ const nice=v=>v<1000?Math.round(v/10)*10:Math.round(v/50)*50;
 /* by one's own car from Paris: about 0.21 € per km there and back (6.5 l at 1.90 € and tolls), 0.28 € for a van */
 const kmParis=x=>{const q=Math.PI/180;return 1.25*6371*Math.hypot((x.lng-2.35)*q*Math.cos((x.lat+48.85)/2*q),(x.lat-48.85)*q)};
 const isVan=x=>/\bvan\b/i.test(x.name);
+/* nights in Europe by month: Kayak gives about -27 % in the cheapest month (January) and +29 to +39 % in the dearest (August);
+   the months between are interpolated. Mountains have two seasons, so they are left alone. */
+const MOIS_X=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const SEA=[.75,.8,.85,.95,1.05,1.15,1.3,1.35,1.1,.95,.8,.9];
+const xSea=(x,m)=>m>=1&&m<=12&&x.kind!=="montagne"&&x.lat>34&&x.lng>-32&&x.lng<45?SEA[m-1]:1;
 /* regions under tension at the end of 2026: a reminder, never a verdict */
 const TENSE=new Set(["Oman","Jordanie","Égypte"]);
-function xCost(x,n=xNd(x),p=EX.party,std=EX.std){
+function xCost(x,n=xNd(x),p=EX.party,std=EX.std,mo=+EX.month){
  const C=PAYS[x.country]||{d:100,car:50},L=(XS.find(s=>s[0]===String(std))||XS[1])[2],day=C.d*x.mu*L,md=xMd(x),A=pAd(p),K=pKid(p),cars=pCars(p),long=md==="f"&&n>=28?.65:n>=28?.8:n>=17?.92:1;
  const van=isVan(x),own=x.h===0&&md==="r",tr0=x.tr||trGuess(x.h),fare=x.h?tr0*(A+K):tr0*(A+.5*K);
  /* by road without a flight: the cheaper of the train and one's own car, two people paying for its fuel and tolls */
  const tr=(van&&own?kmParis(x)*2*.28*cars:own?Math.min(fare,kmParis(x)*2*.21*cars):fare)+x.ex*(A+.8*K);
- const nu=n*day*.9*(van?.5:1)*long*(p.t==="solo"?.85:Math.min(pHot(p),pBnb(p)*1.05)),re=n*day*.3*(A+.6*K);
+ const sea=xSea(x,mo),nu=n*day*.9*sea*(van?.5:1)*long*(p.t==="solo"?.85:Math.min(pHot(p),pBnb(p)*1.05)),re=n*day*.3*(A+.6*K);
  const go=md==="r"?cars*n*(van?35+95*Math.pow(Math.max(1,n/7),-.2):(own?27:22)+(own?0:C.car*Math.pow(Math.max(1,n/7),-.2)*(L>1?1.2:1))):md==="v"?n*14*(A+.6*K):n*day*(md==="p"?.05:md==="b"?.2:.15)*(A+.5*K),vi=n*day*.1*(A+.5*K);
- const t=tr+nu+re+go+vi;return{n,md,heads:A+K,tr,nu,re,go,vi,t,ok:!!C.ok,lo:nice(t*(C.ok?.85:.8)),hi:nice(t*(C.ok?1.25:1.35)),pp:t/(A+K)}}
+ const t=tr+nu+re+go+vi;return{sea,n,md,heads:A+K,tr,nu,re,go,vi,t,ok:!!C.ok,lo:nice(t*(C.ok?.85:.8)),hi:nice(t*(C.ok?1.25:1.35)),pp:t/(A+K)}}
 const xDur=x=>{const L=XD.filter(d=>x.dur.includes(d[0]));return L.length?L.length===1?L[0][1]:L[0][1]+" à "+L[L.length-1][1].toLowerCase():""};
 const xMode=x=>x.modes.map(m=>XM.find(k=>k[0]===m)[1]).slice(0,2).join(", ").toLowerCase();
 
@@ -57,7 +62,7 @@ const xKeep=()=>({safe:EX.safe,party:EX.party,std:EX.std});
 const xActive=()=>!!(EX.dur||EX.mode||EX.goals.length||+EX.month||+EX.max||EX.nofly||EX.fav);
 const joinEt=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" et "+L[L.length-1];
 function xPhrase(f=EX){const d=XD.find(x=>x[0]===f.dur),m=XM.find(x=>x[0]===f.mode),g=XG.filter(x=>(f.goals||[]).includes(x[0])).map(x=>x[2]);
- return (f.fav?"Nos envies : ":"")+(d?d[2]:"Un voyage")+(m?" "+m[2]:"")+(g.length?", pour "+joinEt(g):"")+(+f.month?", en "+["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][f.month-1]:"")+(+f.max?`, à moins de ${eur(f.max)} par personne`:"")+(f.nofly?", sans avion":"")}
+ return (f.fav?"Nos envies : ":"")+(d?d[2]:"Un voyage")+(m?" "+m[2]:"")+(g.length?", pour "+joinEt(g):"")+(+f.month?", en "+MOIS_X[f.month-1]:"")+(+f.max?`, à moins de ${eur(f.max)} par personne`:"")+(f.nofly?", sans avion":"")}
 const SHELVES=[["Week-end en train",{dur:"W",mode:"t"}],["Un week-end pour souffler",{dur:"W",goals:["R"]}],["Roadtrip d'une semaine",{dur:"S",mode:"r"}],["Une semaine au bord de la mer",{dur:"S",goals:["M"]}],["Une semaine sans avion",{dur:"S",nofly:true}],["À vélo",{mode:"v"}],["Deux semaines pour découvrir une culture",{dur:"2",goals:["C"]}],["Marcher plusieurs jours",{mode:"p",goals:["H"]}],["Trois semaines de nature sauvage",{dur:"3",goals:["N"]}],["Un mois, une seule base",{dur:"M",mode:"f"}],["Deux mois et plus : le grand voyage",{dur:"G"}]];
 
 const xHeart=x=>`<button class="xh${wished(x)?" on":""}" data-xw="${esc(x.id)}" aria-pressed="${wished(x)}" aria-label="Garder dans nos envies : ${esc(x.name)}">${ic("heart")}</button>`;
@@ -87,7 +92,7 @@ function vExplore(){
  ${sample&&!EX.fav?`<div class="xask">${exBusy?`<div class="ideas busy" role="status"><span class="lo"><i></i><i></i><i></i></span>Claude cherche d'autres idées, 20 à 60 secondes…</div>`:`<div><b>Pas encore la bonne ?</b><span>Claude en propose huit autres du même type. Elles rejoignent votre catalogue.</span></div><button class="btn" id="xai"${busy?" disabled":""}>${ic("spark")}Chercher d'autres idées</button>`}</div>`:""}`
  :`<div class="xres"><div><h2>Pour commencer</h2><p class="note">Une sélection différente chaque jour.</p></div><div class="acts"><button class="btn sm" id="xrnd">${ic("spark")}Surprenez-nous</button>${S.wish.length?`<button class="btn sm" id="xfav">${ic("heart")}Nos envies (${S.wish.length})</button>`:""}</div></div>
  ${SHELVES.map(([ti,f],i)=>{const F={...EXDEF,...xKeep(),...f},R=[...A.filter(x=>xMatch(x,F))].sort((a,b)=>xRank(a)-xRank(b));return R.length?`<section class="xs"><div class="xsh"><h3>${esc(ti)}</h3><button class="btn ghost sm" data-sh="${i}" aria-label="Tout voir : ${esc(ti)}">Tout voir (${R.length})</button></div><div class="xrow" tabindex="0" role="region" aria-label="${esc(ti)}">${R.slice(0,8).map(xCard).join("")}</div></section>`:""}).join("")}`}
- <p class="note xnote">Budgets tout compris (trajet, nuits, repas, sur place), estimés avec les prix de fin 2026, au départ de Paris. Prévoyez jusqu'à 25 % de plus en haute saison ou si vous réservez tard, 35 % là où le coût de la vie n'a pas pu être recoupé.${far?` ${far} idée${far>1?"s":""} peu adaptée${far>1?"s":""} ${esc(EX.party.t==="solo"?"en solo":EX.party.t==="amis"?"à un groupe d'amis":EX.party.t==="famille"?"à une famille":"à un couple")} ne s'affiche${far>1?"nt":""} pas.`:""}</p>`;
+ <p class="note xnote">Budgets tout compris (trajet, nuits, repas, sur place), estimés avec les prix de fin 2026, au départ de Paris.${+EX.month?"":" Choisissez un mois pour tenir compte de la saison sur les nuits en Europe."} Prévoyez jusqu'à 25 % de plus en haute saison ou si vous réservez tard, 35 % là où le coût de la vie n'a pas pu être recoupé.${far?` ${far} idée${far>1?"s":""} peu adaptée${far>1?"s":""} ${esc(EX.party.t==="solo"?"en solo":EX.party.t==="amis"?"à un groupe d'amis":EX.party.t==="famille"?"à une famille":"à un couple")} ne s'affiche${far>1?"nt":""} pas.`:""}</p>`;
  for(const e of m.querySelectorAll(".xchips,.xrow")){const p=pos.find(q=>q[0]===xk(e));if(p)e.scrollLeft=p[1]}
  m.querySelectorAll(".xchips [data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,c=b.dataset.c;setEx(k==="goals"?{goals:EX.goals.includes(c)?EX.goals.filter(g=>g!==c):[...EX.goals,c]}:{[k]:EX[k]===c?"":c})});
  m.querySelector(".xmore").ontoggle=e=>{exMore=e.target.open};
@@ -120,7 +125,7 @@ function openIdea(x,rnd){
  ${TENSE.has(x.country)?`<div class="gapb"><p><b>Région sous tension fin 2026.</b> Lisez les conseils officiels avant de réserver, et prenez des billets remboursables ou modifiables.</p></div>`:""}
  ${law?`<div class="gapb"><p>${law===2?"<b>L'homosexualité y est interdite par la loi.</b> À peser avant de partir, et à revérifier : la loi peut changer.":"<b>Légal, mais la discrétion est conseillée</b> en public, surtout hors des grandes villes."}</p></div>`:""}
  <div><span class="lab">Budget estimé, ${esc(pTxt(EX.party))}, ${c.n} nuits, niveau ${esc(XS.find(s=>s[0]===EX.std)[1].toLowerCase())}</span><p class="xbig"><b>${eur(c.lo)} à ${eur(c.hi)}</b>${c.heads>1?` <span>soit environ ${eur(nice(c.pp))} par personne</span>`:""}</p>
- <table class="xcost"><tbody>${[["Trajet",c.tr,x.h?`avion, environ ${String(x.h).replace(".",",")} h depuis Paris`:c.md==="r"?"train ou votre voiture":"train"],["Nuits",c.nu,EX.party.t==="solo"||EX.party.t==="couple"?"une chambre":nS(pRooms(EX.party),"chambre")],["Repas",c.re,"courses et restaurants"],[c.md==="r"?"Voiture":"Se déplacer",c.go,c.md==="r"?(isVan(x)?"location du van et carburant":x.h===0?"carburant, péages, parkings":"location, carburant, parkings")+(pCars(EX.party)>1?`, ${pCars(EX.party)} voitures`:""):c.md==="v"?"location ou entretien des vélos":"transports locaux"],["Visites",c.vi,"et activités"]].map(([l,v,s])=>`<tr><td>${l}<small>${esc(s)}</small></td><td>${eur(nice(v))}</td></tr>`).join("")}</tbody></table>
+ <table class="xcost"><tbody>${[["Trajet",c.tr,x.h?`avion, environ ${String(x.h).replace(".",",")} h depuis Paris`:c.md==="r"?"train ou votre voiture":"train"],["Nuits",c.nu,EX.party.t==="solo"||EX.party.t==="couple"?"une chambre":nS(pRooms(EX.party),"chambre")].map((v,i)=>i===2&&Math.abs(c.sea-1)>.01?`${v}, ${c.sea>1?"+":"−"} ${Math.round(Math.abs(c.sea-1)*100)} % en ${MOIS_X[+EX.month-1]}`:v),["Repas",c.re,"courses et restaurants"],[c.md==="r"?"Voiture":"Se déplacer",c.go,c.md==="r"?(isVan(x)?"location du van et carburant":x.h===0?"carburant, péages, parkings":"location, carburant, parkings")+(pCars(EX.party)>1?`, ${pCars(EX.party)} voitures`:""):c.md==="v"?"location ou entretien des vélos":"transports locaux"],["Visites",c.vi,"et activités"]].map(([l,v,s])=>`<tr><td>${l}<small>${esc(s)}</small></td><td>${eur(nice(v))}</td></tr>`).join("")}</tbody></table>
  ${x.dur.length>1?`<p class="note">Aussi : ${x.dur.filter(d=>XN[d]!==c.n).map(d=>`${XD.find(k=>k[0]===d)[1].toLowerCase()} ≈ ${eur(nice(xCost(x,XN[d]).t))}`).join(" · ")}.</p>`:""}</div>
  ${st.length?`<div><span class="lab">Un itinéraire possible${st.length>1?", en nuits":""}</span><ol class="xst">${st.map(s=>{const k=/^(.*\S)\s+(\d+)$/.exec(s);return k?`<li><span>${esc(k[1])}</span><b>${k[2]}</b></li>`:`<li><span>${esc(s)}</span></li>`}).join("")}</ol>${(k=>!k||k===c.n?"":`<p class="note">${k<c.n?`${c.n-k} nuit${c.n-k>1?"s":""} de plus à placer librement : le budget compte bien ${c.n} nuits.`:`Itinéraire complet en ${k} nuits : pour ${c.n} nuits, gardez-en une partie.`}</p>`)(st.reduce((n,s)=>n+num((/\s(\d+)$/.exec(s)||[])[1]),0))}</div>`:""}
  <div><span class="lab">Les bons mois</span><div class="xyr" role="img" aria-label="${esc(monTxt(x.mon))}">${MON.map((k,i)=>`<i class="${x.mon.includes(i+1)?"on":""}">${k[0].toUpperCase()}</i>`).join("")}</div></div>
@@ -135,16 +140,16 @@ function openIdea(x,rnd){
   dl.querySelector("#xnew").onclick=()=>newTrip(null,tripFrom(x))});
 }
 /* an idea becomes a destination of a trip, with the same estimates, marked as such */
-function ideaDest(x,t){const C=PAYS[x.country]||{d:100,car:50},L=(XS.find(s=>s[0]===EX.std)||XS[1])[2],day=C.d*x.mu*L,car=xMd(x)==="r",fl={},five=v=>Math.max(5,Math.round(v/5)*5);
+function ideaDest(x,t){const C=PAYS[x.country]||{d:100,car:50},L=(XS.find(s=>s[0]===EX.std)||XS[1])[2],day=C.d*x.mu*L,car=xMd(x)==="r",sea=xSea(x,+String(t.start||"").slice(5,7)),fl={},five=v=>Math.max(5,Math.round(v/5)*5);
  for(const c of t.combos){fl[c.id]={};for(const o of t.origins)fl[c.id][o.id]=[(x.tr||trGuess(x.h))+x.ex,1,""]}
  return{id:"x-"+x.id.slice(0,40),idea:x.id,name:x.name,country:x.country,kind:x.kind,lat:x.lat,lng:x.lng,iata:x.iata,route:x.steps?x.steps+" (en nuits)":"",warn:xLaw(x)===2?"L'homosexualité y est interdite par la loi.":"",notes:x.line,sc:{},
-  fl,car5:car?five(5*(isVan(x)?95:C.car)):0,hot:five(day*.9),bnb:five(day*.85),men:five(day*.25),camp:five(day*.3),resto:five(day*.38),est:{fl:true,car:true,lod:true,idea:1},flAt:today(),votes:{},tag:1,created:Date.now()}}
+  fl,car5:car?five(5*(isVan(x)?95:C.car)):0,hot:five(day*.9*sea),bnb:five(day*.85*sea),men:five(day*.25),camp:five(day*.3),resto:five(day*.38),est:{fl:true,car:true,lod:true,idea:1},flAt:today(),votes:{},tag:1,created:Date.now()}}
 async function addIdea(t,x){const d=ideaDest(x,t);if(await put(`trips/${t.id}/dests/${d.id}`,d)===false)return;closeDlg();go("rever");toast(x.name+" ajoutée, avec un budget estimé.",4500)}
 /* dates: the next good month, far enough ahead, starting on a Saturday */
 function tripFrom(x){const D=XD.find(d=>d[0]===(x.dur.includes(EX.dur)?EX.dur:x.dur[0]))||XD[1],n=D[3],min=addD(today(),n<=4?21:n<=9?45:75);let s=min;
  for(let i=0;i<13;i++){const d=pd(min);d.setDate(1);d.setMonth(d.getMonth()+i);if((x.mon.length&&!x.mon.includes(d.getMonth()+1))||(+EX.month&&x.mon.includes(+EX.month)&&d.getMonth()+1!==+EX.month))continue;const a=iso(d)<min?min:iso(d);s=a;break}
  while(pd(s).getDay()!==6)s=addD(s,1);
- return{name:x.name,start:s,end:addD(s,n),party:EX.party,cap:(c=>Math.min(20000,Math.max(300,Math.ceil((c.t*1.1-c.re*.5)/50)*50)))(xCost(x,n)),notes:x.line,idea:x.id,research:false,moods:[]}}
+ return{name:x.name,start:s,end:addD(s,n),party:EX.party,cap:(c=>Math.min(20000,Math.max(300,Math.ceil((c.t*1.1-c.re*.5)/50)*50)))(xCost(x,n,EX.party,EX.std,+s.slice(5,7))),notes:x.line,idea:x.id,research:false,moods:[]}}
 
 async function xClaude(){
  if(exBusy||!sample)return;exBusy=true;render();const have=xAll(),near=have.filter(x=>xMatch(x,{...EX,month:0,max:0,safe:false})).map(x=>x.name).slice(0,70);

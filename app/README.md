@@ -49,6 +49,7 @@ Demandez-le à Claude dans la conversation du carnet : il met à jour le contenu
 - Les voyageurs (`party` : solo, couple, amis, famille) passent tous par `normParty` et les fonctions `pXxx` de `0-core.js` : chambres, voitures, repas, places de vol. Le couple vaut toujours 1.
 - Explorer estime un budget tout compris (`xCost`) ; un voyage ne compte que ce qui dépasse les dépenses habituelles. Les deux totaux ne se comparent pas directement.
 - Carburant et péages d'un voyage : toujours affichés (`fuel`, € par jour de voiture), comptés dans le total seulement si `fuelIn` est coché dans Réglages.
+- Saison : `SEA` dans `6-explorer.js` ajuste les nuits en Europe selon le mois choisi (extrêmes Kayak, mois intermédiaires interpolés).
 - Prix d'Explorer révisés le 22 décembre 2026. À revoir au moins deux fois par an : `atlas.txt` (vols), `pays.txt` (vie sur place, voitures).
 - Hors voyages, deux collections : `wish` (les envies gardées) et `atlas` (les idées ajoutées par Claude).
 - `evalAll` calcule budget et match une seule fois pour tous les écrans. Un prix laissé vide est inconnu, pas gratuit : la fiche n'est pas classée.

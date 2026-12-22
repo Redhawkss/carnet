@@ -1,86 +1,86 @@
 # pays | coût par jour et par personne, en euros (chambre double partagée, repas, transports locaux, visites, niveau moyen) | voiture de location par jour | 1 = coût recoupé avec une source de fin 2026, 0 = moyenne plus ancienne actualisée
-# Révisé le 22 décembre 2026. Coûts recoupés : moyenne de Partir / Ouest-France, Digital Backpacker (octobre), Advised Traveler (octobre), TripToGo (27 novembre), relevés Budget Your Trip (octobre-novembre), Où et Quand.
-# Coûts actualisés : + 3,5 % en Europe et au Maghreb (inflation des services de la zone euro), + 5 % ailleurs (inflation et baisse de l'euro face au dollar).
+# Révisé le 22 décembre 2026. Médiane de quatre sources d'automne 2026 (Advised Traveler, Digital Backpacker, Budget Your Trip, TripToGo) et de l'ancienne moyenne ; dollars convertis à 1,071 (Banque de France, 17 décembre).
+# Pays marqués 0 : aucune source récente, ancienne moyenne actualisée de 3,5 à 10 %.
 # Voitures : Carigami, été 2026, pour la France, l'Italie, l'Espagne, le Portugal, la Grèce, la Croatie et les États-Unis ; ailleurs, ordre de grandeur non recoupé.
-France|145|46|1
-Belgique|140|40|0
-Pays-Bas|163|45|1
-Allemagne|135|40|1
-Suisse|241|58|1
+France|152|46|1
+Belgique|140|40|1
+Pays-Bas|168|45|1
+Allemagne|140|40|1
+Suisse|250|58|1
 Autriche|145|45|1
-Royaume-Uni|165|45|1
-Irlande|163|45|1
+Royaume-Uni|181|45|1
+Irlande|171|45|1
 Danemark|191|54|1
-Suède|166|50|0
+Suède|167|50|1
 Norvège|211|63|1
-Finlande|160|50|0
-Islande|222|76|1
+Finlande|159|50|1
+Islande|230|76|1
 Îles Féroé|207|72|0
-Estonie|99|28|1
-Lettonie|92|28|1
-Lituanie|90|28|1
+Estonie|100|28|1
+Lettonie|94|28|1
+Lituanie|92|28|1
 Pologne|80|28|1
-Tchéquie|94|28|1
-Hongrie|87|28|1
-Slovénie|107|28|1
-Croatie|125|34|1
-Monténégro|88|28|0
+Tchéquie|98|28|1
+Hongrie|93|28|1
+Slovénie|104|28|1
+Croatie|126|34|1
+Monténégro|93|28|1
 Bosnie-Herzégovine|78|28|0
-Albanie|72|28|0
-Macédoine du Nord|61|28|1
-Grèce|110|30|1
+Albanie|72|28|1
+Macédoine du Nord|60|28|1
+Grèce|121|30|1
 Bulgarie|74|24|1
 Roumanie|72|24|1
-Turquie|88|27|0
-Géorgie|72|45|0
+Turquie|89|27|1
+Géorgie|72|45|1
 Arménie|64|42|0
-Malte|119|27|0
+Malte|123|27|1
 Chypre|106|24|0
-Italie|140|38|1
+Italie|147|38|1
 Espagne|128|30|1
-Portugal|107|26|1
-Maroc|72|24|0
-Tunisie|62|27|0
-Égypte|71|45|0
-Jordanie|118|42|0
-Oman|124|50|0
-Sénégal|74|55|0
+Portugal|117|26|1
+Maroc|75|24|1
+Tunisie|64|27|1
+Égypte|73|45|1
+Jordanie|122|42|1
+Oman|130|50|1
+Sénégal|74|55|1
 Cap-Vert|105|55|0
 Afrique du Sud|108|38|1
-Namibie|134|85|0
+Namibie|135|85|1
 Botswana|126|110|0
-Kenya|131|90|0
-Tanzanie|131|110|0
-Maurice|118|40|0
-Japon|145|55|1
-Corée du Sud|114|50|0
+Kenya|152|90|1
+Tanzanie|131|110|1
+Maurice|127|40|1
+Japon|138|55|1
+Corée du Sud|117|50|1
 Taïwan|92|50|0
-Vietnam|52|45|1
-Laos|52|45|0
-Cambodge|57|45|0
-Thaïlande|65|38|1
-Indonésie|65|40|0
-Malaisie|60|38|0
-Philippines|61|45|0
-Inde|50|42|0
-Sri Lanka|65|45|0
-Népal|48|60|0
+Vietnam|57|45|1
+Laos|52|45|1
+Cambodge|57|45|1
+Thaïlande|66|38|1
+Indonésie|65|40|1
+Malaisie|61|38|1
+Philippines|63|45|1
+Inde|51|42|1
+Sri Lanka|65|45|1
+Népal|51|60|1
 Ouzbékistan|76|50|0
 Kirghizistan|65|65|0
 Mongolie|63|90|0
-Australie|168|65|0
-Nouvelle-Zélande|171|70|0
-Canada|168|65|1
-États-Unis|173|50|0
-Mexique|100|45|1
-Guatemala|76|50|0
-Costa Rica|126|60|1
+Australie|172|65|1
+Nouvelle-Zélande|179|70|1
+Canada|178|65|1
+États-Unis|205|50|1
+Mexique|104|45|1
+Guatemala|76|50|1
+Costa Rica|140|60|1
 Panama|100|50|0
-Colombie|84|50|0
-Pérou|80|55|1
-Bolivie|61|70|0
+Colombie|84|50|1
+Pérou|84|55|1
+Bolivie|56|70|1
 Équateur|70|55|1
 Chili|115|55|1
-Argentine|100|55|0
+Argentine|98|55|1
 Uruguay|118|50|0
-Brésil|95|45|1
+Brésil|93|45|1

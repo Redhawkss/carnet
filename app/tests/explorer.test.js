@@ -46,6 +46,7 @@ await t("Budget et voyageurs",async()=>{
  const sh=(a,b,f)=>Object.keys(a.o).filter(k=>b.o[k]).every(k=>f(a.o[k],b.o[k]));
  ok(sh(S,C,(a,b)=>a<b&&a*2>b),"solo : moins cher qu'à deux, mais plus cher par personne");ok(sh(C,F,(a,b)=>a<b),"une famille de quatre coûte plus qu'un couple");ok(sh(D,G,(a,b)=>a<=b),"deux célibataires de plus coûtent au moins autant qu'un second couple");
  const L=await get({t:"couple"},{std:"1"}),H=await get({t:"couple"},{std:"3"});ok(sh(L,C,(a,b)=>a<b)&&sh(C,H,(a,b)=>a<b),"petit budget < équilibré < confort");
+ const Ja=await get({t:"couple"},{month:7}),Jv=await get({t:"couple"},{month:11}),k=Object.keys(Ja.o).filter(n=>/^(Sicile en train|Crète de l'Ouest|Barcelone|Andalousie en train|Pouilles)$/.test(n)||C.o[n]);ok(k.some(n=>Ja.o[n]>C.o[n])&&Object.keys(Jv.o).some(n=>Jv.o[n]<C.o[n]),"plus cher en juillet, moins cher en novembre");
  const M=await get({t:"couple"},{max:800});ok(Object.keys(M.o).length>0&&Object.values(M.o).every(v=>v<=1610),"budget maximum par personne respecté");
  ok(Object.keys(F.o).every(k=>R.find(r=>r[0]===k)[15].includes("f")),"en famille, seules les idées adaptées");
  const A=F.A;A.$(".xc [data-xo]").click();const rows=A.$$("#dlg .xcost tr td:last-child").map(e=>+e.textContent.replace(/\D/g,""));ok(rows.length===5&&/2 adultes et 2 enfants/.test(A.$("#dlg").textContent)&&/par personne/.test(A.$("#dlg").textContent),"la fiche détaille cinq postes et rappelle qui part");
@@ -55,7 +56,7 @@ await t("Prix revus en décembre 2026",async()=>{
  const P=fs.readFileSync(path.join(__dirname,"../src/pays.txt"),"utf8").split("\n").filter(l=>l&&l[0]!=="#").map(l=>l.split("|"));
  ok(P.every(p=>p.length===4&&+p[1]>=40&&+p[1]<=260&&+p[2]>=20&&+p[2]<=120&&/^[01]$/.test(p[3])),"chaque pays dit si son coût a été recoupé");
  const m=a=>a.reduce((s,x)=>s+x,0)/a.length,co=m(R.filter(r=>+r[10]>0&&+r[10]<=5).map(r=>+r[13])),lo=m(R.filter(r=>+r[10]>5).map(r=>+r[13]));ok(co>=220&&lo>=850,`vols en moyenne : ${Math.round(co)} € et ${Math.round(lo)} €`);
- const A=open({hash:"explorer",storage:{"carnet.ex":JSON.stringify({dur:"S",safe:false})}});await A.sleep(300);while(A.$("#xmo"))A.$("#xmo").click();const J=[...A.$$(".xc")].find(c=>c.querySelector("small").textContent==="Jordanie");J.querySelector("[data-xo]").click();ok(/Région sous tension/.test(A.$("#dlg").textContent)&&/non recoupé/.test(A.$("#dlg").textContent),"une région sous tension et un coût non recoupé sont signalés");
+ const A=open({hash:"explorer",storage:{"carnet.ex":JSON.stringify({dur:"S",safe:false})}});await A.sleep(300);while(A.$("#xmo"))A.$("#xmo").click();const J=[...A.$$(".xc")].find(c=>c.querySelector("small").textContent==="Jordanie");J.querySelector("[data-xo]").click();ok(/Région sous tension/.test(A.$("#dlg").textContent),"une région sous tension est signalée");A.$("#dlg [data-close]").click();[...A.$$(".xc")].find(c=>/Bosnie/.test(c.querySelector("small").textContent)).querySelector("[data-xo]").click();ok(/non recoupé/.test(A.$("#dlg").textContent),"un coût de la vie non recoupé aussi");
 });
 await t("Carburant d'un voyage",async()=>{
  const tot=A=>+(/([\d\s\u202f]+)€/.exec(A.text(A.$(".kpis .kpi b")))[1].replace(/\D/g,"")),a=open({hash:"preparer"});await a.sleep(300);const F={...a.store.get("trips/demo").settings,fuelIn:true,fuel:30},b=open({hash:"preparer",trip:{settings:F}});await b.sleep(300);

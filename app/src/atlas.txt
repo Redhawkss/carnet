@@ -7,51 +7,51 @@
 # trajet : aller-retour par adulte en euros, avion depuis Paris ou train
 # supplément : par personne, vols intérieurs, passes de train, sites chers
 # pour qui : s solo, c couple, a amis, f famille. Une idée absente d'une catégorie y est peu adaptée, pas interdite.
-Belle-Île-en-Mer|France|ile|47.33,-3.19||W,S|v,p,b,f|R,M,N|4-6,9-10|1.05|0|Des criques vertes, des aiguilles de granit et presque pas de voitures hors saison.|Le Palais 1 · Sauzon 2|130|0|s,c,a,f
-Île de Ré à vélo|France|ile|46.20,-1.43||W,S|v,f|R,M,K|4-6,9-10|1.15|0|Des villages blancs reliés par des pistes plates, entre marais salants et vignes.|Saint-Martin 2 · Ars 1|90|0|s,c,a,f
-Golfe du Morbihan|France|cote|47.58,-2.85||W,S|v,b,f|R,M,N|4-10|1|0|Une petite mer intérieure semée d'îles, à parcourir à pied, à vélo et en navette.|Vannes 1 · Île-aux-Moines 1 · Arzon 1|90|0|s,c,a,f
-Presqu'île de Crozon|France|cote|48.23,-4.55||W,S|p,r|N,M,R|5-9|.8|0|Falaises, landes et eaux turquoise : le sentier côtier le plus spectaculaire de Bretagne.|Camaret 2 · Morgat 2|120|0|s,c,a,f
-Ouessant et Molène|France|ile|48.46,-5.09||W|b,p,v|R,N,M|5-9|1|0|Le bout du monde en deux heures de bateau : phares, vent et moutons.|Ouessant 2|130|0|s,c,a
-Saint-Malo et la Côte d'Émeraude|France|cote|48.65,-2.02||W|t,f|M,V,G|4-10|1|0|Remparts, grandes marées et cap Fréhel, sans prendre la voiture.|Saint-Malo 2|100|0|s,c,a,f
-Pays basque|France|cote|43.39,-1.66||W,S|t,r,f|M,G,H|4-10|1|0|La mer le matin, la montagne l'après-midi, et une vraie culture de la table.|Biarritz 2 · Saint-Jean-de-Luz 2 · Espelette 1|110|0|s,c,a,f
-Périgord noir|France|campagne|44.89,1.22||W,S|r,v|K,V,G|4-6,9-10|.9|0|Châteaux, grottes et villages de pierre blonde le long de la Dordogne.|Sarlat 2 · La Roque-Gageac 2 · Montignac 1|100|0|s,c,a,f
-Vallée du Lot|France|campagne|44.45,1.44||W,S|r,v,p|K,R,G|4-6,9-10|.85|0|Saint-Cirq-Lapopie, les causses et les vins de Cahors, loin de la foule.|Cahors 1 · Saint-Cirq 2 · Figeac 1|110|0|s,c,a,f
-Marais poitevin|France|campagne|46.32,-0.59||W|v,f|R,K,N|4-10|.8|0|Des canaux verts à parcourir en barque et à vélo, en silence.|Coulon 2|70|0|s,c,a,f
-Bassin d'Arcachon|France|cote|44.65,-1.17||W|t,v,f|M,R,G|4-6,9-10|1.1|0|Pins, dune, cabanes à huîtres : la coupure facile depuis Bordeaux.|Cap-Ferret 2|80|0|s,c,a,f
-Cévennes à pied|France|montagne|44.25,3.60||S,2|p|H,N,R|5-6,9-10|.6|0|Le chemin de Stevenson, de crête en village, avec un gîte chaque soir.|Le Puy 1 · Pradelles 2 · Le Pont-de-Montvert 1 · Florac 1 · Saint-Jean-du-Gard 1|140|0|s,c,a,f
-Auvergne, les volcans|France|volcan|45.77,2.96||W,S|r,p|H,N,K|5-10|.8|0|Une chaîne de volcans verts, des lacs ronds et des burons où l'on dîne tôt.|Orcival 2 · Mont-Dore 2 · Salers 2|110|0|s,c,a,f
-Pyrénées ariégeoises|France|montagne|42.72,1.40||S|r,p|H,N,R|6-10|.75|0|Des vallées sauvages et des refuges, bien plus calmes que les Alpes.|Aulus 2 · Seix 2 · Ax 2|120|0|s,c,a,f
-Vercors et Drôme|France|montagne|44.90,5.45||W,S|r,p,v|H,K,R|5-10|.85|0|Falaises au nord, lavande au sud, et de petites routes entre les deux.|Villard 2 · Die 2 · Dieulefit 2|140|0|s,c,a,f
-Annecy et les Aravis|France|lac|45.90,6.13||W,S|t,f,v|H,R,U|5-10|1|0|Un lac limpide, un tour à vélo et des alpages à une heure.|Annecy 3|140|0|s,c,a,f
-Lyon gourmand|France|ville|45.76,4.84||W|t,f|U,G,V|1-12|1|0|Bouchons, traboules et deux fleuves : le week-end qui se passe à table.|Lyon 2|110|0|s,c,a
-Marseille et les Calanques|France|cote|43.30,5.37|MRS|W,S|t,f,p|M,U,N|4-6,9-10|1|0|Une grande ville populaire avec un parc national au bout du bus.|Marseille 3|130|0|s,c,a,f
-Arles et la Camargue|France|campagne|43.68,4.63||W,S|t,v,r|V,N,K|4-6,9-10|1|0|Arènes romaines, photographie, flamants roses et longues plages vides.|Arles 2 · Saintes-Maries 1|130|0|s,c,a,f
+Belle-Île-en-Mer|France|ile|47.33,-3.19||W,S|v,p,b,f|R,M,N|4-6,9-10|1.05|0|Des criques vertes, des aiguilles de granit et presque pas de voitures hors saison.|Le Palais 1 · Sauzon 2|145|0|s,c,a,f
+Île de Ré à vélo|France|ile|46.20,-1.43||W,S|v,f|R,M,K|4-6,9-10|1.15|0|Des villages blancs reliés par des pistes plates, entre marais salants et vignes.|Saint-Martin 2 · Ars 1|110|0|s,c,a,f
+Golfe du Morbihan|France|cote|47.58,-2.85||W,S|v,b,f|R,M,N|4-10|1|0|Une petite mer intérieure semée d'îles, à parcourir à pied, à vélo et en navette.|Vannes 1 · Île-aux-Moines 1 · Arzon 1|110|0|s,c,a,f
+Presqu'île de Crozon|France|cote|48.23,-4.55||W,S|p,r|N,M,R|5-9|.8|0|Falaises, landes et eaux turquoise : le sentier côtier le plus spectaculaire de Bretagne.|Camaret 2 · Morgat 2|135|0|s,c,a,f
+Ouessant et Molène|France|ile|48.46,-5.09||W|b,p,v|R,N,M|5-9|1|0|Le bout du monde en deux heures de bateau : phares, vent et moutons.|Ouessant 2|145|0|s,c,a
+Saint-Malo et la Côte d'Émeraude|France|cote|48.65,-2.02||W|t,f|M,V,G|4-10|1|0|Remparts, grandes marées et cap Fréhel, sans prendre la voiture.|Saint-Malo 2|110|0|s,c,a,f
+Pays basque|France|cote|43.39,-1.66||W,S|t,r,f|M,G,H|4-10|1|0|La mer le matin, la montagne l'après-midi, et une vraie culture de la table.|Biarritz 2 · Saint-Jean-de-Luz 2 · Espelette 1|175|0|s,c,a,f
+Périgord noir|France|campagne|44.89,1.22||W,S|r,v|K,V,G|4-6,9-10|.9|0|Châteaux, grottes et villages de pierre blonde le long de la Dordogne.|Sarlat 2 · La Roque-Gageac 2 · Montignac 1|120|0|s,c,a,f
+Vallée du Lot|France|campagne|44.45,1.44||W,S|r,v,p|K,R,G|4-6,9-10|.85|0|Saint-Cirq-Lapopie, les causses et les vins de Cahors, loin de la foule.|Cahors 1 · Saint-Cirq 2 · Figeac 1|130|0|s,c,a,f
+Marais poitevin|France|campagne|46.32,-0.59||W|v,f|R,K,N|4-10|.8|0|Des canaux verts à parcourir en barque et à vélo, en silence.|Coulon 2|95|0|s,c,a,f
+Bassin d'Arcachon|France|cote|44.65,-1.17||W|t,v,f|M,R,G|4-6,9-10|1.1|0|Pins, dune, cabanes à huîtres : la coupure facile depuis Bordeaux.|Cap-Ferret 2|140|0|s,c,a,f
+Cévennes à pied|France|montagne|44.25,3.60||S,2|p|H,N,R|5-6,9-10|.6|0|Le chemin de Stevenson, de crête en village, avec un gîte chaque soir.|Le Puy 1 · Pradelles 2 · Le Pont-de-Montvert 1 · Florac 1 · Saint-Jean-du-Gard 1|155|0|s,c,a,f
+Auvergne, les volcans|France|volcan|45.77,2.96||W,S|r,p|H,N,K|5-10|.8|0|Une chaîne de volcans verts, des lacs ronds et des burons où l'on dîne tôt.|Orcival 2 · Mont-Dore 2 · Salers 2|120|0|s,c,a,f
+Pyrénées ariégeoises|France|montagne|42.72,1.40||S|r,p|H,N,R|6-10|.75|0|Des vallées sauvages et des refuges, bien plus calmes que les Alpes.|Aulus 2 · Seix 2 · Ax 2|175|0|s,c,a,f
+Vercors et Drôme|France|montagne|44.90,5.45||W,S|r,p,v|H,K,R|5-10|.85|0|Falaises au nord, lavande au sud, et de petites routes entre les deux.|Villard 2 · Die 2 · Dieulefit 2|155|0|s,c,a,f
+Annecy et les Aravis|France|lac|45.90,6.13||W,S|t,f,v|H,R,U|5-10|1|0|Un lac limpide, un tour à vélo et des alpages à une heure.|Annecy 3|155|0|s,c,a,f
+Lyon gourmand|France|ville|45.76,4.84||W|t,f|U,G,V|1-12|1|0|Bouchons, traboules et deux fleuves : le week-end qui se passe à table.|Lyon 2|120|0|s,c,a
+Marseille et les Calanques|France|cote|43.30,5.37|MRS|W,S|t,f,p|M,U,N|4-6,9-10|1|0|Une grande ville populaire avec un parc national au bout du bus.|Marseille 3|170|0|s,c,a,f
+Arles et la Camargue|France|campagne|43.68,4.63||W,S|t,v,r|V,N,K|4-6,9-10|1|0|Arènes romaines, photographie, flamants roses et longues plages vides.|Arles 2 · Saintes-Maries 1|155|0|s,c,a,f
 Corse du Sud|France|ile|41.60,9.10|FSC|S,2|r,p,b|M,H,N|5-6,9-10|1|2|Bonifacio, les aiguilles de Bavella et des plages dignes des tropiques.|Bonifacio 2 · Zonza 2 · Porto-Vecchio 2|275|0|s,c,a,f
 Cap Corse et Balagne|France|ile|42.75,9.40|BIA|S,2|r|M,H,K|5-6,9-10|1|2|La Corse des villages perchés et des marines minuscules.|Bastia 1 · Centuri 2 · Calvi 2 · Corte 2|240|0|s,c,a,f
-Alsace en hiver|France|ville|48.08,7.36||W|t,f|V,G,U|11-12|1|0|Marchés de Noël, winstubs et colombages, tout en train régional.|Colmar 2 · Strasbourg 1|130|0|s,c,a,f
-La Loire à vélo|France|campagne|47.40,0.70||S,2|v,t|V,K,G|4-10|.85|0|Des châteaux tous les vingt kilomètres et des caves au frais.|Blois 1 · Amboise 1 · Tours 1 · Chinon 1 · Saumur 2|80|0|s,c,a,f
-Vélodyssée, l'Atlantique|France|cote|46.50,-1.78||S,2,3|v|M,N,R|5-9|.55|0|La plus belle véloroute de la côte, de la Bretagne aux Landes, avec la tente.|Pornic 1 · Noirmoutier 1 · La Rochelle 2 · Royan 1 · Lacanau 1|90|0|s,c,a,f
-Canal du Midi|France|campagne|43.40,2.35||S|v,b|K,R,V|4-6,9-10|.85|0|Des platanes, des écluses et Carcassonne au milieu.|Toulouse 1 · Castelnaudary 1 · Carcassonne 2 · Béziers 1|110|0|s,c,a,f
-Chemin du Puy|France|campagne|44.60,2.90||S,2,3,M|p|R,K,V|4-6,9-10|.5|0|Marcher de l'Aubrac à Conques : le rythme lent par excellence.|Le Puy 1 · Aubrac 1 · Espalion 1 · Conques 1 · Figeac 1|120|0|s,c,a,f
-Îles d'Hyères|France|ile|43.00,6.20||W,S|b,v,p|M,R,N|4-6,9-10|1.3|0|Porquerolles et Port-Cros, l'eau des Caraïbes sans l'avion.|Porquerolles 2 · Port-Cros 1|150|0|s,c,a,f
-Jura et ses cascades|France|lac|46.70,5.80||W,S|r,p|N,K,G|5-10|.85|0|Lacs, reculées et comté, dans un pays resté tranquille.|Arbois 2 · Clairvaux 2|130|0|s,c,a,f
-Bruxelles et Gand|Belgique|ville|50.85,4.35||W|t|U,G,V|1-12|1|0|Bande dessinée, Art nouveau et bières, à une poignée d'heures de train.|Bruxelles 1 · Gand 1|120|0|s,c,a,f
-Bruges et la mer du Nord|Belgique|ville|51.21,3.22||W|t,v|V,R,U|3-12|1|0|Canaux le matin, digue et dunes l'après-midi.|Bruges 2|120|0|s,c,a,f
-Amsterdam et les polders|Pays-Bas|ville|52.37,4.90|AMS|W|t,v|U,V,K|4-10|1.2|0|Des musées immenses, puis la campagne à plat dès qu'on quitte la ville.|Amsterdam 2 · Haarlem 1|170|0|s,c,a,f
-Îles de la Frise|Pays-Bas|ile|53.40,5.80||S|v,b|M,N,R|5-9|1|0|Dunes, phoques et pistes cyclables au bout des Pays-Bas.|Texel 2 · Vlieland 2 · Terschelling 2|190|0|s,c,a,f
-Cologne et la vallée du Rhin|Allemagne|campagne|50.36,7.60||W,S|t,v,b|V,K,G|4-10|1|0|Des châteaux en ruine et des vignobles raides, vus du train.|Cologne 1 · Coblence 1 · Bacharach 2|150|0|s,c,a,f
+Alsace en hiver|France|ville|48.08,7.36||W|t,f|V,G,U|11-12|1|0|Marchés de Noël, winstubs et colombages, tout en train régional.|Colmar 2 · Strasbourg 1|145|0|s,c,a,f
+La Loire à vélo|France|campagne|47.40,0.70||S,2|v,t|V,K,G|4-10|.85|0|Des châteaux tous les vingt kilomètres et des caves au frais.|Blois 1 · Amboise 1 · Tours 1 · Chinon 1 · Saumur 2|90|0|s,c,a,f
+Vélodyssée, l'Atlantique|France|cote|46.50,-1.78||S,2,3|v|M,N,R|5-9|.55|0|La plus belle véloroute de la côte, de la Bretagne aux Landes, avec la tente.|Pornic 1 · Noirmoutier 1 · La Rochelle 2 · Royan 1 · Lacanau 1|105|0|s,c,a,f
+Canal du Midi|France|campagne|43.40,2.35||S|v,b|K,R,V|4-6,9-10|.85|0|Des platanes, des écluses et Carcassonne au milieu.|Toulouse 1 · Castelnaudary 1 · Carcassonne 2 · Béziers 1|155|0|s,c,a,f
+Chemin du Puy|France|campagne|44.60,2.90||S,2,3,M|p|R,K,V|4-6,9-10|.5|0|Marcher de l'Aubrac à Conques : le rythme lent par excellence.|Le Puy 1 · Aubrac 1 · Espalion 1 · Conques 1 · Figeac 1|130|0|s,c,a,f
+Îles d'Hyères|France|ile|43.00,6.20||W,S|b,v,p|M,R,N|4-6,9-10|1.3|0|Porquerolles et Port-Cros, l'eau des Caraïbes sans l'avion.|Porquerolles 2 · Port-Cros 1|180|0|s,c,a,f
+Jura et ses cascades|France|lac|46.70,5.80||W,S|r,p|N,K,G|5-10|.85|0|Lacs, reculées et comté, dans un pays resté tranquille.|Arbois 2 · Clairvaux 2|145|0|s,c,a,f
+Bruxelles et Gand|Belgique|ville|50.85,4.35||W|t|U,G,V|1-12|1|0|Bande dessinée, Art nouveau et bières, à une poignée d'heures de train.|Bruxelles 1 · Gand 1|135|0|s,c,a,f
+Bruges et la mer du Nord|Belgique|ville|51.21,3.22||W|t,v|V,R,U|3-12|1|0|Canaux le matin, digue et dunes l'après-midi.|Bruges 2|135|0|s,c,a,f
+Amsterdam et les polders|Pays-Bas|ville|52.37,4.90|AMS|W|t,v|U,V,K|4-10|1.2|0|Des musées immenses, puis la campagne à plat dès qu'on quitte la ville.|Amsterdam 2 · Haarlem 1|200|0|s,c,a,f
+Îles de la Frise|Pays-Bas|ile|53.40,5.80||S|v,b|M,N,R|5-9|1|0|Dunes, phoques et pistes cyclables au bout des Pays-Bas.|Texel 2 · Vlieland 2 · Terschelling 2|215|0|s,c,a,f
+Cologne et la vallée du Rhin|Allemagne|campagne|50.36,7.60||W,S|t,v,b|V,K,G|4-10|1|0|Des châteaux en ruine et des vignobles raides, vus du train.|Cologne 1 · Coblence 1 · Bacharach 2|170|0|s,c,a,f
 Berlin|Allemagne|ville|52.52,13.40|BER|W,S|t,f|U,C,V|4-10|1|2|Histoire à ciel ouvert, lacs, musées et nuits libres.|Berlin 4|165|0|s,c,a
 Hambourg|Allemagne|ville|53.55,9.99|HAM|W|t,f|U,G,V|4-10|1|2|Un port géant, des entrepôts de brique et une scène musicale tenace.|Hambourg 3|205|0|s,c,a,f
-Forêt-Noire|Allemagne|foret|48.00,8.10||W,S|r,p,t|N,R,H|5-10|1|0|Sapins, bains thermaux et sentiers balisés au cordeau.|Fribourg 1 · Titisee 2 · Baden-Baden 1|160|0|s,c,a,f
+Forêt-Noire|Allemagne|foret|48.00,8.10||W,S|r,p,t|N,R,H|5-10|1|0|Sapins, bains thermaux et sentiers balisés au cordeau.|Fribourg 1 · Titisee 2 · Baden-Baden 1|180|0|s,c,a,f
 Bavière et ses lacs|Allemagne|lac|47.60,11.10|MUC|S|t,r,v|H,V,R|5-10|1|2|Munich, puis des lacs clairs et des châteaux de conte.|Munich 2 · Füssen 2 · Berchtesgaden 2|215|0|s,c,a,f
-Suisse en trains panoramiques|Suisse|montagne|46.60,8.60|GVA|W,S|t|H,N,V|6-10|.9|0|Le trajet est le voyage : cols, viaducs et glaciers depuis la vitre.|Montreux 1 · Zermatt 2 · Coire 1 · Saint-Moritz 1|160|250|s,c,a,f
-Tessin|Suisse|lac|46.17,8.80||W,S|t,p|R,H,G|4-10|1|0|La Suisse à l'accent italien : lacs, palmiers et vallées de pierre.|Locarno 2 · Lugano 2|220|0|s,c,a,f
+Suisse en trains panoramiques|Suisse|montagne|46.60,8.60|GVA|W,S|t|H,N,V|6-10|.9|0|Le trajet est le voyage : cols, viaducs et glaciers depuis la vitre.|Montreux 1 · Zermatt 2 · Coire 1 · Saint-Moritz 1|180|250|s,c,a,f
+Tessin|Suisse|lac|46.17,8.80||W,S|t,p|R,H,G|4-10|1|0|La Suisse à l'accent italien : lacs, palmiers et vallées de pierre.|Locarno 2 · Lugano 2|245|0|s,c,a,f
 Vienne et le Danube|Autriche|ville|48.21,16.37|VIE|W,S|t,v|U,V,G|3-12|1|2|Cafés, musées et vignobles de la Wachau à une heure de train.|Vienne 3 · Krems 1|195|0|s,c,a,f
 Salzbourg et les lacs|Autriche|lac|47.72,13.40|SZG|S|t,r|H,R,V|5-10|1|2|Baroque et baignades en eau douce au pied des montagnes.|Salzbourg 2 · Hallstatt 1 · Wolfgangsee 2|265|0|s,c,a,f
 Tyrol, de refuge en refuge|Autriche|montagne|47.10,11.30|INN|S|p|H,N,R|7-9|.75|2|Une boucle à pied au-dessus des vallées, avec un lit et une soupe chaque soir.|Neustift 1 · refuges 5|315|0|s,c,a
-Londres|Royaume-Uni|ville|51.51,-0.13|LHR|W|t,f|U,V,G|1-12|1.35|0|Musées gratuits, marchés et théâtre, au bout du tunnel.|Londres 2|160|0|s,c,a,f
+Londres|Royaume-Uni|ville|51.51,-0.13|LHR|W|t,f|U,V,G|1-12|1.35|0|Musées gratuits, marchés et théâtre, au bout du tunnel.|Londres 2|185|0|s,c,a,f
 Cornouailles|Royaume-Uni|cote|50.20,-5.40|NQY|S,2|r,p,t|M,R,N|5-9|1|2|Ports de pêche, falaises et plages de surf, avec des jardins presque tropicaux.|St Ives 2 · Penzance 2 · Fowey 2|315|0|s,c,a,f
-Cotswolds et Oxford|Royaume-Uni|campagne|51.80,-1.70||W,S|r,p,t|K,V,R|4-10|1|0|Des villages couleur miel et des sentiers de pub en pub.|Oxford 1 · Chipping Campden 2|190|0|s,c,a,f
+Cotswolds et Oxford|Royaume-Uni|campagne|51.80,-1.70||W,S|r,p,t|K,V,R|4-10|1|0|Des villages couleur miel et des sentiers de pub en pub.|Oxford 1 · Chipping Campden 2|215|0|s,c,a,f
 Édimbourg et les Highlands|Royaume-Uni|nord|56.80,-4.90|EDI|S,2|r,t|N,H,C|5-9|1|2|Une capitale littéraire, puis des vallées vides et des lochs.|Édimbourg 2 · Glencoe 2 · Skye 3|165|0|s,c,a,f
 Îles Hébrides|Royaume-Uni|ile|57.90,-6.90|GLA|2|r,b,v|N,M,R|5-9|1|2|Des plages blanches immenses, des pierres levées et personne.|Barra 2 · Uist 3 · Harris 3 · Lewis 2|180|60|s,c,a,f
 Pays de Galles|Royaume-Uni|cote|52.10,-4.50|CWL|S|r,p|N,M,H|5-9|1|2|Un sentier côtier entier et Snowdonia, en version discrète.|St Davids 2 · Aberystwyth 1 · Snowdonia 3|275|0|s,c,a,f
@@ -95,8 +95,8 @@ Géorgie|Géorgie|montagne|42.50,44.50|TBS|S,2|r,u|H,C,G|5-10|1|5|Le Caucase, le
 Arménie|Arménie|montagne|40.20,44.80|EVN|S,2|r,u|V,C,H|5-10|1|5|Des monastères seuls sur leur falaise et un accueil désarmant.|Erevan 3 · Dilijan 2 · Goris 2 · Sevan 1|445|0|s,c,a,f
 Malte et Gozo|Malte|ile|35.95,14.40|MLA|W,S|b,u,f|V,M,R|4-6,9-11|1|3|Des temples plus vieux que les pyramides et une île calme en face.|La Valette 2 · Gozo 3|205|0|s,c,a,f
 Chypre, le Troodos et la mer|Chypre|ile|34.90,32.90|LCA|S|r|M,V,H|3-6,10-11|1|4|Églises peintes en montagne, criques sauvages à Akamas.|Paphos 2 · Troodos 2 · Akamas 2|315|0|s,c,a,f
-Turin et le Piémont|Italie|campagne|44.70,8.00|TRN|W,S|t,r|G,U,K|4-6,9-11|1|0|Arcades, chocolat, puis les collines du barolo.|Turin 2 · Alba 2|150|0|s,c,a
-Gênes et les Cinque Terre|Italie|cote|44.20,9.60|GOA|W,S|t,p|M,V,G|4-6,9-10|1|0|Tout en train, avec des sentiers entre les villages.|Gênes 2 · Levanto 3|190|0|s,c,a,f
+Turin et le Piémont|Italie|campagne|44.70,8.00|TRN|W,S|t,r|G,U,K|4-6,9-11|1|0|Arcades, chocolat, puis les collines du barolo.|Turin 2 · Alba 2|170|0|s,c,a
+Gênes et les Cinque Terre|Italie|cote|44.20,9.60|GOA|W,S|t,p|M,V,G|4-6,9-10|1|0|Tout en train, avec des sentiers entre les villages.|Gênes 2 · Levanto 3|215|0|s,c,a,f
 Florence et la Toscane|Italie|campagne|43.40,11.30|FLR|S|t,r,v|V,K,G|4-6,9-10|1.05|2|La Renaissance puis les cyprès, à vitesse de vespa.|Florence 2 · Val d'Orcia 3 · Sienne 1|235|0|s,c,a,f
 Rome|Italie|ville|41.90,12.50|FCO|W|t,f|U,V,G|3-5,10-12|1|2|Deux mille ans à pied, avec des pauses glace.|Rome 3|170|0|s,c,a,f
 Naples et la côte amalfitaine|Italie|cote|40.70,14.50|NAP|W,S|t,b,u|G,V,M|4-6,9-10|.95|2|Pizza, Pompéi, puis les îles : Procida plutôt que Capri.|Naples 2 · Procida 2 · Salerne 2|195|0|s,c,a,f
@@ -107,13 +107,13 @@ Lac de Côme et Milan|Italie|lac|46.00,9.25|MXP|W,S|t,b|R,U,G|4-10|1.15|2|La vil
 Sicile en train|Italie|volcan|37.50,14.90|CTA|S,2|t,u|V,G,M|3-6,9-11|.85|3|La boucle est possible sans voiture : baroque, Etna et marchés.|Palerme 3 · Agrigente 1 · Syracuse 3 · Catane 2|205|0|s,c,a,f
 Émilie, la route gourmande|Italie|ville|44.60,10.90|BLQ|W,S|t|G,V,U|3-6,9-11|.95|2|Bologne, Modène, Parme : chaque gare est une spécialité.|Bologne 2 · Modène 1 · Parme 1|150|0|s,c,a
 Abruzzes|Italie|montagne|42.00,13.80|PSR|S|r,p|N,H,K|5-10|.75|2|Loups, ours et villages oubliés à deux heures de Rome.|Sulmona 2 · Pescasseroli 2 · Santo Stefano 2|220|0|s,c,a,f
-Italie du nord au sud en train|Italie|ville|43.00,12.40||2,3|t|V,U,G|4-6,9-10|1|0|Turin, Bologne, Florence, Rome, Naples, Palerme : le grand classique ferroviaire.|Turin 2 · Bologne 2 · Florence 3 · Rome 3 · Naples 3 · Palerme 3|220|120|s,c,a,f
+Italie du nord au sud en train|Italie|ville|43.00,12.40||2,3|t|V,U,G|4-6,9-10|1|0|Turin, Bologne, Florence, Rome, Naples, Palerme : le grand classique ferroviaire.|Turin 2 · Bologne 2 · Florence 3 · Rome 3 · Naples 3 · Palerme 3|245|120|s,c,a,f
 Barcelone|Espagne|ville|41.39,2.17|BCN|W|t,f|U,M,G|3-6,9-11|1.2|2|Gaudí, la plage et les vermouths du dimanche.|Barcelone 3|150|0|s,c,a,f
 Costa Brava à pied|Espagne|cote|42.00,3.20|GRO|W,S|p,r|M,N,R|4-6,9-10|1|2|Les chemins de ronde relient des criques sans route.|Calella 2 · Begur 2 · Cadaqués 2|165|0|s,c,a,f
-Pays basque espagnol|Espagne|cote|43.32,-2.40|BIO|W,S|t,r|G,M,U|4-10|1|0|Saint-Sébastien et Bilbao, à portée de train depuis Hendaye.|Saint-Sébastien 2 · Bilbao 2|120|0|s,c,a,f
+Pays basque espagnol|Espagne|cote|43.32,-2.40|BIO|W,S|t,r|G,M,U|4-10|1|0|Saint-Sébastien et Bilbao, à portée de train depuis Hendaye.|Saint-Sébastien 2 · Bilbao 2|135|0|s,c,a,f
 Asturies et Picos|Espagne|montagne|43.25,-4.90|OVD|S,2|r,p|H,M,N|5-10|.85|2|La mer et les pics à vingt kilomètres l'un de l'autre.|Llanes 2 · Cangas 3 · Cudillero 2|195|0|s,c,a,f
 Galice|Espagne|cote|42.90,-8.90|SCQ|S,2|r,p|M,G,C|5-10|.85|2|Fruits de mer, rias et la côte de la Mort.|Saint-Jacques 2 · Muxía 2 · Combarro 2|180|0|s,c,a,f
-Camino del Norte|Espagne|cote|43.40,-4.00||2,3,M|p|R,M,K|4-6,9-10|.5|0|Le Saint-Jacques qui longe la mer, d'Irun à la Galice.|Irun 1 · Bilbao 2 · Santander 2 · Gijón 3 · Ribadeo 2 · Saint-Jacques 2|130|0|s,c,a
+Camino del Norte|Espagne|cote|43.40,-4.00||2,3,M|p|R,M,K|4-6,9-10|.5|0|Le Saint-Jacques qui longe la mer, d'Irun à la Galice.|Irun 1 · Bilbao 2 · Santander 2 · Gijón 3 · Ribadeo 2 · Saint-Jacques 2|145|0|s,c,a
 Andalousie en train|Espagne|ville|37.40,-4.80|SVQ|S,2|t|V,C,U|3-5,10-11|1|2|Séville, Cordoue, Grenade : les trois merveilles sans volant.|Séville 3 · Cordoue 2 · Grenade 3|180|0|s,c,a,f
 Cabo de Gata|Espagne|desert|36.80,-2.05|LEI|W,S|r,p|M,N,R|3-6,9-11|.8|2|Le désert d'Europe qui tombe dans la mer.|San José 3 · Las Negras 2|245|0|s,c,a,f
 Aragon et les villages perchés|Espagne|campagne|40.40,-1.10|ZAZ|S|r,p|V,N,K|4-6,9-10|.75|2|Albarracín, Matarraña et des routes sans personne.|Teruel 1 · Albarracín 2 · Valderrobres 2|195|0|s,c,a,f
@@ -132,15 +132,15 @@ Porto et le Douro|Portugal|campagne|41.16,-7.80|OPO|W,S|t,b|G,V,K|4-6,9-10|1|2|U
 Portugal du nord au sud|Portugal|cote|39.70,-8.40|OPO|2,3|t,r,u|V,M,C|4-6,9-10|1|2|De la verte Braga aux falaises de l'Algarve, sans se presser.|Braga 2 · Porto 3 · Coimbra 1 · Lisbonne 3 · Évora 2 · Lagos 3|165|0|s,c,a,f
 Açores, São Miguel|Portugal|volcan|37.78,-25.50|PDL|S|r,p|N,R,H|5-10|1|4|Lacs de cratère, sources chaudes et baleines au large.|Ponta Delgada 2 · Furnas 2 · Nordeste 2|335|0|s,c,a,f
 Açores, d'île en île|Portugal|volcan|38.60,-28.50|PDL|2,3|b,r,p|N,R,H|6-9|1|4|Pico, Faial, São Jorge, Flores : l'archipel au ralenti.|São Miguel 4 · Pico 3 · São Jorge 3 · Faial 2 · Flores 3|335|150|s,c,a,f
-Europe centrale en train|Autriche|ville|48.50,17.00||2|t|U,V,G|4-10|1|0|Prague, Vienne, Bratislava, Budapest : quatre capitales, des trajets courts.|Prague 4 · Vienne 3 · Bratislava 1 · Budapest 4|240|100|s,c,a,f
+Europe centrale en train|Autriche|ville|48.50,17.00||2|t|U,V,G|4-10|1|0|Prague, Vienne, Bratislava, Budapest : quatre capitales, des trajets courts.|Prague 4 · Vienne 3 · Bratislava 1 · Budapest 4|270|100|s,c,a,f
 Balkans en bus et en train|Monténégro|montagne|43.00,19.50|ZAG|3,M|t,u|C,H,M|5-6,9-10|.85|2|De Zagreb à Tirana, la mosaïque la plus riche d'Europe.|Zagreb 2 · Sarajevo 3 · Mostar 2 · Kotor 4 · Shkodër 2 · Berat 2 · Ohrid 3|235|0|s,c,a
-Grand tour d'Europe en train|Allemagne|ville|50.00,11.00||M,G|t|U,V,C|4-10|.85|0|Un pass, un sac et dix pays : la version adulte de l'Interrail.|Berlin 4 · Copenhague 3 · Stockholm 4 · Varsovie 3 · Cracovie 3 · Budapest 4 · Ljubljana 3 · Venise 2|100|600|s,c,a,f
+Grand tour d'Europe en train|Allemagne|ville|50.00,11.00||M,G|t|U,V,C|4-10|.85|0|Un pass, un sac et dix pays : la version adulte de l'Interrail.|Berlin 4 · Copenhague 3 · Stockholm 4 · Varsovie 3 · Cracovie 3 · Budapest 4 · Ljubljana 3 · Venise 2|110|600|s,c,a,f
 Scandinavie en van|Norvège|nord|64.00,13.50||3,M,G|r|N,H,R|6-8|.55|0|Jusqu'au cap Nord et retour, en dormant souvent en pleine nature.|Danemark 3 · fjords 8 · Lofoten 5 · Laponie 5 · Suède 5|450|0|c,a,f
-Europe de l'Ouest à vélo|France|campagne|47.50,3.50||M,G|v|K,V,R|5-9|.5|0|L'EuroVelo 6, de l'Atlantique au Danube, un village après l'autre.|Nantes 1 · Loire 10 · Bourgogne 5 · Rhin 5 · Danube 12|80|0|s,c,f
-Marrakech et l'Atlas|Maroc|desert|31.63,-8.00|RAK|W,S|r,f,p|C,H,G|3-5,10-11|1|3|Une médina intense puis des villages de terre sous la neige.|Marrakech 2 · Imlil 2 · Agafay 1|190|0|s,c,a,f
-Essaouira et la côte|Maroc|cote|31.51,-9.77|ESU|W,S|f,u|M,R,C|3-10|1|3|Du vent, des remparts et une médina où l'on respire.|Essaouira 4|155|0|s,c,a,f
-Grand Sud marocain|Maroc|desert|30.80,-5.60|OZZ|2|r|N,C,V|3-4,10-11|1|3|Kasbahs, gorges et dunes, au rythme des oasis.|Aït-Ben-Haddou 1 · Skoura 2 · Dadès 1 · Merzouga 2 · Zagora 2 · Taroudant 2|265|0|s,c,a,f
-Tunisie, de Tunis à Djerba|Tunisie|desert|33.90,9.80|TUN|S,2|r,t|V,M,C|3-5,10-11|1|3|Carthage, El Jem, les ksour et la mer.|Tunis 2 · Kairouan 1 · Tozeur 2 · Djerba 3|275|0|s,c,a,f
+Europe de l'Ouest à vélo|France|campagne|47.50,3.50||M,G|v|K,V,R|5-9|.5|0|L'EuroVelo 6, de l'Atlantique au Danube, un village après l'autre.|Nantes 1 · Loire 10 · Bourgogne 5 · Rhin 5 · Danube 12|90|0|s,c,f
+Marrakech et l'Atlas|Maroc|desert|31.63,-8.00|RAK|W,S|r,f,p|C,H,G|3-5,10-11|1|3|Une médina intense puis des villages de terre sous la neige.|Marrakech 2 · Imlil 2 · Agafay 1|240|0|s,c,a,f
+Essaouira et la côte|Maroc|cote|31.51,-9.77|ESU|W,S|f,u|M,R,C|3-10|1|3|Du vent, des remparts et une médina où l'on respire.|Essaouira 4|230|0|s,c,a,f
+Grand Sud marocain|Maroc|desert|30.80,-5.60|OZZ|2|r|N,C,V|3-4,10-11|1|3|Kasbahs, gorges et dunes, au rythme des oasis.|Aït-Ben-Haddou 1 · Skoura 2 · Dadès 1 · Merzouga 2 · Zagora 2 · Taroudant 2|290|0|s,c,a,f
+Tunisie, de Tunis à Djerba|Tunisie|desert|33.90,9.80|TUN|S,2|r,t|V,M,C|3-5,10-11|1|3|Carthage, El Jem, les ksour et la mer.|Tunis 2 · Kairouan 1 · Tozeur 2 · Djerba 3|320|0|s,c,a,f
 Égypte sur le Nil|Égypte|desert|25.70,32.60|CAI|S,2|b,t|V,C|10-12,1-3|1.4|5|Les temples depuis l'eau, idéalement en petite dahabieh.|Le Caire 3 · Louxor 3 · Nil 4 · Assouan 2|455|150|s,c,a,f
 Jordanie|Jordanie|desert|30.30,35.50|AMM|S,2|r|V,N,C|3-5,10-11|1|5|Pétra, le Wadi Rum et la mer Morte sur une seule route.|Amman 1 · Dana 1 · Pétra 3 · Wadi Rum 2 · Aqaba 1|385|90|s,c,a,f
 Oman|Oman|desert|22.90,57.50|MCT|S,2|r|N,C,H|11-12,1-3|1|7|Forts, oasis, montagnes et désert, avec des routes parfaites.|Mascate 2 · Jebel Akhdar 2 · Wahiba 1 · Sur 1|530|0|c,a,f
@@ -218,13 +218,13 @@ Un mois à Chiang Mai|Thaïlande|ville|18.79,98.98|CNX|M,G|f|R,C,G|11-12,1-2|.8|
 Un mois en Sicile|Italie|ville|37.06,15.29|CTA|M|f,t,b|G,V,M|4-6,9-11|1|3|Ortygie comme village, l'île entière pour les jours d'après.|Syracuse 18 · Éoliennes 5 · Palerme 5|205|0|s,c,f
 Un mois à Buenos Aires|Argentine|ville|-34.60,-58.40|EZE|M,G|f,u|U,C,G|9-12,3-5|.9|14|Un quartier, un café, des milongas et l'Uruguay en ferry.|Buenos Aires 24 · Colonia 2 · Iguazú 3|1190|0|s,c,f
 Retraite au Kerala|Inde|foret|8.70,76.70|TRV|2,3,M|f|R,C|11-12,1-3|1.3|12|Yoga, ayurveda et mer d'Arabie : deux semaines pour débrancher.|Varkala 14|680|0|s,c
-Thalasso et silence en Bretagne|France|cote|48.70,-3.90||W|f,t|R,M|1-12|1.6|0|Roscoff, l'air salé, un spa et l'île de Batz en face.|Roscoff 2|100|0|s,c,a
-Monastère et marche en Bourgogne|France|campagne|47.40,3.90||W,S|p,f|R,K,V|3-11|.65|0|Vézelay, des abbayes et des chambres sans télévision.|Vézelay 2 · Fontenay 1|90|0|s,c
+Thalasso et silence en Bretagne|France|cote|48.70,-3.90||W|f,t|R,M|1-12|1.6|0|Roscoff, l'air salé, un spa et l'île de Batz en face.|Roscoff 2|120|0|s,c,a
+Monastère et marche en Bourgogne|France|campagne|47.40,3.90||W,S|p,f|R,K,V|3-11|.65|0|Vézelay, des abbayes et des chambres sans télévision.|Vézelay 2 · Fontenay 1|100|0|s,c
 Bains thermaux de Toscane|Italie|campagne|42.65,11.50|FCO|W,S|r|R,K,G|3-6,9-11|.95|2|Des sources chaudes en pleine nature et des villages de tuf.|Saturnia 2 · Pitigliano 1 · Bagno Vignoni 1|170|0|c,a,f
 Cabane au bord d'un lac suédois|Suède|lac|57.00,14.50|CPH|S,2|r,f|R,N,K|5-9|.7|2|Un canoë, un ponton et rien à visiter.|Småland 7|195|0|s,c,a,f
-Traversée des Pyrénées à pied|France|montagne|42.75,0.10||2,3,M,G|p|H,N,R|7-9|.5|0|Le GR10 de l'Atlantique à la Méditerranée, en tout ou en partie.|Hendaye 1 · Gavarnie 2 · Ariège 10 · Banyuls 1|110|0|s,c,a
+Traversée des Pyrénées à pied|France|montagne|42.75,0.10||2,3,M,G|p|H,N,R|7-9|.5|0|Le GR10 de l'Atlantique à la Méditerranée, en tout ou en partie.|Hendaye 1 · Gavarnie 2 · Ariège 10 · Banyuls 1|180|0|s,c,a
 Corse par le GR20|France|montagne|42.20,9.10|BIA|2|p|H,N|6-9|.55|2|Exigeant et inoubliable : quinze jours sur l'arête de l'île.|Calenzana 1 · refuges 13|240|0|s,c,a
-Le Danube à vélo|Autriche|campagne|48.35,14.80||S|v|K,V,R|5-9|.75|0|De Passau à Vienne, plat, balisé, avec un vignoble au milieu.|Passau 1 · Linz 1 · Melk 1 · Krems 1 · Vienne 2|240|0|s,c,a,f
+Le Danube à vélo|Autriche|campagne|48.35,14.80||S|v|K,V,R|5-9|.75|0|De Passau à Vienne, plat, balisé, avec un vignoble au milieu.|Passau 1 · Linz 1 · Melk 1 · Krems 1 · Vienne 2|270|0|s,c,a,f
 Écosse en train|Royaume-Uni|nord|56.90,-5.30|EDI|S|t|N,V,C|5-9|1|2|La ligne des Highlands de l'Ouest, l'une des plus belles d'Europe.|Glasgow 1 · Fort William 2 · Mallaig 1 · Inverness 2|165|80|s,c,a,f
 Un week-end à Porto|Portugal|ville|41.15,-8.61|OPO|W|f|U,G,V|3-6,9-11|1|2|Des quais, des azulejos et l'océan en tram.|Porto 3|165|0|s,c,a,f
 Séville au printemps|Espagne|ville|37.39,-5.99|SVQ|W|f,t|U,C,G|2-5,10-11|1|2|Orangers en fleur, tapas debout et patios.|Séville 3|180|0|s,c,a,f
