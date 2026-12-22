@@ -3,7 +3,8 @@ const fs=require("fs"),path=require("path"),{open}=require("./harness");
 let failed=0,passed=0;const ok=(c,m)=>{if(c){passed++;console.log("  ✓ "+m)}else{failed++;console.log("  ✗ "+m)}};
 async function t(n,fn){console.log(n);try{await fn()}catch(e){failed++;console.log("  ✗ exception : "+e.message)}}
 const R=fs.readFileSync(path.join(__dirname,"../src/atlas.txt"),"utf8").split("\n").filter(l=>l&&l[0]!=="#").map(l=>l.split("|"));
-const chip=(A,k,c)=>A.$(`.xchips [data-k="${k}"][data-c="${c}"]`),cnt=A=>+(/^(\d+) idée/.exec(A.text(A.$(".xres .note")))||[0,0])[1];
+/* un mot de la phrase ouvre sa feuille de choix */
+const sheet=(A,k)=>A.$(`[data-tk="${k}"]`).click(),chip=(A,k,c)=>{if(!A.$(`#dlg[open] [data-k="${k}"]`))sheet(A,k);return A.$(`#dlg .xchips [data-k="${k}"][data-c="${c}"]`)},cnt=A=>+(/^(\d+) idée/.exec(A.text(A.$(".xres .note")))||[0,0])[1];
 (async()=>{
 await t("Catalogue",async()=>{
  const bad=R.filter(r=>r.length!==16||!r[0]||!r[1]||!/^(ile|cote|montagne|ville|desert|volcan|campagne|lac|nord|foret|savane)$/.test(r[2])||!/^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(r[3])||Math.abs(r[3].split(",")[0])>90||Math.abs(r[3].split(",")[1])>180||!/^([A-Z]{3})?$/.test(r[4])||!/^[WS23MG](,[WS23MG])*$/.test(r[5])||!/^[trvpbfu](,[trvpbfu])*$/.test(r[6])||!/^[RVCUKMHNG](,[RVCUKMHNG])*$/.test(r[7])||!/^\d+(-\d+)?(,\d+(-\d+)?)*$/.test(r[8])||!(+r[9]>=.3&&+r[9]<=4)||!(+r[13]>=20&&+r[13]<=4000)||!/^\d+$/.test(r[14])||!/^[scaf](,[scaf])*$/.test(r[15])||!/^\d+$/.test(r[10])||r[11].length>150);
@@ -20,7 +21,7 @@ await t("Ranger par type",async()=>{
  const law=/Maroc|Tunisie|Égypte|Kenya|Tanzanie|Sénégal|Oman|Malaisie|Sri Lanka|Ouzbékistan/,want=R.filter(r=>r[5].includes("S")&&r[6].includes("r")&&r[7].includes("M")&&!law.test(r[1])).length;
  ok(n>n2&&n2>n3&&n3===want,`durée × mode × but : ${n} → ${n2} → ${n3}`);ok(/Une semaine en roadtrip, pour être au bord de la mer/.test(A.text()),"la recherche se lit comme une phrase");
  const c=chip(A,"goals","N"),k=+c.querySelector("small").textContent;c.click();ok(cnt(A)===k,"le nombre annoncé sur un filtre est le bon");
- ok(!A.$$(".xc small").some(e=>law.test(e.textContent)),"les pays où l'homosexualité est interdite sont masqués");A.$("#xclr").click();chip(A,"dur","2").click();const h=cnt(A);A.$('[data-xk="safe"]').checked=false;A.$('[data-xk="safe"]').dispatchEvent(new A.w.Event("change"));ok(cnt(A)>h,"et reviennent si on le demande");
+ ok(!A.$$(".xc small").some(e=>law.test(e.textContent)),"les pays où l'homosexualité est interdite sont masqués");A.$("#xclr").click();chip(A,"dur","2").click();const h=cnt(A);sheet(A,"more");A.$('[data-xk="safe"]').checked=false;A.$('[data-xk="safe"]').dispatchEvent(new A.w.Event("change"));ok(cnt(A)>h,"et reviennent si on le demande");
  const B=open({hash:"explorer",storage:{"carnet.ex":JSON.stringify({dur:"G",mode:"v",goals:["U","H"]})}});await B.sleep(300);ok(!!B.$(".empty [data-drop]"),"sans résultat, il propose quel filtre retirer");B.$(".empty [data-drop]").click();ok(B.$$(".xc").length>0,"et l'élargissement fonctionne");
 });
 await t("Envies",async()=>{
@@ -51,6 +52,12 @@ await t("Budget et voyageurs",async()=>{
  ok(Object.keys(F.o).every(k=>R.find(r=>r[0]===k)[15].includes("f")),"en famille, seules les idées adaptées");
  const A=F.A;A.$(".xc [data-xo]").click();const rows=A.$$("#dlg .xcost tr td:last-child").map(e=>+e.textContent.replace(/\D/g,""));ok(rows.length===5&&/2 adultes et 2 enfants/.test(A.$("#dlg").textContent)&&/par personne/.test(A.$("#dlg").textContent),"la fiche détaille cinq postes et rappelle qui part");
  A.$("#dlg #xnew").click();await A.sleep(30);for(let i=0;i<3;i++){A.submit("#dlg #nw");await A.sleep(40)}await A.sleep(80);const T=[...A.store].filter(([k,v])=>/^trips\/[^/]+$/.test(k)&&v.party&&v.party.t==="famille")[0];ok(T&&T[1].party.a===2&&T[1].party.k===2&&T[1].travellers===4,"le voyage créé garde la famille");ok(!A.errors.length,"aucune erreur "+A.errors.join());
+});
+await t("La phrase et les paysages",async()=>{
+ const A=open({hash:"explorer"});await A.sleep(300);const say=()=>A.text(A.$(".say"));ok(/^Partir en couple le temps qu'on veut, peu importe comment, pour le plaisir\.$/.test(say().replace(/ ([,.])/g,"$1")),"phrase de départ : "+say());
+ chip(A,"dur","S").click();chip(A,"mode","r").click();chip(A,"goals","M").click();ok(A.$("#dlg").open===true,"plusieurs envies : la feuille reste ouverte");ok(/^Voir (les \d+ idées|l'idée)$/.test(A.$("#xgo").textContent),"et annonce le nombre d'idées");A.$("#xgo").click();ok(A.$("#dlg").open===false&&/une semaine.*roadtrip.*bord de la mer/.test(say()),"la phrase suit les choix");
+ const V=path.join(__dirname,"../vendor/paysages"),src=A.$$(".xc .pl,.cover .pl").map(e=>e.getAttribute("src"));ok(src.length>10&&src.every(u=>/^paysages\/[a-z0-9-]+\.webp$/.test(u)&&fs.existsSync(path.join(V,u.slice(9)))),"chaque paysage affiché existe");
+ const used=new Set((fs.readFileSync(path.join(__dirname,"../src/0-core.js"),"utf8").match(/const PLK=\{[\s\S]*?\}\};/)[0].match(/"[a-z0-9 -]+"/g)).join(" ").replace(/"/g,"").split(" ")),miss=[...used].filter(n=>!fs.existsSync(path.join(V,n+".webp")));ok(!miss.length,"toute la collection est là "+miss.join());ok(!A.errors.length,"aucune erreur "+A.errors.join());
 });
 await t("Prix revus en décembre 2026",async()=>{
  const P=fs.readFileSync(path.join(__dirname,"../src/pays.txt"),"utf8").split("\n").filter(l=>l&&l[0]!=="#").map(l=>l.split("|"));

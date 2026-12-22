@@ -43,7 +43,7 @@ await t("Double appui dans le tri",async()=>{
 });
 await t("Fiche incomplète",async()=>{
  const A=open({hash:"rever",prep:s=>{const k="trips/demo/dests/vallon",d={...s.get(k),bnb:"",hot:""};s.set(k,d)}});await A.sleep(300);const c=card(A,"vallon"),x=A.text(c);
- ok(/Il manque : logement/.test(x)&&/≥/.test(x),"ce qui manque est écrit, le prix est un minimum");ok(!/Le moins cher|Meilleur match|\d+ ?% match/.test(x),"elle n'est pas classée");
+ ok(/Il manque : logement/.test(x)&&/≥/.test(x),"ce qui manque est écrit, le prix est un minimum");ok(!/Le moins cher|Meilleur match|\d+ ?% compatible/.test(x),"elle n'est pas classée");
  const L=A.$$(".dc5").map(e=>e.dataset.d);ok(L.indexOf("vallon")===L.length-1,"elle passe après les fiches complètes");
 });
 await t("Un seul budget partout",async()=>{
@@ -52,7 +52,7 @@ await t("Un seul budget partout",async()=>{
  ok(n&&k===n&&euros(txt.split("Budget prévu")[1])===n,"Aperçu, Préparer et « Copier le résumé » donnent "+n+" €");
  await A.go("choisir");await A.sleep(30);const fb=A.$('.love [data-f="duo"]');if(fb&&fb.getAttribute("aria-pressed")!=="true"){fb.click();await A.sleep(30)}const side=A.$$(".side").find(e=>/votre|choisie/.test(A.text(e))),rows=A.$$(".drow");const pn=rows.find(r=>/Par nuit/.test(A.text(r)));
  const i=A.$$(".side").indexOf(side),cell=pn&&A.text(pn.children[i?2:0]);ok(side&&Math.abs(+euros(cell)-Math.round(+n/6))<=1,"le prix par nuit est le budget divisé par les nuits");
- const pct=(/(\d+) ?% match/.exec(A.text(side))||[])[1];await A.go("rever");await A.sleep(30);ok(pct&&pct===(/(\d+) ?% match/.exec(A.text(card(A,"duo")))||[])[1],"même match dans Choisir et dans Rêver");
+ const pct=(/(\d+) ?% compatible/.exec(A.text(side))||[])[1];await A.go("rever");await A.sleep(30);ok(pct&&pct===(/(\d+) ?% compatible/.exec(A.text(card(A,"duo")))||[])[1],"même match dans Choisir et dans Rêver");
 });
 await t("Dates modifiées",async()=>{
  const A=open({hash:"reglages"});await A.sleep(300);const r=A.$('#cmb [data-c="k3"]');r.querySelector("[name=dep]").value="2028-09-12";r.querySelector("[name=ret]").value="2028-09-18";A.submit("#s2");await A.sleep(80);

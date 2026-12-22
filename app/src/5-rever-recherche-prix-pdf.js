@@ -38,7 +38,7 @@ function landPath(pr){const v=pr.view;return land().filter(r=>!(r.b[2]<v[0]||r.b
 /* ---------- one price per destination: once it is chosen, the plan's full budget everywhere ---------- */
 function planCost(t){if(!t?.chosen)return null;const Pl=planEst(t);return Pl&&!Pl.noFlight?budget(t,Pl).total:null}
 const noPct=r=>r.miss.length?"à compléter":"critères à noter";
-const pctH=r=>r.pct==null?noPct(r):`<b>${r.pct}</b>% match`;
+const pctH=r=>r.pct==null?noPct(r):`<b>${r.pct}</b> % compatible`;
 /* days since the last price reading of the plan */
 function priceAge(t,Pl){const H=pxHist(Pl.d.id,Pl.c.id,Pl.o),at=String((H.length?H[H.length-1].at:Pl.d.flAt)||"").slice(0,10);return pd(at)?-daysTo(at):null}
 /* Claude does these jobs in the conversation, not from the page: hand over the exact request */
@@ -59,7 +59,7 @@ const climRow=d=>(d.sun||d.air||d.sea)?`<span class="cl5">${d.sun?`<span title="
 function cardV5(t,r,cap,bd){
  const d=r.d,cost=r.cost,mp=myPick(d);
  return `<article class="dc5${cost>cap?" over":""}${mp<0?" dropped":""}${t.chosen===d.id?" chosen":""}" data-d="${esc(d.id)}">
- <button class="a5 art" data-open>${pic(d)}<span class="m5" title="Match : vos critères pondérés et le budget comparé aux autres destinations">${pctH(r)}</span>${t.chosen===d.id?` <span class="l5">choisie</span>`:d.tag?` <span class="l5 nw">nouveau</span>`:""}<span class="vh">, ouvrir ${esc(d.name)}</span></button>
+ <button class="a5 art" data-open>${pic(d)}<span class="m5" title="Compatibilité : vos critères pondérés et le budget comparé aux autres destinations">${pctH(r)}</span>${t.chosen===d.id?` <span class="l5">choisie</span>`:d.tag?` <span class="l5 nw">nouveau</span>`:""}<span class="vh">, ouvrir ${esc(d.name)}</span></button>
  <div class="b5"><button class="t5" data-open tabindex="-1"><h3>${esc(d.name)}</h3><span class="ct">${esc(d.country||"")}</span></button>
   <div class="p5"><b>${costT(r)}</b><span>${d.est?.fl&&d.est?.idea?"estimation · ":""}${r.plan?"votre plan, étapes comprises":`${r.N} nuits · depuis ${esc(t.origins.find(o=>o.id===r.o)?.label||"")}${r.split||r.mode==="ow"?" · "+esc(routeTxt(r)):""}`}${cost>cap?' · <em>au-dessus du budget</em>':""}</span></div>
   ${r.miss.length?`<p class="gap5">Il manque : ${esc(r.miss.join(", "))}</p>`:""}${climRow(d)}

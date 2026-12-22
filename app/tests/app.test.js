@@ -73,7 +73,7 @@ await t("Un seul prix pour la destination choisie",async()=>{
  const A=open({hash:"voyage"});await A.sleep(250);const plan=A.text(A.$(".big")).replace(/\D/g,"");
  await A.go("choisir");await A.sleep(40);
  ok(plan&&A.text(A.$(".ch5")).replace(/\D/g,"").includes(plan),"Choisir affiche le budget du plan, comme l'Aperçu");
- ok(/Match/.test(A.text())&&!/Note globale/.test(A.text()),"le match remplace la note sur 5");
+ ok(/Compatible/.test(A.text())&&!/Note globale/.test(A.text()),"le taux de compatibilité remplace la note sur 5");
  await A.go("rever");await A.sleep(40);ok(/972\s€\s*votre plan, étapes comprises/.test(A.text(A.$$(".dc5").find(c=>c.dataset.d==="duo"))),"Rêver affiche le même budget");
 });
 await t("Partir et Aujourd'hui",async()=>{

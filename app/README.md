@@ -17,9 +17,10 @@ Le carnet vit sur claude.ai, comme une page Claude (artefact) avec sa base de do
 | `src/9-boot.js` | Démarrage. |
 | `vendor/jspdf.umd.min.js` | jsPDF 4.2.1 (licence MIT), chargé seulement au moment d'un export PDF. |
 | `src/atlas.txt` | Le catalogue d'Explorer : une idée de voyage par ligne (durées, modes, buts, saison, itinéraire). Le format est décrit en tête du fichier. Repères écrits à la main, jamais des prix relevés. |
+| `vendor/paysages/` | 71 paysages calculés par `tools/paysages/` (moteur en C, composition en Python). Aucune photo, aucun lieu réel. `couleurs.json` : teinte affichée pendant le chargement. |
 | `src/pays.txt` | Coût moyen par pays : dépense par jour et par personne, et voiture par jour. Sources et date en tête du fichier. La dernière colonne dit si le coût a été recoupé avec une source récente. |
 | `src/6-explorer.js` | L'espace Explorer : filtres, rayons, envies, idées trouvées par Claude. |
-| `vendor/fonts/` | Inter et Cormorant Garamond (licence OFL), servies avec le carnet : aucune requête vers un tiers. |
+| `vendor/fonts/` | Hanken Grotesk et Jost (licence OFL), servies avec le carnet : aucune requête vers un tiers. |
 | `dist/` | Ce qui est mis en ligne : `index.html`, `jspdf.umd.min.js` et `fonts/`. |
 | `tests/` | `app.test.js` : parcours principaux. `explorer.test.js` : qualité du catalogue et parcours d'Explorer. `fiabilite.test.js` : un test par défaut trouvé à l'audit de décembre 2026. Données entièrement inventées (`tests/fixtures`) : n'y mettez jamais un vrai voyage, le dépôt est public. |
 | `tasks/` | Consignes de la recherche de destinations et du relevé des prix, faits à la demande par Claude. |

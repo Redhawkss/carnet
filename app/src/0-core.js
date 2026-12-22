@@ -35,33 +35,21 @@ const toast=(t,ms=2600,undo)=>{document.querySelectorAll(".toast").forEach(x=>x.
 /* ---------- engraved landscapes ---------- */
 const KINDS={ile:"Île",cote:"Côte",montagne:"Montagne",ville:"Ville",desert:"Désert, dunes",volcan:"Volcan",campagne:"Campagne",lac:"Lac",nord:"Grand Nord",foret:"Forêt",savane:"Savane"};
 let artN=0;
-function art(kind,seed){
- let h=0;for(const ch of String(seed||"x"))h=(h*31+ch.charCodeAt(0))>>>0;
- const r=()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296};
- const id="g"+(artN++),W=400,H=150,hz=92+r()*12,sx=60+r()*280,sy=30+r()*28;
- let land="",sea=`<rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--water)" opacity=".22"/>`;
- for(let i=0;i<5;i++){const y=hz+8+i*9+r()*3;sea+=`<path d="M${r()*120} ${y.toFixed(1)}h${(60+r()*140).toFixed(0)}" stroke="var(--water)" stroke-opacity=".45" stroke-width=".8"/>`}
- const ridge=(base,amp,n,fill,op)=>{let d=`M0 ${H}L0 ${base}`;for(let i=1;i<=n;i++){const x=i*W/n;d+=` Q${(x-W/n/2).toFixed(0)} ${(base-amp*(.4+r())).toFixed(0)} ${x.toFixed(0)} ${(base-amp*r()*.6).toFixed(0)}`}return `<path d="${d}L${W} ${H}Z" fill="${fill}" opacity="${op}"/>`};
- kind=KINDS[kind]?kind:"cote";
- if(kind==="ile"){const x=40+r()*220,w=110+r()*90;land=`<path d="M${x} ${hz}C${x+w*.2} ${hz-34-r()*20} ${x+w*.55} ${hz-46-r()*14} ${x+w*.7} ${hz-20} S${x+w*.95} ${hz-8} ${x+w} ${hz}Z" fill="var(--olive)" opacity=".75"/><path d="M${x+w+30} ${hz}c10-10 22-12 34 0z" fill="var(--olive)" opacity=".5"/>`}
- else if(kind==="cote"){const w=150+r()*90;land=`<path d="M0 ${H}L0 ${hz-50-r()*20}C${w*.3} ${hz-58} ${w*.6} ${hz-40} ${w} ${hz}L${w+20} ${H}Z" fill="var(--bronze)" opacity=".55"/><path d="M0 ${H}L0 ${hz-24}C${w*.4} ${hz-30} ${w*.7} ${hz-10} ${w*.9} ${hz+6}L${w} ${H}Z" fill="var(--olive)" opacity=".55"/>`;sea=sea.replace('x="0"',`x="0"`)}
- if((kind==="cote"||kind==="ile")&&r()<.7){const bx=200+r()*170,by=hz+10+r()*16;land+=`<path d="M${bx.toFixed(0)} ${by.toFixed(0)}h16l-3 4h-10z" fill="var(--ink)" opacity=".35"/><path d="M${(bx+8).toFixed(0)} ${(by-1).toFixed(0)}v-14l8 12z" fill="var(--ink)" opacity=".28"/>`}
- if(kind==="cote"&&r()<.6){let x=10+r()*60;for(let i=0;i<2+r()*3;i++){const h=18+r()*16;land+=`<path d="M${x.toFixed(0)} ${(hz-28).toFixed(0)}q4 -${h.toFixed(0)} 8 0z" fill="var(--olive)" opacity=".8"/>`;x+=9+r()*8}}
- else if(kind==="montagne"){land=ridge(hz-30,60,4,"var(--stone)",".6")+ridge(hz-5,44,5,"var(--olive)",".55")+ridge(hz+18,26,6,"var(--sea)",".35");sea=""}
- else if(kind==="ville"){land=ridge(hz,22,3,"var(--olive)",".35");let x=20+r()*40;while(x<W-30){const w=14+r()*26,ht=14+r()*36;land+=r()<.22?`<path d="M${x.toFixed(0)} ${hz}v-${(ht*.6).toFixed(0)}a${(w/2).toFixed(0)} ${(w/2).toFixed(0)} 0 0 1 ${w.toFixed(0)} 0v${(ht*.6).toFixed(0)}z" fill="var(--bronze)" opacity=".55"/>`:`<rect x="${x.toFixed(0)}" y="${(hz-ht).toFixed(0)}" width="${w.toFixed(0)}" height="${ht.toFixed(0)}" fill="var(--stone)" opacity=".75"/>`;x+=w+2+r()*6}}
- else if(kind==="desert"){land=ridge(hz-8,26,3,"var(--sand)",".9")+ridge(hz+16,22,4,"var(--bronze)",".45")+ridge(hz+34,14,3,"var(--sand)",".8");sea=""}
- else if(kind==="volcan"){const x=120+r()*160;land=`<path d="M${x-120} ${hz}L${x-14} ${hz-62}h28L${x+120} ${hz}Z" fill="var(--stone)" opacity=".8"/><path d="M${x-14} ${hz-62}h28l-6 10h-16z" fill="var(--bronze)" opacity=".6"/><path d="M${x-8} ${hz-70}c-6-10 4-14 0-24" stroke="var(--stone)" stroke-width="1.2" fill="none" opacity=".7"/>`}
- else if(kind==="campagne"){land=ridge(hz-6,30,3,"var(--olive)",".4")+ridge(hz+14,18,4,"var(--sand)",".75")+ridge(hz+32,12,3,"var(--olive)",".55");let x=30+r()*60;for(let i=0;i<4+r()*4;i++){const t=16+r()*18;land+=`<path d="M${x.toFixed(0)} ${(hz+8).toFixed(0)}q-5 -${(t*.6).toFixed(0)} 0 -${t.toFixed(0)}q5 ${(t*.4).toFixed(0)} 0 ${t.toFixed(0)}z" fill="var(--olive)" opacity=".85"/>`;x+=16+r()*50}for(let i=0;i<5;i++)land+=`<path d="M${40+i*70} ${H}l${20-i*6} -${(H-hz-20).toFixed(0)}" stroke="var(--bronze)" stroke-opacity=".35" stroke-width="1"/>`;sea=""}
- else if(kind==="lac"){land=ridge(hz,64,3,"var(--stone)",".55")+ridge(hz,30,5,"var(--olive)",".5")+`<rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--card)"/><rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--water)" opacity=".3"/><path d="M${(120+r()*140).toFixed(0)} ${(hz+22).toFixed(0)}h26l-4 5h-18z" fill="var(--ink)" opacity=".35"/>`+sea.replace(/<rect[^>]*>/,"");sea=""}
- else if(kind==="nord"){const f=60+r()*60;land=`<path d="M0 ${f*.35}C90 ${f*.1} 170 ${f*.7} 260 ${f*.3} S370 ${f*.4} 400 ${f*.15}" fill="none" stroke="var(--water)" stroke-width="9" opacity=".22"/><path d="M0 ${f*.6}C110 ${f*.35} 190 ${f*.9} 290 ${f*.5} S380 ${f*.6} 400 ${f*.45}" fill="none" stroke="var(--olive)" stroke-width="6" opacity=".25"/><path d="M0 ${hz}L0 ${hz-46}L46 ${hz-70}L88 ${hz-38}L132 ${hz}Z" fill="var(--sea)" opacity=".5"/><path d="M${W} ${hz}V${hz-52}L${W-60} ${hz-80}L${W-112} ${hz-34}L${W-160} ${hz}Z" fill="var(--sea)" opacity=".38"/><path d="M46 ${hz-70}l-11 6 8 3 5 5 10 -4z" fill="var(--card)" opacity=".85"/><path d="M${W-60} ${hz-80}l-12 8 9 2 6 6 10 -6z" fill="var(--card)" opacity=".85"/>`}
- else if(kind==="foret"){land=ridge(hz-14,34,4,"var(--olive)",".35");for(const[y,o,k]of[[hz+4,".5",9],[hz+30,".75",7]]){let x=-6;while(x<W){const t=(k===9?26:40)*(.7+r()*.6),w=t*.52;land+=`<path d="M${x.toFixed(0)} ${(y+22).toFixed(0)}l${(w/2).toFixed(0)} -${t.toFixed(0)} ${(w/2).toFixed(0)} ${t.toFixed(0)}z" fill="var(--olive)" opacity="${o}"/>`;x+=w*(.55+r()*.6)}}sea=""}
- else if(kind==="savane"){land=ridge(hz,10,3,"var(--bronze)",".35")+`<rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="var(--sand)" opacity=".7"/>`;let x=50+r()*60;for(let i=0;i<3;i++){const s=.7+r()*.6,y=hz+4+r()*18;land+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}v-${(26*s).toFixed(0)}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="${(2*s).toFixed(1)}"/><path d="M${(x-28*s).toFixed(0)} ${(y-24*s).toFixed(0)}q${(28*s).toFixed(0)} -${(20*s).toFixed(0)} ${(56*s).toFixed(0)} 0z" fill="var(--olive)" opacity=".85"/>`;x+=90+r()*60}sea=""}
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--panel)"/><stop offset="1" stop-color="var(--card)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/><circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(13+r()*8).toFixed(0)}" fill="var(--sand)" opacity=".9"/>${sea}${land}<path d="M0 ${hz.toFixed(1)}H${W}" stroke="var(--ink)" stroke-opacity=".12" stroke-width=".7"/></svg>`;
-}
+/* the landscapes are computed pictures (tools/paysages), none is a photo of the place: one is picked from the kind of landscape and the climate */
+const PLK={cote:{s:"cote-s1 cote-s2 cote-s3 cote-s4 cote-s5 cote-s6",n:"cote-n1 cote-n3 cote-n2 cote-s4",t:"cote-t1 cote-t2 cote-s3"},ile:{s:"ile-s1 ile-s2 ile-s3 mer-2",n:"ile-n1 ile-n2 mer-1",t:"ile-t1 ile-t2 mer-1"},
+ montagne:{s:"mont-4 mont-1 mont-5 mont-6",n:"mont-9 mont-2 mont-1 mont-7 mont-6 mont-3",t:"mont-8 mont-5 foret-4"},lac:{s:"lac-3 lac-1",n:"lac-1 lac-2",t:"lac-3 lac-2"},nord:{n:"nord-1 nord-3 nord-2"},volcan:{s:"volc-2 volc-3",n:"volc-4 volc-2",t:"volc-1 volc-3"},
+ campagne:{s:"camp-1 camp-6 camp-2",n:"camp-3 camp-4 camp-7",t:"camp-5 camp-1"},foret:{n:"foret-1 foret-2",s:"foret-2 foret-3",t:"foret-3 foret-4"},desert:{s:"des-1 des-3 des-2 des-4"},savane:{s:"sav-1 sav-2"},
+ ville:{s:"ville-s1 ville-s3 ville-s5 ville-s2 ville-s4",n:"ville-n1 ville-n4 ville-n3 ville-n5 ville-n2",t:"ville-s4 ville-s2 ville-s3",a:"ville-a1 ville-a2",g:"ville-g1 ville-g3 ville-g2"}};
+const PL_BIG=/new york|tokyo|s[ée]oul|hong kong|singapour|londres|toronto|shanghai|chicago|duba[iï]|taipei|bangkok|s[ãa]o paulo|sydney|p[ée]kin/i,PL_ARID=/maroc|tunisie|alg[ée]rie|[ée]gypte|jordanie|oman|ouzb|[ée]mirats|arabie/i;
+function plGroup(kind,d){const K=PLK[kind]||PLK.cote,la=+d.lat,z=!d.lat||!Number.isFinite(la)?"s":Math.abs(la)<23.6?"t":la>=46||la<=-38||(la>41&&+d.lng<-60)?"n":"s";
+ const g=kind==="ville"?PL_BIG.test(d.name||"")?"g":PL_ARID.test(d.country||"")?"a":z:z;return(K[g]||K.s||K.n).split(" ")}
+const plHash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 const guessKind=(n,c)=>{const s=(n+" "+c).toLowerCase();if(/teide|etna|tenerife|catane|lanzarote|volcan/.test(s))return"volcan";if(/maroc|marrakech|fuerteventura|désert|desert|jordanie/.test(s))return"desert";if(/madère|dolomit|venise|alpes|montagne|andorre|pyrén/.test(s))return"montagne";if(/île|ile|corfou|crète|rhodes|minorque|majorque|palma|sardaigne|sicile|malte|chypre|naxos|ibiza/.test(s))return"ile";if(/rome|paris|lisbonne|madrid|berlin|prague|vienne/.test(s))return"ville";return"cote"};
-
-/* a real photo when there is one, over the drawn landscape that stays as a fallback */
-const pic=d=>art(d.kind||guessKind(d.name||"",d.country||""),d.name)+(d.photo?`<img class="ph6" src="/_blob/${encodeURIComponent(d.photo)}" alt="" onerror="this.remove()">`:"");
+const PLX={};/* the catalogue's ideas take turns, so neighbours differ: filled in 6-explorer.js */
+function plate(d){const kind=KINDS[d.kind]?d.kind:guessKind(d.name||"",d.country||""),x=PLX[d.idea||d.id];if(x)return x;const L=plGroup(kind,d),h=plHash(d.name||kind);return[L[h%L.length],(h>>4)&1]}
+const plImg=([n,flip])=>`<img class="pl${flip?" fl":""}" src="paysages/${n}.webp" alt="" loading="lazy" decoding="async" style="background:${PLATES[n]||"#9fb1b5"}">`;
+const art=(kind,seed)=>plImg(plate({kind,name:seed}));
+const pic=d=>plImg(plate(d))+(d.photo?`<img class="ph6" src="/_blob/${encodeURIComponent(d.photo)}" alt="" onerror="this.remove()">`:"");
 /* ---------- links: open the right site with the dates and places already filled in ---------- */
 const url=(b,q)=>b+"?"+new URLSearchParams(q);
 const lk=(href,t)=>`<a class="lk6" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(t)}<span aria-hidden="true"> ↗</span></a>`;
@@ -267,11 +255,13 @@ function saving(form,p,done){const id=form.id,b=form.querySelector(".btn.pri"),t
 function confirmDlg(title,text,ok,fn){openDlg(`<div class="dh"><h2>${esc(title)}</h2></div><div class="dbody"><p style="margin:0">${esc(text)}</p></div><div class="df"><button class="btn" data-close>Annuler</button><button class="btn pri" id="cok" style="background:var(--bad);border-color:var(--bad);color:#fff">${esc(ok)}</button></div>`,d=>d.querySelector("#cok").onclick=()=>{closeDlg();fn()})}
 const xBtn='<button type="button" class="btn ghost sm" data-close aria-label="Fermer">'+'<svg viewBox="0 0 24 24" aria-hidden="true">'+'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
 
+/* round buttons over a picture */
+const xBtnO=xBtn.replace("btn ghost sm","xh");
 /* ---------- shell ---------- */
 let pend=false;
 function shell(){
  const t=trip(),v=view();
- $("#steps").innerHTML=`<a href="#explorer"${v==="explorer"?' aria-current="page"':""}>Explorer</a>`+(t?stepsOf(t).map(([h,l],i)=>`<a href="#${h}"${v===h||(!i&&v==="jour")?' aria-current="page"':""}>${i?`<i>${i}</i>`:""}${l}</a>`).join(""):`<a href="#voyages"${v==="voyages"?' aria-current="page"':""}>Voyages</a>`);
+ $("#steps").innerHTML=`<a href="#explorer"${v==="explorer"?' aria-current="page"':""}>Explorer</a>`+(t?stepsOf(t).map(([h,l],i)=>`<a href="#${h}"${v===h||(!i&&v==="jour")?' aria-current="page"':""}>${l}</a>`).join(""):`<a href="#voyages"${v==="voyages"?' aria-current="page"':""}>Voyages</a>`);
  const on=t&&ongoing(t);$("#tabs").innerHTML=(t?[...(goOn(t)?[]:[["explorer","Explorer"]]),...stepsOf(t)]:[["explorer","Explorer"],["voyages","Voyages"]]).map(([h,l])=>on&&h==="voyage"?["jour","Aujourd'hui"]:[h,l]).map(([h,l])=>`<a href="#${h}"${v===h?' aria-current="page"':""}>${ic(h==="jour"||h==="voyages"?"voyage":h)}<span>${l}</span></a>`).join("");
  $("#tools").innerHTML=(S.trips.length?`<select id="tsel" aria-label="Voyage">${S.trips.map(x=>`<option value="${esc(x.id)}"${x.id===S.tid?" selected":""}>${esc(x.name)}</option>`).join("")}<option value="__all">Tous mes voyages…</option></select>`:"")+(t?`<a class="gear" href="#reglages" title="Réglages du voyage" aria-label="Réglages du voyage"${v==="reglages"?' aria-current="page"':""}>${ic("gear")}</a>`:"");
 }
