@@ -1,0 +1,12 @@
+{
+  "name": "carnet-app",
+  "private": true,
+  "description": "Carnet de voyages (page Claude) : sources, assemblage et tests",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tools/build.py && node tests/app.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "24.1.3"
+  }
+}

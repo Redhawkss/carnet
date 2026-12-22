@@ -1,0 +1,2489 @@
+{
+"trip": {
+"id": "demo",
+"name": "Voyage de démonstration",
+"status": "compare",
+"start": "2028-09-10",
+"end": "2028-09-18",
+"travellers": 2,
+"cap": 1500,
+"combos": [
+{
+"id": "k1",
+"dep": "2028-09-10",
+"ret": "2028-09-17"
+},
+{
+"id": "k2",
+"dep": "2028-09-10",
+"ret": "2028-09-18"
+},
+{
+"id": "k3",
+"dep": "2028-09-11",
+"ret": "2028-09-17"
+},
+{
+"id": "k4",
+"dep": "2028-09-11",
+"ret": "2028-09-18"
+}
+],
+"origins": [
+{
+"id": "x",
+"label": "Lyon"
+},
+{
+"id": "y",
+"label": "Lille"
+},
+{
+"id": "z",
+"label": "Strasbourg"
+}
+],
+"airports": {
+"LYS": {
+"name": "Lyon",
+"lot": "Parking longue durée",
+"est": false,
+"park": {
+"k1": 40,
+"k2": 44,
+"k3": 48,
+"k4": 52
+}
+},
+"LIL": {
+"name": "Lille",
+"lot": "Parking longue durée",
+"est": false,
+"park": {
+"k1": 50,
+"k2": 54,
+"k3": 58,
+"k4": 62
+}
+},
+"SXB": {
+"name": "Strasbourg",
+"lot": "Parking longue durée",
+"est": false,
+"park": {
+"k1": 60,
+"k2": 64,
+"k3": 68,
+"k4": 72
+}
+}
+},
+"criteria": [
+{
+"id": "calme",
+"label": "Calme, hors des foules",
+"w": 1.5
+},
+{
+"id": "road",
+"label": "Roadtrip",
+"w": 1.5
+},
+{
+"id": "bain",
+"label": "Baignade",
+"w": 1.2
+},
+{
+"id": "camp",
+"label": "Camping",
+"w": 1
+},
+{
+"id": "cult",
+"label": "Culture, visites",
+"w": 1
+}
+],
+"budgetW": 1.3,
+"settings": {
+"tent": 3,
+"lod": "best",
+"npe": 2,
+"rpd": 1,
+"fk": 1,
+"cd": 5,
+"bag": false,
+"bagPrice": 80,
+"franchise": 7,
+"carExp": 0.75
+},
+"notes": "Voyage inventé pour les tests.",
+"chosen": "",
+"chosenName": "",
+"members": [
+"u1",
+"u2"
+],
+"plan": {},
+"created": 1
+},
+"dests": [
+{
+"id": "alba",
+"name": "Île Alba",
+"country": "Archipel",
+"kind": "ile",
+"lat": 39.96,
+"lng": 4.11,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Île Alba",
+"cp": "Campings ouverts",
+"car5": 101,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 20,
+"bnb": 80,
+"men": 25,
+"hot": 96,
+"resto": 27,
+"air": 21,
+"sun": 11,
+"sea": 17,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 1,
+"camp": 5,
+"cult": 2
+},
+"fl": {
+"k1": {
+"x": [
+109,
+0,
+"LYS"
+],
+"y": [
+312,
+1,
+"LIL"
+],
+"z": [
+125,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+136,
+1,
+"LYS"
+],
+"y": [
+120,
+0,
+"LIL"
+],
+"z": [
+204,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+293,
+0,
+"LYS"
+],
+"y": [
+203,
+0,
+"LIL"
+],
+"z": [
+158,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+304,
+0,
+"LYS"
+],
+"y": [
+150,
+1,
+"LIL"
+],
+"z": [
+182,
+0,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 10
+},
+{
+"id": "corvo",
+"name": "Corvo",
+"country": "Archipel",
+"kind": "ile",
+"lat": 39.62,
+"lng": 19.92,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Corvo",
+"cp": "Campings ouverts",
+"car5": 134,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 27,
+"bnb": 67,
+"men": 25,
+"hot": 78,
+"resto": 29,
+"air": 28,
+"sun": 7,
+"sea": 21,
+"tag": 0,
+"sc": {
+"calme": 1,
+"road": 5,
+"bain": 2,
+"camp": 4,
+"cult": 5
+},
+"fl": {
+"k1": {
+"x": [
+308,
+1,
+"LYS"
+],
+"y": [
+328,
+1,
+"LIL"
+],
+"z": [
+275,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+217,
+0,
+"LYS"
+],
+"y": [
+214,
+0,
+"LIL"
+],
+"z": [
+243,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+265,
+1,
+"LYS"
+],
+"y": [
+237,
+0,
+"LIL"
+],
+"z": [
+150,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+174,
+1,
+"LYS"
+],
+"y": [
+167,
+1,
+"LIL"
+],
+"z": [
+305,
+0,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 11
+},
+{
+"id": "palmera",
+"name": "Palmera",
+"country": "Archipel",
+"kind": "ile",
+"lat": 39.57,
+"lng": 2.65,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Palmera",
+"cp": "Campings ouverts",
+"car5": 145,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 19,
+"bnb": 90,
+"men": 25,
+"hot": 91,
+"resto": 36,
+"air": 25,
+"sun": 9,
+"sea": 21,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 4,
+"camp": 1,
+"cult": 1
+},
+"fl": {
+"k1": {
+"x": [
+228,
+1,
+"LYS"
+],
+"y": [
+123,
+0,
+"LIL"
+],
+"z": [
+248,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+235,
+1,
+"LYS"
+],
+"y": [
+267,
+0,
+"LIL"
+],
+"z": [
+326,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+176,
+0,
+"LYS"
+],
+"y": [
+342,
+0,
+"LIL"
+],
+"z": [
+201,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+156,
+0,
+"LYS"
+],
+"y": [
+293,
+1,
+"LIL"
+],
+"z": [
+344,
+0,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 12
+},
+{
+"id": "montclar",
+"name": "Montclar",
+"country": "Côte Est",
+"kind": "ville",
+"lat": 41.39,
+"lng": 2.17,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Montclar",
+"cp": "Campings ouverts",
+"car5": 81,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 25,
+"bnb": 80,
+"men": 25,
+"hot": 90,
+"resto": 34,
+"air": 22,
+"sun": 10,
+"sea": 23,
+"tag": 0,
+"sc": {
+"calme": 5,
+"road": 3,
+"bain": 4,
+"camp": 3,
+"cult": 4
+},
+"fl": {
+"k1": {
+"x": [
+208,
+0,
+"LYS"
+],
+"y": [
+132,
+0,
+"LIL"
+],
+"z": [
+167,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+209,
+0,
+"LYS"
+],
+"y": [
+338,
+0,
+"LIL"
+],
+"z": [
+224,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+92,
+0,
+"LYS"
+],
+"y": [
+304,
+1,
+"LIL"
+],
+"z": [
+253,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+117,
+1,
+"LYS"
+],
+"y": [
+290,
+1,
+"LIL"
+],
+"z": [
+294,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 13
+},
+{
+"id": "duo",
+"name": "Port-Vert ↔ Sainte-Claire",
+"country": "Littoral",
+"kind": "cote",
+"lat": 39.9,
+"lng": -8.6,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Port-Vert ↔ Sainte-Claire",
+"cp": "Campings ouverts",
+"car5": 70,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 20,
+"bnb": 80,
+"men": 25,
+"hot": 85,
+"resto": 35,
+"air": 21,
+"sun": 8,
+"sea": 20,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 2,
+"camp": 4,
+"cult": 4
+},
+"fl": {
+"k1": {
+"x": [
+150,
+1,
+"LYS"
+],
+"y": [
+130,
+1,
+"LIL"
+],
+"z": [
+140,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+150,
+1,
+"LYS"
+],
+"y": [
+130,
+1,
+"LIL"
+],
+"z": [
+140,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+150,
+1,
+"LYS"
+],
+"y": [
+130,
+1,
+"LIL"
+],
+"z": [
+140,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+150,
+1,
+"LYS"
+],
+"y": [
+130,
+1,
+"LIL"
+],
+"z": [
+140,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 14,
+"A": "Port-Vert",
+"B": "Sainte-Claire",
+"ca": 2,
+"cb": 2,
+"pk": 15,
+"back": 20,
+"tm": "auto",
+"ow": {
+"fee": 25,
+"fl": {
+"k1": {
+"x": [
+140,
+1,
+"LYS",
+"LYS",
+"ab"
+],
+"y": [
+110,
+1,
+"LIL",
+"LIL",
+"ba"
+],
+"z": [
+135,
+1,
+"SXB",
+"LYS",
+"ab"
+]
+},
+"k2": {
+"x": [
+140,
+1,
+"LYS",
+"LYS",
+"ab"
+],
+"y": [
+110,
+1,
+"LIL",
+"LIL",
+"ba"
+],
+"z": [
+135,
+1,
+"SXB",
+"LYS",
+"ab"
+]
+},
+"k3": {
+"x": [
+140,
+1,
+"LYS",
+"LYS",
+"ab"
+],
+"y": [
+110,
+1,
+"LIL",
+"LIL",
+"ba"
+],
+"z": [
+135,
+1,
+"SXB",
+"LYS",
+"ab"
+]
+},
+"k4": {
+"x": [
+140,
+1,
+"LYS",
+"LYS",
+"ab"
+],
+"y": [
+110,
+1,
+"LIL",
+"LIL",
+"ba"
+],
+"z": [
+135,
+1,
+"SXB",
+"LYS",
+"ab"
+]
+}
+}
+}
+},
+{
+"id": "rocca",
+"name": "Rocca",
+"country": "Grande Île",
+"kind": "ile",
+"lat": 38.12,
+"lng": 13.36,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Rocca",
+"cp": "Campings ouverts",
+"car5": 103,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 29,
+"bnb": 71,
+"men": 25,
+"hot": 85,
+"resto": 31,
+"air": 28,
+"sun": 7,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 5,
+"road": 3,
+"bain": 2,
+"camp": 5,
+"cult": 1
+},
+"fl": {
+"k1": {
+"x": [
+242,
+0,
+"LYS"
+],
+"y": [
+223,
+1,
+"LIL"
+],
+"z": [
+175,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+204,
+1,
+"LYS"
+],
+"y": [
+204,
+0,
+"LIL"
+],
+"z": [
+212,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+206,
+0,
+"LYS"
+],
+"y": [
+342,
+1,
+"LIL"
+],
+"z": [
+104,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+233,
+1,
+"LYS"
+],
+"y": [
+222,
+0,
+"LIL"
+],
+"z": [
+266,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 15
+},
+{
+"id": "lagune",
+"name": "La Lagune",
+"country": "Nord",
+"kind": "ville",
+"lat": 45.44,
+"lng": 12.33,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "La Lagune",
+"cp": "Campings ouverts",
+"car5": 104,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 23,
+"bnb": 60,
+"men": 25,
+"hot": 69,
+"resto": 29,
+"air": 23,
+"sun": 10,
+"sea": 18,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 2,
+"bain": 4,
+"camp": 5,
+"cult": 5
+},
+"fl": {
+"k1": {
+"x": [
+90,
+1,
+"LYS"
+],
+"y": [
+266,
+0,
+"LIL"
+],
+"z": [
+151,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+192,
+1,
+"LYS"
+],
+"y": [
+181,
+1,
+"LIL"
+],
+"z": [
+260,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+292,
+1,
+"LYS"
+],
+"y": [
+295,
+0,
+"LIL"
+],
+"z": [
+171,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+155,
+0,
+"LYS"
+],
+"y": [
+167,
+1,
+"LIL"
+],
+"z": [
+164,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 16
+},
+{
+"id": "forum",
+"name": "Forum",
+"country": "Centre",
+"kind": "ville",
+"lat": 41.9,
+"lng": 12.5,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Forum",
+"cp": "Campings ouverts",
+"car5": 144,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 23,
+"bnb": 64,
+"men": 25,
+"hot": 90,
+"resto": 30,
+"air": 20,
+"sun": 7,
+"sea": 23,
+"tag": 0,
+"sc": {
+"calme": 1,
+"road": 5,
+"bain": 2,
+"camp": 4,
+"cult": 2
+},
+"fl": {
+"k1": {
+"x": [
+198,
+0,
+"LYS"
+],
+"y": [
+218,
+0,
+"LIL"
+],
+"z": [
+239,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+256,
+1,
+"LYS"
+],
+"y": [
+304,
+0,
+"LIL"
+],
+"z": [
+121,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+324,
+1,
+"LYS"
+],
+"y": [
+346,
+0,
+"LIL"
+],
+"z": [
+167,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+315,
+0,
+"LYS"
+],
+"y": [
+92,
+0,
+"LIL"
+],
+"z": [
+178,
+0,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 17
+},
+{
+"id": "pinede",
+"name": "La Pinède",
+"country": "Adriatique",
+"kind": "cote",
+"lat": 43.51,
+"lng": 16.44,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "La Pinède",
+"cp": "Campings ouverts",
+"car5": 120,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 27,
+"bnb": 62,
+"men": 25,
+"hot": 90,
+"resto": 27,
+"air": 25,
+"sun": 11,
+"sea": 21,
+"tag": 0,
+"sc": {
+"calme": 5,
+"road": 4,
+"bain": 1,
+"camp": 5,
+"cult": 1
+},
+"fl": {
+"k1": {
+"x": [
+217,
+0,
+"LYS"
+],
+"y": [
+231,
+0,
+"LIL"
+],
+"z": [
+140,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+104,
+0,
+"LYS"
+],
+"y": [
+316,
+1,
+"LIL"
+],
+"z": [
+348,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+231,
+1,
+"LYS"
+],
+"y": [
+334,
+0,
+"LIL"
+],
+"z": [
+222,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+319,
+0,
+"LYS"
+],
+"y": [
+303,
+0,
+"LIL"
+],
+"z": [
+290,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 18
+},
+{
+"id": "sierra",
+"name": "Sierra Blanca",
+"country": "Sud",
+"kind": "montagne",
+"lat": 36.72,
+"lng": -4.42,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Sierra Blanca",
+"cp": "Campings ouverts",
+"car5": 100,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 19,
+"bnb": 70,
+"men": 25,
+"hot": 82,
+"resto": 28,
+"air": 23,
+"sun": 9,
+"sea": 23,
+"tag": 0,
+"sc": {
+"calme": 1,
+"road": 2,
+"bain": 3,
+"camp": 2,
+"cult": 3
+},
+"fl": {
+"k1": {
+"x": [
+160,
+1,
+"LYS"
+],
+"y": [
+202,
+0,
+"LIL"
+],
+"z": [
+293,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+173,
+0,
+"LYS"
+],
+"y": [
+172,
+1,
+"LIL"
+],
+"z": [
+296,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+305,
+0,
+"LYS"
+],
+"y": [
+272,
+1,
+"LIL"
+],
+"z": [
+137,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+99,
+1,
+"LYS"
+],
+"y": [
+324,
+1,
+"LIL"
+],
+"z": [
+99,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 19
+},
+{
+"id": "soleia",
+"name": "Soléia",
+"country": "Est",
+"kind": "ile",
+"lat": 36.43,
+"lng": 28.22,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Soléia",
+"cp": "Campings ouverts",
+"car5": 102,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 26,
+"bnb": 94,
+"men": 25,
+"hot": 73,
+"resto": 28,
+"air": 21,
+"sun": 8,
+"sea": 17,
+"tag": 0,
+"sc": {
+"calme": 1,
+"road": 3,
+"bain": 3,
+"camp": 1,
+"cult": 2
+},
+"fl": {
+"k1": {
+"x": [
+228,
+0,
+"LYS"
+],
+"y": [
+306,
+1,
+"LIL"
+],
+"z": [
+297,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+343,
+1,
+"LYS"
+],
+"y": [
+135,
+1,
+"LIL"
+],
+"z": [
+119,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+307,
+0,
+"LYS"
+],
+"y": [
+227,
+0,
+"LIL"
+],
+"z": [
+135,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+132,
+0,
+"LYS"
+],
+"y": [
+124,
+1,
+"LIL"
+],
+"z": [
+152,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 20
+},
+{
+"id": "vallon",
+"name": "Vallon Perdu",
+"country": "Balkans",
+"kind": "montagne",
+"lat": 41.33,
+"lng": 19.82,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Vallon Perdu",
+"cp": "Campings ouverts",
+"car5": 61,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 23,
+"bnb": 90,
+"men": 25,
+"hot": 81,
+"resto": 34,
+"air": 22,
+"sun": 7,
+"sea": 21,
+"tag": 0,
+"sc": {
+"calme": 2,
+"road": 1,
+"bain": 2,
+"camp": 3,
+"cult": 1
+},
+"fl": {
+"k1": {
+"x": [
+182,
+0,
+"LYS"
+],
+"y": [
+249,
+1,
+"LIL"
+],
+"z": [
+195,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+318,
+0,
+"LYS"
+],
+"y": [
+228,
+1,
+"LIL"
+],
+"z": [
+99,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+108,
+0,
+"LYS"
+],
+"y": [
+99,
+0,
+"LIL"
+],
+"z": [
+333,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+318,
+0,
+"LYS"
+],
+"y": [
+311,
+1,
+"LIL"
+],
+"z": [
+291,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 21
+},
+{
+"id": "medina",
+"name": "Médina",
+"country": "Atlas",
+"kind": "desert",
+"lat": 31.63,
+"lng": -8.0,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Médina",
+"cp": "Campings ouverts",
+"car5": 148,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 21,
+"bnb": 69,
+"men": 25,
+"hot": 76,
+"resto": 32,
+"air": 22,
+"sun": 10,
+"sea": 19,
+"tag": 0,
+"sc": {
+"calme": 1,
+"road": 2,
+"bain": 1,
+"camp": 1,
+"cult": 3
+},
+"fl": {
+"k1": {
+"x": [
+310,
+0,
+"LYS"
+],
+"y": [
+118,
+0,
+"LIL"
+],
+"z": [
+285,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+214,
+1,
+"LYS"
+],
+"y": [
+113,
+1,
+"LIL"
+],
+"z": [
+184,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+227,
+1,
+"LYS"
+],
+"y": [
+91,
+1,
+"LIL"
+],
+"z": [
+276,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+255,
+0,
+"LYS"
+],
+"y": [
+107,
+1,
+"LIL"
+],
+"z": [
+201,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 22
+},
+{
+"id": "caldera",
+"name": "Caldera",
+"country": "Atlantique",
+"kind": "volcan",
+"lat": 28.29,
+"lng": -16.63,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Caldera",
+"cp": "Campings ouverts",
+"car5": 83,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 18,
+"bnb": 76,
+"men": 25,
+"hot": 79,
+"resto": 28,
+"air": 27,
+"sun": 9,
+"sea": 21,
+"tag": 0,
+"sc": {
+"calme": 2,
+"road": 2,
+"bain": 5,
+"camp": 1,
+"cult": 1
+},
+"fl": {
+"k1": {
+"x": [
+225,
+0,
+"LYS"
+],
+"y": [
+163,
+1,
+"LIL"
+],
+"z": [
+111,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+101,
+1,
+"LYS"
+],
+"y": [
+245,
+0,
+"LIL"
+],
+"z": [
+133,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+289,
+1,
+"LYS"
+],
+"y": [
+343,
+0,
+"LIL"
+],
+"z": [
+235,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+112,
+1,
+"LYS"
+],
+"y": [
+348,
+0,
+"LIL"
+],
+"z": [
+348,
+0,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 23
+},
+{
+"id": "falaise",
+"name": "Les Falaises",
+"country": "Sud-Ouest",
+"kind": "cote",
+"lat": 37.02,
+"lng": -7.93,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Les Falaises",
+"cp": "Campings ouverts",
+"car5": 147,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 27,
+"bnb": 69,
+"men": 25,
+"hot": 60,
+"resto": 26,
+"air": 20,
+"sun": 8,
+"sea": 22,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 1,
+"bain": 4,
+"camp": 4,
+"cult": 5
+},
+"fl": {
+"k1": {
+"x": [
+115,
+0,
+"LYS"
+],
+"y": [
+215,
+1,
+"LIL"
+],
+"z": [
+225,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+323,
+0,
+"LYS"
+],
+"y": [
+347,
+0,
+"LIL"
+],
+"z": [
+123,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+219,
+0,
+"LYS"
+],
+"y": [
+225,
+0,
+"LIL"
+],
+"z": [
+195,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+325,
+1,
+"LYS"
+],
+"y": [
+285,
+0,
+"LIL"
+],
+"z": [
+335,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 24
+},
+{
+"id": "minos",
+"name": "Minos",
+"country": "Est",
+"kind": "ile",
+"lat": 35.34,
+"lng": 25.14,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Minos",
+"cp": "Campings ouverts",
+"car5": 65,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 27,
+"bnb": 67,
+"men": 25,
+"hot": 59,
+"resto": 30,
+"air": 25,
+"sun": 9,
+"sea": 22,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 5,
+"bain": 5,
+"camp": 2,
+"cult": 1
+},
+"fl": {
+"k1": {
+"x": [
+336,
+0,
+"LYS"
+],
+"y": [
+338,
+1,
+"LIL"
+],
+"z": [
+140,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+340,
+1,
+"LYS"
+],
+"y": [
+236,
+1,
+"LIL"
+],
+"z": [
+328,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+150,
+0,
+"LYS"
+],
+"y": [
+249,
+0,
+"LIL"
+],
+"z": [
+332,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+238,
+1,
+"LYS"
+],
+"y": [
+129,
+1,
+"LIL"
+],
+"z": [
+227,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 25
+},
+{
+"id": "cratere",
+"name": "Le Cratère",
+"country": "Grande Île",
+"kind": "volcan",
+"lat": 37.5,
+"lng": 15.09,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Le Cratère",
+"cp": "Campings ouverts",
+"car5": 86,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 21,
+"bnb": 59,
+"men": 25,
+"hot": 92,
+"resto": 28,
+"air": 22,
+"sun": 11,
+"sea": 19,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 2,
+"bain": 5,
+"camp": 5,
+"cult": 3
+},
+"fl": {
+"k1": {
+"x": [
+147,
+1,
+"LYS"
+],
+"y": [
+208,
+1,
+"LIL"
+],
+"z": [
+338,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+102,
+0,
+"LYS"
+],
+"y": [
+91,
+1,
+"LIL"
+],
+"z": [
+320,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+244,
+0,
+"LYS"
+],
+"y": [
+303,
+1,
+"LIL"
+],
+"z": [
+282,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+151,
+1,
+"LYS"
+],
+"y": [
+90,
+1,
+"LIL"
+],
+"z": [
+263,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 26
+},
+{
+"id": "granit",
+"name": "Baie de Granit",
+"country": "Ouest",
+"kind": "cote",
+"lat": 40.92,
+"lng": 9.5,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Baie de Granit",
+"cp": "Campings ouverts",
+"car5": 75,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 21,
+"bnb": 55,
+"men": 25,
+"hot": 73,
+"resto": 34,
+"air": 25,
+"sun": 7,
+"sea": 20,
+"tag": 0,
+"sc": {
+"calme": 4,
+"road": 5,
+"bain": 1,
+"camp": 3,
+"cult": 4
+},
+"fl": {
+"k1": {
+"x": [
+230,
+0,
+"LYS"
+],
+"y": [
+233,
+0,
+"LIL"
+],
+"z": [
+116,
+1,
+"SXB"
+]
+},
+"k2": {
+"x": [
+166,
+0,
+"LYS"
+],
+"y": [
+226,
+1,
+"LIL"
+],
+"z": [
+251,
+0,
+"SXB"
+]
+},
+"k3": {
+"x": [
+281,
+1,
+"LYS"
+],
+"y": [
+104,
+1,
+"LIL"
+],
+"z": [
+194,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+115,
+1,
+"LYS"
+],
+"y": [
+320,
+0,
+"LIL"
+],
+"z": [
+236,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 27
+},
+{
+"id": "brume",
+"name": "Jardin de Brume",
+"country": "Atlantique",
+"kind": "montagne",
+"lat": 32.65,
+"lng": -16.91,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Jardin de Brume",
+"cp": "Campings ouverts",
+"car5": 66,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 26,
+"bnb": 63,
+"men": 25,
+"hot": 65,
+"resto": 41,
+"air": 26,
+"sun": 9,
+"sea": 19,
+"tag": 0,
+"sc": {
+"calme": 3,
+"road": 3,
+"bain": 3,
+"camp": 4,
+"cult": 2
+},
+"fl": {
+"k1": {
+"x": [
+244,
+1,
+"LYS"
+],
+"y": [
+291,
+0,
+"LIL"
+],
+"z": [
+175,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+128,
+0,
+"LYS"
+],
+"y": [
+346,
+1,
+"LIL"
+],
+"z": [
+202,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+260,
+1,
+"LYS"
+],
+"y": [
+308,
+0,
+"LIL"
+],
+"z": [
+188,
+0,
+"SXB"
+]
+},
+"k4": {
+"x": [
+136,
+0,
+"LYS"
+],
+"y": [
+265,
+0,
+"LIL"
+],
+"z": [
+253,
+0,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 28
+},
+{
+"id": "dunes",
+"name": "Les Dunes",
+"country": "Atlantique",
+"kind": "desert",
+"lat": 28.36,
+"lng": -14.05,
+"route": "Boucle inventée en trois étapes.",
+"warn": "Texte de démonstration.",
+"notes": "",
+"climNote": "Les Dunes",
+"cp": "Campings ouverts",
+"car5": 107,
+"renter": "Loueur Exemple",
+"rating": "8,5",
+"camp": 22,
+"bnb": 91,
+"men": 25,
+"hot": 67,
+"resto": 26,
+"air": 26,
+"sun": 10,
+"sea": 20,
+"tag": 0,
+"sc": {
+"calme": 5,
+"road": 2,
+"bain": 4,
+"camp": 3,
+"cult": 3
+},
+"fl": {
+"k1": {
+"x": [
+121,
+1,
+"LYS"
+],
+"y": [
+232,
+1,
+"LIL"
+],
+"z": [
+154,
+0,
+"SXB"
+]
+},
+"k2": {
+"x": [
+137,
+1,
+"LYS"
+],
+"y": [
+217,
+1,
+"LIL"
+],
+"z": [
+294,
+1,
+"SXB"
+]
+},
+"k3": {
+"x": [
+311,
+1,
+"LYS"
+],
+"y": [
+101,
+0,
+"LIL"
+],
+"z": [
+106,
+1,
+"SXB"
+]
+},
+"k4": {
+"x": [
+332,
+1,
+"LYS"
+],
+"y": [
+90,
+0,
+"LIL"
+],
+"z": [
+290,
+1,
+"SXB"
+]
+}
+},
+"est": {
+"fl": false,
+"car": false,
+"lod": true
+},
+"votes": {},
+"created": 29
+}
+],
+"days": [
+{
+"id": "d20280911",
+"date": "2028-09-11",
+"place": "Sainte-Claire",
+"night": "airbnb",
+"km": 0,
+"notes": "Étape 1",
+"lat": 38.7,
+"lng": -9.1
+},
+{
+"id": "d20280912",
+"date": "2028-09-12",
+"place": "Sainte-Claire",
+"night": "airbnb",
+"km": 0,
+"notes": "Étape 2",
+"lat": 38.7,
+"lng": -9.1
+},
+{
+"id": "d20280913",
+"date": "2028-09-13",
+"place": "Anse aux Pins (camping)",
+"night": "tente",
+"km": 130,
+"notes": "Étape 3",
+"lat": 39.5,
+"lng": -9.1
+},
+{
+"id": "d20280914",
+"date": "2028-09-14",
+"place": "Les Barques (camping)",
+"night": "tente",
+"km": 200,
+"notes": "Étape 4",
+"lat": 40.6,
+"lng": -8.75
+},
+{
+"id": "d20280915",
+"date": "2028-09-15",
+"place": "Port-Vert",
+"night": "airbnb",
+"km": 80,
+"notes": "Étape 5",
+"lat": 41.15,
+"lng": -8.6
+},
+{
+"id": "d20280916",
+"date": "2028-09-16",
+"place": "Port-Vert",
+"night": "airbnb",
+"km": 0,
+"notes": "Étape 6",
+"lat": 41.15,
+"lng": -8.6
+},
+{
+"id": "d20280917",
+"date": "2028-09-17",
+"place": "Aéroport de Port-Vert",
+"night": "",
+"km": 0,
+"notes": "Étape 7",
+"lat": 41.25,
+"lng": -8.68
+}
+]
+}
